@@ -1,0 +1,31 @@
+#include "ui/menudef.h"
+// Sigil connect screen (shown briefly before the mission briefing). Retail drew ui/assets/backscreen
+// (black with the old red RTCW logo, bottom-right); this keeps the black screen and swaps in the
+// Sigil winged emblem in the same corner, anchored to the right edge on wide screens.
+{
+menuDef {
+ name "Connect"
+ rect 0 0 640 480
+ fullScreen MENU_FALSE
+ visible MENU_FALSE
+ style WINDOW_STYLE_EMPTY
+itemDef {
+ name refresh_dim
+ rect 0 0 640 480
+ style WINDOW_STYLE_FILLED
+ backcolor 0 0 0 1
+ visible 1
+ decoration
+}
+itemDef {
+ name sigil_connect_emblem
+ group refresh_right
+ style WINDOW_STYLE_SHADER
+ rect 500.574 404 123.426 61.7129
+ background "refresh/emblem"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+}
+}

@@ -1,0 +1,363 @@
+#include "ui/menudef.h"
+{
+menuDef {
+ name "load_menu"
+ rect 0 0 640 480
+ visible 0
+ fullScreen 1
+ style 0
+ border 0
+ focusColor 1 .949 .835 1
+ disableColor .906 .875 .808 .22
+ onOpen {  uiScript loadSavegames ; setcvar ui_savegameListAutosave 0 ; uiScript update ui_savegameListAutosave ; setfocus savegamelist  ; hide sigil_delete ; hide sigil_overwrite ; show sigil_list ; uiScript SigilSelectFirst }
+ onESC { close load_menu ; open main }
+itemDef {
+ name refresh_cover
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 360
+ background "refresh/sigil-bg"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_dim
+ rect 0 0 640 480
+ style WINDOW_STYLE_FILLED
+ backcolor 0 0 0 0.45
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_tile_a
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/mist_a"
+ forecolor 1 1 1 0.33
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_tile_b
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/mist_b"
+ forecolor 1 1 1 0.15
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_stretch_scrim
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/scrim"
+ forecolor 1 1 1 0.9
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_stretch_vignette
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/vignette"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_crown
+ style WINDOW_STYLE_SHADER
+ rect 9.80783 18.6355 123.426 61.7129
+ background "refresh/emblem"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 1
+    textalignx 0
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 10.36
+    textalign 0
+    textscale 0.222222
+    textfont 9
+    text "LOAD GAME"
+    rect 16 88.889 580 14
+    name "refresh_heading"
+}
+itemDef {
+ name refresh_rule
+ style WINDOW_STYLE_SHADER
+ rect 99.5556 94 300.444 0.445
+ background "refresh/rule"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+    type ITEM_TYPE_LISTBOX
+    group sigil_list
+    visible 1
+    columns 2 16.444 250 0 276 115 19
+    textaligny 18.5
+    elementheight 29.333
+    textscale 0.231481
+    textfont 7
+    style 0
+    rect 16 142.222 408.889 220
+    textalignx 20.444
+    textalign 0
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    outlinecolor 0.62 0.49 0.28 1
+		name savegamelist
+		elementwidth 120
+		elementtype LISTBOX_TEXT
+		feeder FEEDER_SAVEGAMES
+		doubleClick { close load_menu ; uiScript Loadgame }
+		}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_list
+    textalignx 0
+    action { setcvar ui_savegameListAutosave 0 ; uiScript update ui_savegameListAutosave }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.52
+    textalign 0
+    textscale 0.166667
+    textfont 9
+    text "MANUAL"
+    rect 16 111.111 90 18
+    name "sigil_filter_0"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_list
+    textalignx 0
+    action { setcvar ui_savegameListAutosave 1 ; uiScript update ui_savegameListAutosave }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.52
+    textalign 0
+    textscale 0.166667
+    textfont 9
+    text "AUTOSAVE"
+    rect 106 111.111 90 18
+    name "sigil_filter_1"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_list
+    textalignx 0
+    action { close load_menu ; uiScript Loadgame }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.631
+    textalign 0
+    textscale 0.166667
+    textfont 7
+    text "ENTER   Load"
+    rect 180 447.1 155 14.222
+    name "sigil_load_action"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_list
+    textalignx 0
+    action { close load_menu ; open main }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.631
+    textalign 0
+    textscale 0.166667
+    textfont 7
+    text "ESC   Back"
+    rect 16 447.1 155 14.222
+    name "sigil_back"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_list
+    textalignx 0
+    action { uiScript SigilDelete }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.631
+    textalign 0
+    textscale 0.166667
+    textfont 7
+    text "DEL   Delete"
+    rect 350 447.1 155 14.222
+    name "sigil_delete_action"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group sigil_list
+    textalignx 20.444
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.65
+    textaligny 13.92
+    textalign 0
+    textscale 0.259259
+    textfont 7
+    text "No saved games yet."
+    rect 16 160 400 20
+    name "sigil_empty"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group sigil_list
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.4
+    textaligny 9.66
+    textalignx 20.444
+    textalign 0
+    textscale 0.175926
+    textfont 6
+    text "Saves you make during a mission will appear here."
+    rect 16 180.444 510 14
+    name "sigil_empty_sub"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group sigil_list
+    forecolor 0.827 0.667 0.376 .75
+    textalignx 0
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 8.1
+    textalign 0
+    textscale 0.138889
+    textfont 9
+    text "SELECTED"
+    rect 464.889 146.667 186.667 12
+    name "sigil_wide_selected"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    textaligny 0
+    ownerdraw 998
+    group sigil_list
+    cvar ui_savegame
+    textalignx 0
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 1
+    textalign 0
+    textscale 0.314815
+    textfont 7
+    rect 464.889 166 186.667 25
+    name "sigil_wide_name"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group sigil_delete
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 1
+    textaligny 16.04
+    textalignx 20.444
+    textalign 0
+    textscale 0.333333
+    textfont 6
+    text "Delete this saved game?"
+    rect 16 160 400 22
+    name "sigil_delete_question"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group sigil_delete
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.8
+    textalignx 20.444
+    textalign 0
+    textscale 0.185185
+    textfont 6
+    text "This cannot be undone."
+    rect 16 184.889 400 14
+    name "sigil_delete_sub"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_delete
+    action { hide sigil_delete ; hide sigil_overwrite ; show sigil_list ; setfocus savegamelist }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "KEEP"
+    rect 16 212.444 266.667 26.667
+    name "sigil_delete_stay"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_delete
+    action { uiScript DelSavegame ; uiScript loadSavegames ; hide sigil_delete ; hide sigil_overwrite ; show sigil_list ; setfocus savegamelist }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "DELETE"
+    rect 16 240.889 266.667 26.667
+    name "sigil_delete_yes"
+}
+}
+
+}

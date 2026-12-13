@@ -1,0 +1,311 @@
+#include "ui/menudef.h"
+{
+assetGlobalDef {
+
+        font "fonts/normal" 16
+
+        smallFont "fonts/smallFont" 12
+
+        bigFont "fonts/bigFont" 24
+
+        cursor "ui/assets/3_cursor3"
+
+        gradientBar "ui/assets/gradientbar2.tga"
+
+        itemFocusSound "sound/misc/menu2.wav"
+
+        fadeClamp 1.0
+
+        fadeCycle 1
+
+        fadeAmount 0.1
+
+        shadowColor 0.1 0.1 0.1 0.25
+
+    }
+menuDef {
+ name "main"
+ rect 0 0 640 480
+ visible 0
+ fullScreen 1
+ style 0
+ border 0
+ focusColor 1 .949 .835 1
+ disableColor .906 .875 .808 .22
+ onOpen { playlooped "sound/music/l_theme.wav" ; uiScript stopRefresh ; hide quit_confirm ; show sigil_nav ; setitemcolor refresh_sigil_main forecolor 1 1 1 1 ; setfocus play }
+ onESC { hide sigil_nav ; show quit_confirm ; setitemcolor refresh_sigil_main forecolor 1 1 1 .5 ; setfocus sigil_stay }
+itemDef {
+ name refresh_cover
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 360
+ background "refresh/sigil-bg"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_dim
+ rect 0 0 640 480
+ style WINDOW_STYLE_FILLED
+ backcolor 0 0 0 0
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_tile_a
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/mist_a"
+ forecolor 1 1 1 0.55
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_tile_b
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/mist_b"
+ forecolor 1 1 1 0.25
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_stretch_scrim
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/scrim"
+ forecolor 1 1 1 0.85
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_stretch_vignette
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/vignette"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_sigil_main
+ style WINDOW_STYLE_SHADER
+ rect -13.227 79.2395 582.57 291.285
+ background "refresh/emblem"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+ name sigil_campaign
+ group sigil_nav
+ type ITEM_TYPE_TEXT
+ decoration
+ visible 1
+ rect 16 163 260 15
+ textalignx 0
+ textaligny 11
+ textfont 9
+ textscale 0.214
+ forecolor 0.827 0.667 0.376 1
+ text "SINGLE PLAYER"
+}
+itemDef {
+ name sigil_campaign_rule
+ group sigil_nav
+ decoration
+ visible 1
+ style WINDOW_STYLE_FILLED
+ rect 16 184 169 .7
+ backcolor .827 .667 .376 .55
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_nav
+    action { play "sound/misc/zap.wav" ; close main ; open play_menu }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.72
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "NEW GAME"
+    rect 16 195.556 266.667 26.667
+    name "play"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_nav
+    action { close main ; open load_menu ; play "sound/misc/zap.wav" ; }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.72
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "LOAD GAME"
+    rect 16 228.444 266.667 26.667
+    name "loadgame"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_nav
+    action { play "sound/misc/zap.wav" ; close main ; open setup_menu ; open control_menu }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.72
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "OPTIONS"
+    rect 16 261.333 266.667 26.667
+    name "options"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_nav
+    action { close main ; open credit }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.72
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "CREDITS"
+    rect 16 294.222 266.667 26.667
+    name "credits"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_nav
+    action { hide sigil_nav ; show quit_confirm ; setitemcolor refresh_sigil_main forecolor 1 1 1 .5 ; setfocus sigil_stay }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.72
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "QUIT"
+    rect 16 327.111 266.667 26.667
+    name "quit"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group quit_confirm
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 1
+    textaligny 15.04
+    textalignx 20.444
+    textalign 0
+    textscale 0.333333
+    textfont 6
+    text "Chickening out already?"
+    rect 16 200 400 20
+    name "sigil_question"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group quit_confirm
+    action { hide quit_confirm ; show sigil_nav ; setitemcolor refresh_sigil_main forecolor 1 1 1 1 ; setfocus quit }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.72
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "STAY"
+    rect 16 240 213.333 26.667
+    name "sigil_stay"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group quit_confirm
+    action { play "sound/misc/nomenu.wav"; 
+	close main ;
+	close quit_popmenu ; 
+	open quitCredit }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.72
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "QUIT GAME"
+    rect 16 268.444 213.333 26.667
+    name "sigil_quit_yes"
+}
+itemDef {
+ name sigil_keys
+ group sigil_nav
+ type ITEM_TYPE_TEXT
+ decoration
+ visible 1
+ rect 16 447 185 14.222
+ textfont 7
+ textscale .166667
+ text "ENTER   Select"
+}
+itemDef {
+ name sigil_quit_key
+ group sigil_nav
+ type ITEM_TYPE_TEXT
+ decoration
+ visible 1
+ rect 119 447 120 14.222
+ textfont 7
+ textscale .166667
+ text "ESC   Quit"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    textalignx 0
+    group refresh_right
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.3
+    textaligny 8.1
+    textalign 0
+    textscale 0.138889
+    textfont 8
+    text "ioRTCW 1.51d"
+    rect 540 454.222 84 12
+    name "sigil_version"
+}
+}
+
+}

@@ -1,0 +1,92 @@
+--- code/ui/ui_shared.c
++++ code/ui/ui_shared.c
+@@ -978,11 +978,38 @@
+ }
+ 
+ 
++// The main menu alone anchors its left column to 6.25% of the viewport.
++// Keep the existing centered logical space: only item/parent rectangles change,
++// so rendering, focus and hit testing continue to consume the same coordinates.
++static qboolean Menu_UsesRefreshCanvas( menuDef_t *menu ) {
++    return menu && menu->fullScreen && menu->window.name &&
++        !Q_stricmp( menu->window.name, "main" ) &&
++        ui_fixedAspect.integer == 2 && DC->xscale > 0.0f;
++}
++
+ void Item_SetScreenCoords( itemDef_t *item, float x, float y ) {
+ 
+ 	if ( item == NULL ) {
+ 		return;
+ 	}
++
++    if ( Menu_UsesRefreshCanvas( (menuDef_t *)item->parent ) ) {
++        menuDef_t *menu = (menuDef_t *)item->parent;
++        // Remove the expanded parent's hit-area origin. rectClient remains a
++        // stable 4:3 design coordinate, including across repeated updates.
++        x -= menu->window.rect.x;
++        if ( item->window.group &&
++            ( !Q_stricmp( item->window.group, "refresh_left" ) ||
++              !Q_stricmp( item->window.group, "refresh_focus" ) ) ) {
++            x += 0.0625f * DC->glconfig.vidWidth / DC->xscale -
++                DC->xBias / DC->xscale - 16.0f;
++            // The approved title PNG has transparent left padding; align its
++            // visible wordmark with the band, without altering its aspect.
++            if ( item->window.name && !Q_stricmp( item->window.name, "refresh_wordmark" ) ) {
++                x -= 20.0f;
++            }
++        }
++    }
+ 
+ 	if ( item->window.border != 0 ) {
+ 		x += item->window.borderSize;
+@@ -1030,6 +1057,13 @@
+ 	if ( menu == NULL ) {
+ 		return;
+ 	}
++
++    if ( Menu_UsesRefreshCanvas( menu ) ) {
++        // Mouse clicks in the former left pillar must also pass the menu's
++        // parent bounds check before reaching its already-shifted buttons.
++        menu->window.rect.x = -DC->xBias / DC->xscale;
++        menu->window.rect.w = DC->glconfig.vidWidth / DC->xscale;
++    }
+ 
+ 	x = menu->window.rect.x;
+ 	y = menu->window.rect.y;
+--- code/ui/ui_main.c
++++ code/ui/ui_main.c
+@@ -7018,6 +7018,7 @@
+ 
+ void _UI_MouseEvent( int dx, int dy ) {
+ 	float sensitivity;
++	int cursorMinX = 0, cursorMaxX = SCREEN_WIDTH;
+ 
+ 	trap_Cvar_Update( &ui_mouseSensitivity );
+ 	sensitivity = ui_mouseSensitivity.value;
+@@ -7025,14 +7026,22 @@
+ 		sensitivity = 1.0f;
+ 	}
+ 
++    // In proportional fullscreen UI, the visible viewport extends beyond the
++    // old 0..640 canvas. Keep one coordinate system across main and dialogs so
++    // opening a centered submenu never jumps the cursor or changes sensitivity.
++    if ( ui_fixedAspect.integer == 2 && uiInfo.uiDC.xscale > 0.0f ) {
++        cursorMinX = (int)ceil( -uiInfo.uiDC.xBias / uiInfo.uiDC.xscale );
++        cursorMaxX = (int)floor( ( uiInfo.uiDC.glconfig.vidWidth - uiInfo.uiDC.xBias ) / uiInfo.uiDC.xscale );
++    }
++
+ 	uiInfo.uiDC.cursorx += UI_ScaleMouseDelta( dx, uiInfo.uiDC.xscale, sensitivity, &ui_mouseRemainderX );
+-	if ( uiInfo.uiDC.cursorx <= 0 ) {
+-		uiInfo.uiDC.cursorx = 0;
++	if ( uiInfo.uiDC.cursorx <= cursorMinX ) {
++		uiInfo.uiDC.cursorx = cursorMinX;
+ 		if ( ui_mouseRemainderX < 0.0f ) {
+ 			ui_mouseRemainderX = 0.0f;
+ 		}
+-	} else if ( uiInfo.uiDC.cursorx >= SCREEN_WIDTH ) {
+-		uiInfo.uiDC.cursorx = SCREEN_WIDTH;
++	} else if ( uiInfo.uiDC.cursorx >= cursorMaxX ) {
++		uiInfo.uiDC.cursorx = cursorMaxX;
+ 		if ( ui_mouseRemainderX > 0.0f ) {
+ 			ui_mouseRemainderX = 0.0f;
+ 		}

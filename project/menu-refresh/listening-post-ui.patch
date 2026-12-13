@@ -1,0 +1,55 @@
+--- code/ui/ui_main.c
++++ code/ui/ui_main.c
+@@ -294,7 +294,8 @@
+ 
+ // Tracking is expressed in 640x480 logical units and scales with the text.
+ static float Text_Tracking( int font, float scale ) {
+-	return ( font == UI_FONT_REFRESH && ui_refreshFontLoaded ) ? 7.0f * scale : 0.0f;
++	// Source Sans 3 Bold uses its native advances; retail tracking stays zero.
++	return 0.0f;
+ }
+ 
+ int Text_Width( const char *text, int font, float scale, int limit ) {
+@@ -6931,7 +6932,7 @@
+ 	// A matching fonts/fontImage_72.dat is used first; otherwise FreeType loads
+ 	// the bundled TTF. Register after both menu lists and keep the slot private.
+ 	memset( &ui_refreshFont, 0, sizeof( ui_refreshFont ) );
+-	trap_R_RegisterFont( "fonts/refresh/serif.ttf", 72, &ui_refreshFont );
++	trap_R_RegisterFont( "fonts/refresh/SourceSans3-Bold.ttf", 72, &ui_refreshFont );
+ 	ui_refreshFontLoaded = ( ui_refreshFont.glyphScale > 0.0f &&
+ 		ui_refreshFont.glyphs['A'].height > 0 && ui_refreshFont.glyphs['A'].glyph > 0 );
+ 	if ( !ui_refreshFontLoaded ) {
+--- code/ui/ui_shared.c
++++ code/ui/ui_shared.c
+@@ -874,7 +874,7 @@
+ 		if ( w->flags & WINDOW_FORECOLORSET ) {
+ 			DC->setColor( w->foreColor );
+ 		}
+-		// The refreshed menu uses a 1672x941 courtyard plate. Cover the physical
++		// The refreshed menu uses a 1672x941 Listening Post plate. Cover the physical
+ 		// viewport without stretching its geometry or changing UI hit testing.
+ 		if ( w->name && !Q_stricmp( w->name, "refresh_cover" ) ) {
+ 			float width = DC->glconfig.vidWidth;
+@@ -3331,7 +3331,10 @@
+ 
+ 	Fade( &item->window.flags, &item->window.foreColor[3], parent->fadeClamp, &item->window.nextTime, parent->fadeCycle, qtrue, parent->fadeAmount );
+ 
+-	if ( item->window.flags & WINDOW_HASFOCUS ) {
++	if ( ( item->window.flags & WINDOW_HASFOCUS ) && item->font == UI_FONT_REFRESH ) {
++		// The live main menu uses a steady ivory label over its brass focus band.
++		memcpy( newColor, &parent->focusColor, sizeof( vec4_t ) );
++	} else if ( item->window.flags & WINDOW_HASFOCUS ) {
+ 		lowLight[0] = 0.8 * parent->focusColor[0];
+ 		lowLight[1] = 0.8 * parent->focusColor[1];
+ 		lowLight[2] = 0.8 * parent->focusColor[2];
+--- main/ui/menudef.h
++++ main/ui/menudef.h
+@@ -156,7 +156,7 @@
+ #define UI_FONT_BIG             2
+ #define UI_FONT_SMALL           3
+ #define UI_FONT_HANDWRITING     4
+-#define UI_FONT_REFRESH         5   // private main-menu serif face
++#define UI_FONT_REFRESH         5   // private main-menu face
+ 
+ // owner draw types
+ // ideally these should be done outside of this file but

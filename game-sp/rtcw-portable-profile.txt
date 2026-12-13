@@ -1,0 +1,2 @@
+This installation uses the adjacent profile folder for direct EXE launches.
+Explicit +set fs_homepath still overrides this default.

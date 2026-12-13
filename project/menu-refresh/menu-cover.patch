@@ -1,0 +1,27 @@
+--- a/SP/code/ui/ui_shared.c
++++ b/SP/code/ui/ui_shared.c
+@@ -873,6 +873,24 @@
+ 	} else if ( w->style == WINDOW_STYLE_SHADER ) {
+ 		if ( w->flags & WINDOW_FORECOLORSET ) {
+ 			DC->setColor( w->foreColor );
++		}
++		// The refreshed menu uses a square courtyard image. Cover the physical
++		// viewport without stretching its geometry or changing UI hit testing.
++		if ( w->name && !Q_stricmp( w->name, "refresh_cover" ) ) {
++			float width = DC->glconfig.vidWidth;
++			float height = DC->glconfig.vidHeight;
++			float s1 = 0.0f, t1 = 0.0f, s2 = 1.0f, t2 = 1.0f;
++
++			if ( width > height ) {
++				t1 = 0.5f * ( 1.0f - height / width );
++				t2 = 1.0f - t1;
++			} else if ( height > width ) {
++				s1 = 0.5f * ( 1.0f - width / height );
++				s2 = 1.0f - s1;
++			}
++			DC->drawStretchPic( 0, 0, width, height, s1, t1, s2, t2, w->background );
++			DC->setColor( NULL );
++			return;
+ 		}
+ 		if ( ui_fixedAspect.integer == 2 ) {
+ 			if ( DC->glconfig.vidWidth * 480 > DC->glconfig.vidHeight * 640 ) {

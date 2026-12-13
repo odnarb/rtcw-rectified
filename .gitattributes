@@ -1,0 +1,11 @@
+# Keep the engine, patches and packaged source byte-for-byte across platforms.
+* -text
+*.png binary
+*.jpg binary
+*.ttf binary
+*.wav binary
+*.a binary
+*.dll binary
+*.pdf binary
+*.ico binary
+*.icns binary

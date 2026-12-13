@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTCW Model Review</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three-0.160.0/three.module.js",
+  "three/addons/": "./vendor/three-0.160.0/addons/"
+} }
+</script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <header>
+      <h1>RTCW Model Review</h1>
+      <div class="sub"><a href="concepts/index.html">Menu concepts →</a></div>
+      <div class="sub" id="invMeta">loading inventory…</div>
+    </header>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search path, surface, texture…" autocomplete="off">
+      <div class="row">
+        <select id="fCategory" title="Category"></select>
+        <select id="fFormat" title="Format"></select>
+      </div>
+      <div class="row">
+        <select id="fSort" title="Sort">
+          <option value="path">Sort: path</option>
+          <option value="tris">Sort: triangles</option>
+          <option value="frames">Sort: frames</option>
+          <option value="size">Sort: file size</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="fMissing"> Missing tex only</label>
+      </div>
+    </div>
+    <div id="count" class="count"></div>
+    <ul id="list" role="listbox" aria-label="Models"></ul>
+    <footer class="links">
+      <a href="inventory-summary.md" target="_blank">Summary (md)</a> ·
+      <a href="inventory.json" target="_blank">inventory.json</a> ·
+      <a href="README.md" target="_blank">Notes</a>
+    </footer>
+  </aside>
+
+  <main id="viewerPane">
+    <div id="toolbar">
+      <div class="seg" id="modeSeg" role="group" aria-label="Material mode">
+        <button data-mode="textured" class="on">Textured</button>
+        <button data-mode="clay">Grayscale</button>
+        <button data-mode="wire">Wireframe</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="optOverlay"> Wire overlay</label>
+      <label class="chk"><input type="checkbox" id="optDouble"> Double-sided</label>
+      <label class="chk"><input type="checkbox" id="optGrid" checked> Grid</label>
+      <label class="chk" id="optHeadWrap" hidden title="Attach head.mdc from the same folder at tag_head"><input type="checkbox" id="optHead" checked> Attach head</label>
+      <label class="chk" id="optBonesWrap" hidden><input type="checkbox" id="optBones"> Skeleton</label>
+      <select id="skinSel" hidden title="Skin"></select>
+      <span class="spacer"></span>
+      <div class="seg" role="group" aria-label="View">
+        <button data-view="persp" title="3/4 view">3/4</button>
+        <button data-view="front" title="Front, Quake +X (1)">Front</button>
+        <button data-view="side" title="Side, Quake +Y (2)">Side</button>
+        <button data-view="back" title="Back (3)">Back</button>
+        <button data-view="top" title="Top (4)">Top</button>
+      </div>
+      <button id="btnFit" title="Re-frame model (F)">Fit</button>
+      <button id="btnCopy" title="Copy virtual path">Copy path</button>
+      <button id="btnShot" title="Save PNG screenshot">Screenshot</button>
+    </div>
+    <div id="canvasWrap">
+      <canvas id="c"></canvas>
+      <div id="overlayMsg">Select a model</div>
+      <div id="hud"></div>
+    </div>
+    <div id="anim">
+      <button id="btnPlay" title="Play/pause (Space)" disabled>▶</button>
+      <input id="frame" type="range" min="0" max="0" value="0" disabled aria-label="Frame">
+      <span id="frameLbl">–</span>
+      <label class="fps">fps <input id="fps" type="number" min="1" max="60" value="20"></label>
+    </div>
+  </main>
+
+  <aside id="details">
+    <section id="stats"><p class="muted">No model selected.</p></section>
+    <section>
+      <h2>Surfaces &amp; textures</h2>
+      <div id="surfaces"></div>
+    </section>
+  </aside>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+#include "ui/menudef.h"
+{
+
+menuDef {
+ name "resetscore_menu"
+ rect 0 0 640 480
+ visible 0
+ fullScreen 1
+ style 0
+ border 0
+ focusColor 1 .949 .835 1
+ disableColor .906 .875 .808 .22
+ onOpen {  setitemcolor fadebox backcolor 0 0 0 1 ; 
+		fadeout fadebox ;
+		show grpdefault ; 
+		hide grpfinish  ; setfocus "no" }
+ onESC {   play "sound/misc/nomenu.wav" ; 
+	close resetscore_menu ; open control_menu   }
+itemDef {
+ name refresh_cover
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 360
+ background "refresh/sigil-bg"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_dim
+ rect 0 0 640 480
+ style WINDOW_STYLE_FILLED
+ backcolor 0 0 0 0.35
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_tile_a
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/mist_a"
+ forecolor 1 1 1 0.55
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_tile_b
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/mist_b"
+ forecolor 1 1 1 0.25
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_stretch_scrim
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/scrim"
+ forecolor 1 1 1 0.9
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_stretch_vignette
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/vignette"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_crown
+ style WINDOW_STYLE_SHADER
+ rect 9.80783 18.6355 123.426 61.7129
+ background "refresh/emblem"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 1
+    textalignx 0
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 10.36
+    textalign 0
+    textscale 0.222222
+    textfont 9
+    text "CONFIRM"
+    rect 16 88.889 580 14
+    name "refresh_heading"
+}
+itemDef {
+ name refresh_rule
+ style WINDOW_STYLE_SHADER
+ rect 83.5556 94 316.444 0.445
+ background "refresh/rule"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+    textalignx 20.444
+    textaligny 12.08
+    textscale 0.203704
+    rect 16 142.222 400 18
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+      		name default
+		group grpdefault
+		text "This will set all of your map scores"
+      		visible 1 
+		decoration
+    		}
+itemDef {
+    textalignx 20.444
+    textaligny 12.08
+    textscale 0.203704
+    rect 16 162.222 400 18
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+      		name default
+		group grpdefault
+		text "and completion times to zero."
+      		visible 1
+		decoration 
+    		}
+itemDef {
+    textalignx 20.444
+    textaligny 12.08
+    textscale 0.203704
+    rect 16 182.222 400 18
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+      		name default
+		group grpdefault
+		text "Are you sure?"
+      		visible 1 
+		decoration
+    		}
+itemDef {
+    textalignx 20.444
+    textaligny 12.08
+    textscale 0.203704
+    rect 16 202.222 400 18
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+      		name finish_message 
+		group grpfinish
+		text "Your values are now set to zero."
+      		visible 0 
+		decoration
+    		}
+itemDef {
+    type 1
+    textfont 8
+    textaligny 17.8135
+    textscale 0.296296
+    rect 16 244.222 266.667 26.667
+    textalignx 20.444
+    textalign 0
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+	name no
+	text "No"
+	group grpdefault
+	visible 1
+	action { play "sound/misc/nomenu.wav" ; 
+	close resetscore_menu ; open control_menu }
+	}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    textfont 8
+    textaligny 17.8135
+    textscale 0.296296
+    rect 16 272.666 266.667 26.667
+    textalignx 20.444
+    textalign 0
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+    name refresh_back
+    text "Back"
+    group grpfinish
+    visible 0
+    action {   play "sound/misc/nomenu.wav" ; 
+    	close resetscore_menu ; open control_menu   }
+}
+itemDef {
+    type 1
+    textfont 8
+    textaligny 17.8135
+    textscale 0.296296
+    rect 16 301.11 266.667 26.667
+    textalignx 20.444
+    textalign 0
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+	name yes
+	text "YES"
+	group grpdefault
+	visible 1
+	action { play "sound/misc/nomenu.wav" ; 
+	uiScript resetScores ; 
+	show grpfinish ; 
+	hide grpdefault }
+	}
+}
+
+}

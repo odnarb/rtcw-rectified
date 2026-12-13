@@ -1,0 +1,149 @@
+--- a/SP/code/ui/ui_main.c
++++ b/SP/code/ui/ui_main.c
+@@ -45,6 +45,10 @@
+ static vmCvar_t ui_mouseSensitivity;
+ static float ui_mouseRemainderX;
+ static float ui_mouseRemainderY;
++
++// A private menu font: later assetGlobalDef blocks must not replace it.
++static fontInfo_t ui_refreshFont;
++static qboolean ui_refreshFontLoaded;
+ 
+ static const char *MonthAbbrev[] = {
+ 	"Jan","Feb","Mar",
+@@ -288,8 +292,13 @@
+ 
+ 
+ 
++// Tracking is expressed in 640x480 logical units and scales with the text.
++static float Text_Tracking( int font, float scale ) {
++	return ( font == UI_FONT_REFRESH && ui_refreshFontLoaded ) ? 7.0f * scale : 0.0f;
++}
++
+ int Text_Width( const char *text, int font, float scale, int limit ) {
+-	int count,len;
++	int count = 0, len;
+ 	float out;
+ 	glyphInfo_t *glyph;
+ 	float useScale;
+@@ -308,6 +317,8 @@
+ 		fnt = &uiInfo.uiDC.Assets.smallFont;
+ 	} else if ( font == UI_FONT_HANDWRITING ) {
+ 		fnt = &uiInfo.uiDC.Assets.handwritingFont;
++	} else if ( font == UI_FONT_REFRESH && ui_refreshFontLoaded ) {
++		fnt = &ui_refreshFont;
+ 	}
+ 
+ 	useScale = scale * fnt->glyphScale;
+@@ -330,7 +341,7 @@
+ 			}
+ 		}
+ 	}
+-	return out * useScale;
++	return out * useScale + ( count > 1 ? ( count - 1 ) * Text_Tracking( font, scale ) : 0.0f );
+ }
+ 
+ int Text_Height( const char *text, int font, float scale, int limit ) {
+@@ -353,6 +364,8 @@
+ 		fnt = &uiInfo.uiDC.Assets.smallFont;
+ 	} else if ( font == UI_FONT_HANDWRITING ) {
+ 		fnt = &uiInfo.uiDC.Assets.handwritingFont;
++	} else if ( font == UI_FONT_REFRESH && ui_refreshFontLoaded ) {
++		fnt = &ui_refreshFont;
+ 	}
+ 
+ 	useScale = scale * fnt->glyphScale;
+@@ -407,6 +420,8 @@
+ 		fnt = &uiInfo.uiDC.Assets.smallFont;
+ 	} else if ( font == UI_FONT_HANDWRITING ) {
+ 		fnt = &uiInfo.uiDC.Assets.handwritingFont;
++	} else if ( font == UI_FONT_REFRESH && ui_refreshFontLoaded ) {
++		fnt = &ui_refreshFont;
+ 	}
+ 
+ 	useScale = scale * fnt->glyphScale;
+@@ -431,6 +446,9 @@
+ 				continue;
+ 			} else {
+ 				float yadj = useScale * glyph->top;
++				if ( count > 0 ) {
++					x += Text_Tracking( font, scale );
++				}
+ 				if ( style == ITEM_TEXTSTYLE_SHADOWED || style == ITEM_TEXTSTYLE_SHADOWEDMORE ) {
+ 					int ofs = style == ITEM_TEXTSTYLE_SHADOWED ? 1 : 2;
+ 					colorBlack[3] = newColor[3];
+@@ -488,6 +506,8 @@
+ 		fnt = &uiInfo.uiDC.Assets.smallFont;
+ 	} else if ( font == UI_FONT_HANDWRITING ) {
+ 		fnt = &uiInfo.uiDC.Assets.handwritingFont;
++	} else if ( font == UI_FONT_REFRESH && ui_refreshFontLoaded ) {
++		fnt = &ui_refreshFont;
+ 	}
+ 
+ 	useScale = scale * fnt->glyphScale;
+@@ -512,6 +532,9 @@
+ 				s += 2;
+ 				continue;
+ 			} else {
++				if ( count > 0 ) {
++					x += Text_Tracking( font, scale );
++				}
+ 				yadj = useScale * glyph->top;
+ 				if ( style == ITEM_TEXTSTYLE_SHADOWED || style == ITEM_TEXTSTYLE_SHADOWEDMORE ) {
+ 					int ofs = style == ITEM_TEXTSTYLE_SHADOWED ? 1 : 2;
+@@ -6903,6 +6926,17 @@
+ #else
+ 	UI_LoadMenus( menuSet, qtrue );
+ 	UI_LoadMenus( "ui/ingame.txt", qfalse );
++
++	// Renderer font caches are keyed by point size, so reserve 72 for this face.
++	// A matching fonts/fontImage_72.dat is used first; otherwise FreeType loads
++	// the bundled TTF. Register after both menu lists and keep the slot private.
++	memset( &ui_refreshFont, 0, sizeof( ui_refreshFont ) );
++	trap_R_RegisterFont( "fonts/refresh/serif.ttf", 72, &ui_refreshFont );
++	ui_refreshFontLoaded = ( ui_refreshFont.glyphScale > 0.0f &&
++		ui_refreshFont.glyphs['A'].height > 0 && ui_refreshFont.glyphs['A'].glyph > 0 );
++	if ( !ui_refreshFontLoaded ) {
++		Com_Printf( S_COLOR_YELLOW "Refresh menu font unavailable; using stock UI font.\n" );
++	}
+ #endif
+ 
+ 	Menus_CloseAll();
+--- a/SP/code/ui/ui_shared.c
++++ b/SP/code/ui/ui_shared.c
+@@ -874,18 +874,20 @@
+ 		if ( w->flags & WINDOW_FORECOLORSET ) {
+ 			DC->setColor( w->foreColor );
+ 		}
+-		// The refreshed menu uses a square courtyard image. Cover the physical
++		// The refreshed menu uses a 1672x941 courtyard plate. Cover the physical
+ 		// viewport without stretching its geometry or changing UI hit testing.
+ 		if ( w->name && !Q_stricmp( w->name, "refresh_cover" ) ) {
+ 			float width = DC->glconfig.vidWidth;
+ 			float height = DC->glconfig.vidHeight;
+ 			float s1 = 0.0f, t1 = 0.0f, s2 = 1.0f, t2 = 1.0f;
+ 
+-			if ( width > height ) {
+-				t1 = 0.5f * ( 1.0f - height / width );
++			const float imageAspect = 1672.0f / 941.0f;
++			const float screenAspect = width / height;
++			if ( screenAspect > imageAspect ) {
++				t1 = 0.5f * ( 1.0f - imageAspect / screenAspect );
+ 				t2 = 1.0f - t1;
+-			} else if ( height > width ) {
+-				s1 = 0.5f * ( 1.0f - width / height );
++			} else if ( screenAspect < imageAspect ) {
++				s1 = 0.5f * ( 1.0f - screenAspect / imageAspect );
+ 				s2 = 1.0f - s1;
+ 			}
+ 			DC->drawStretchPic( 0, 0, width, height, s1, t1, s2, t2, w->background );
+--- a/SP/main/ui/menudef.h
++++ b/SP/main/ui/menudef.h
+@@ -156,6 +156,7 @@
+ #define UI_FONT_BIG             2
+ #define UI_FONT_SMALL           3
+ #define UI_FONT_HANDWRITING     4
++#define UI_FONT_REFRESH         5   // private main-menu serif face
+ 
+ // owner draw types
+ // ideally these should be done outside of this file but

@@ -1,0 +1,424 @@
+#include "ui/menudef.h"
+{
+
+menuDef {
+ name "ingame_leave"
+ rect 0 0 640 480
+ visible 0
+ fullScreen 0
+ style 0
+ border 0
+ focusColor 1 .949 .835 1
+ disableColor .906 .875 .808 .22
+ popup
+ onOpen { hide leave_confirm ; hide restart_confirm ; hide exit_confirm ; show sigil_nav ; setfocus mainmenu }
+ onESC { close ingame_leave ; open ingame }
+itemDef {
+ name refresh_dim
+ rect 0 0 640 480
+ style WINDOW_STYLE_FILLED
+ backcolor 0 0 0 0.5
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_tile_a
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/mist_a"
+ forecolor 1 1 1 0.3025
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_tile_b
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/mist_b"
+ forecolor 1 1 1 0.1375
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_stretch_scrim
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/scrim"
+ forecolor 1 1 1 0.9
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_stretch_vignette
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/vignette"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_crown
+ style WINDOW_STYLE_SHADER
+ rect 9.80783 18.6355 123.426 61.7129
+ background "refresh/emblem"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 1
+    textalignx 0
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 10.36
+    textalign 0
+    textscale 0.222222
+    textfont 9
+    text "LEAVE GAME"
+    rect 16 88.889 580 14
+    name "refresh_heading"
+}
+itemDef {
+ name refresh_rule
+ style WINDOW_STYLE_SHADER
+ rect 107.556 94 292.444 0.445
+ background "refresh/rule"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_nav
+    action { hide sigil_nav ; show leave_confirm ; setfocus leave_stay }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "MAIN MENU"
+    rect 16 133.333 266.667 26.667
+    name "mainmenu"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_nav
+    action { uiScript SigilRestartCheck ; hide sigil_nav ; show restart_confirm ; setfocus restart_stay }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "RESTART MISSION"
+    rect 16 161.778 266.667 26.667
+    name "restart"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_nav
+    action { hide sigil_nav ; show exit_confirm ; setfocus exit_stay }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "QUIT GAME"
+    rect 16 190.222 266.667 26.667
+    name "exit"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_nav
+    action { close ingame_leave ; open ingame }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "BACK"
+    rect 16 218.667 266.667 26.667
+    name "back"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group leave_confirm
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 1
+    textaligny 16.04
+    textalignx 20.444
+    textalign 0
+    textscale 0.333333
+    textfont 6
+    text "Exit to main menu?"
+    rect 16 142.222 400 22
+    name "leave_question"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group leave_confirm
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.8
+    textalignx 20.444
+    textalign 0
+    textscale 0.185185
+    textfont 6
+    text "Progress since your last save will be lost."
+    rect 16 167.111 400 14
+    name "leave_sub"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group leave_confirm
+    action { hide leave_confirm ; hide restart_confirm ; hide exit_confirm ; show sigil_nav ; setfocus mainmenu }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "STAY"
+    rect 16 194.667 266.667 26.667
+    name "leave_stay"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group leave_confirm
+    action { uiScript leave }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "EXIT"
+    rect 16 223.111 266.667 26.667
+    name "leave_yes"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group restart_confirm
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 1
+    textaligny 16.04
+    textalignx 20.444
+    textalign 0
+    textscale 0.333333
+    textfont 6
+    text "Restart this mission?"
+    rect 16 142.222 400 22
+    name "restart_question"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group restart_confirm
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.8
+    textalignx 20.444
+    textalign 0
+    textscale 0.185185
+    textfont 6
+    text "You will return to the start of the map. Progress in this mission will be lost."
+    rect 16 167.111 400 14
+    name "restart_sub"
+    cvarTest "ui_sigilRestartFromStart"
+    showCvar { "1" }
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group restart_confirm
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.8
+    textalignx 20.444
+    textalign 0
+    textscale 0.185185
+    textfont 6
+    text "No mission-start save for this map: you will return to your last checkpoint."
+    rect 16 167.111 400 14
+    name "restart_sub_checkpoint"
+    cvarTest "ui_sigilRestartFromStart"
+    hideCvar { "1" }
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group restart_confirm
+    action { hide leave_confirm ; hide restart_confirm ; hide exit_confirm ; show sigil_nav ; setfocus mainmenu }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "STAY"
+    rect 16 194.667 266.667 26.667
+    name "restart_stay"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group restart_confirm
+    action { uiScript SigilRestartMission ; close ingame_leave ; close ingame }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "RESTART"
+    rect 16 223.111 266.667 26.667
+    name "restart_yes"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group exit_confirm
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 1
+    textaligny 16.04
+    textalignx 20.444
+    textalign 0
+    textscale 0.333333
+    textfont 6
+    text "Quit game?"
+    rect 16 142.222 400 22
+    name "exit_question"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    group exit_confirm
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.8
+    textalignx 20.444
+    textalign 0
+    textscale 0.185185
+    textfont 6
+    text "Progress since your last save will be lost."
+    rect 16 167.111 400 14
+    name "exit_sub"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group exit_confirm
+    action { hide leave_confirm ; hide restart_confirm ; hide exit_confirm ; show sigil_nav ; setfocus mainmenu }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "STAY"
+    rect 16 194.667 266.667 26.667
+    name "exit_stay"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group exit_confirm
+    action { uiScript quit }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 17.8135
+    textalignx 20.444
+    textalign 0
+    textscale 0.296296
+    textfont 8
+    text "QUIT"
+    rect 16 223.111 266.667 26.667
+    name "exit_yes"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    textalignx 0
+    action { close ingame_leave ; open ingame }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.631
+    textalign 0
+    textscale 0.166667
+    textfont 7
+    text "ESC   Back"
+    rect 16 447.1 155 14.222
+    name "sigil_back"
+}
+}
+
+}

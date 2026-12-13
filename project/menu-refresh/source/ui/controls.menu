@@ -1,0 +1,1777 @@
+#include "ui/menudef.h"
+{
+
+menuDef {
+ name "control_menu"
+ rect 0 0 640 480
+ visible 0
+ fullScreen 1
+ style 0
+ border 0
+ focusColor 1 .949 .835 1
+ disableColor .906 .875 .808 .22
+ onOpen { hide sigil_pages ; show sigil_page_0 ; setfocus sigil_page_0 ; uiScript SigilFocus ; uiScript loadControls }
+ onESC { close control_menu ; close setup_menu ; open main }
+itemDef {
+ name refresh_cover
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 360
+ background "refresh/sigil-bg"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_dim
+ rect 0 0 640 480
+ style WINDOW_STYLE_FILLED
+ backcolor 0 0 0 0.35
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_tile_a
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/mist_a"
+ forecolor 1 1 1 0.55
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_tile_b
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/mist_b"
+ forecolor 1 1 1 0.25
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_stretch_scrim
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/scrim"
+ forecolor 1 1 1 0.9
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_stretch_vignette
+ style WINDOW_STYLE_SHADER
+ rect 0 0 640 480
+ background "refresh/vignette"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+ name refresh_crown
+ style WINDOW_STYLE_SHADER
+ rect 9.80783 18.6355 123.426 61.7129
+ background "refresh/emblem"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 1
+    textalignx 0
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 10.36
+    textalign 0
+    textscale 0.222222
+    textfont 9
+    text "OPTIONS"
+    rect 16 88.889 580 14
+    name "refresh_heading"
+}
+itemDef {
+ name refresh_rule
+ style WINDOW_STYLE_SHADER
+ rect 83.5556 94 316.444 0.445
+ background "refresh/rule"
+ forecolor 1 1 1 1
+ visible 1
+ decoration
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    textalignx 0
+    action { hide sigil_pages ; show sigil_page_0 ; setfocus sigil_page_0 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.52
+    textalign 0
+    textscale 0.166667
+    textfont 9
+    text "CONTROLS"
+    rect 16 111.111 76 18
+    name "sigil_tab_CONTROLS"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    textalignx 0
+    action { close control_menu ; open system_menu }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.52
+    textalign 0
+    textscale 0.166667
+    textfont 9
+    text "GRAPHICS"
+    rect 94 111.111 76 18
+    name "sigil_tab_GRAPHICS"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    textalignx 0
+    action { close control_menu ; open system_menu ; uiScript SigilSound }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.52
+    textalign 0
+    textscale 0.166667
+    textfont 9
+    text "SOUND"
+    rect 170 111.111 76 18
+    name "sigil_tab_SOUND"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    textalignx 0
+    action { close control_menu ; open options_menu }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.52
+    textalign 0
+    textscale 0.166667
+    textfont 9
+    text "GAME"
+    rect 229 111.111 76 18
+    name "sigil_tab_GAME"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    textalignx 0
+    action { close control_menu ; open mods_menu }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.52
+    textalign 0
+    textscale 0.166667
+    textfont 9
+    text "MODS"
+    rect 286 111.111 76 18
+    name "sigil_tab_MODS"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 .75
+    textalignx 20.444
+    group sigil_pages
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 6.6
+    textalign 0
+    textscale 0.138889
+    textfont 9
+    text "LOOK"
+    rect 16 132 400 9
+    name "sigil_page_0"
+}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Lookup"
+    visible 0
+    group sigil_pages
+    name sigil_page_0
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 142.222 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+lookup"
+		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Look Down"
+    visible 0
+    group sigil_pages
+    name sigil_page_0
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 165.333 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+lookdown"
+		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Mouse Look"
+    visible 0
+    group sigil_pages
+    name sigil_page_0
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 188.444 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+mlook"
+		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Centerview"
+    visible 0
+    group sigil_pages
+    name sigil_page_0
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 211.555 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "centerview"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Binoculars"
+    visible 0
+    group sigil_pages
+    name sigil_page_0
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 234.666 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+zoom"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Zoom In"
+    visible 0
+    group sigil_pages
+    name sigil_page_0
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 257.777 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "zoomin"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Zoom Out"
+    visible 0
+    group sigil_pages
+    name sigil_page_0
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 280.888 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "zoomout"
+    		}
+itemDef {
+    type ITEM_TYPE_YESNO
+    text "Free Look"
+    visible 0
+    group sigil_pages
+    name sigil_page_0
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 303.999 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "cl_freelook"
+    		}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_7 ; setfocus sigil_page_7 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "<  PREVIOUS"
+    rect 16 377 150 18
+    name "sigil_page_0"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_1 ; setfocus sigil_page_1 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "MORE  >   1/8"
+    rect 170 377 150 18
+    name "sigil_page_0"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 .75
+    textalignx 20.444
+    group sigil_pages
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 6.6
+    textalign 0
+    textscale 0.138889
+    textfont 9
+    text "MOVE"
+    rect 16 132 400 9
+    name "sigil_page_1"
+}
+itemDef {
+    type ITEM_TYPE_YESNO
+    text "Always Run"
+    visible 0
+    group sigil_pages
+    name sigil_page_1
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 142.222 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "cl_run"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Run / Walk"
+    visible 0
+    group sigil_pages
+    name sigil_page_1
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 165.333 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+speed"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Sprint"
+    visible 0
+    group sigil_pages
+    name sigil_page_1
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 188.444 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+sprint"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Forward"
+    visible 0
+    group sigil_pages
+    name sigil_page_1
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 211.555 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+forward"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Backpedal"
+    visible 0
+    group sigil_pages
+    name sigil_page_1
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 234.666 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+back"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Move Left"
+    visible 0
+    group sigil_pages
+    name sigil_page_1
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 257.777 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+moveleft"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Move Right"
+    visible 0
+    group sigil_pages
+    name sigil_page_1
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 280.888 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+moveright"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Lean Left"
+    visible 0
+    group sigil_pages
+    name sigil_page_1
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 303.999 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+leanleft"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Lean Right"
+    visible 0
+    group sigil_pages
+    name sigil_page_1
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 327.11 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+leanright"
+    		}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_0 ; setfocus sigil_page_0 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "<  PREVIOUS"
+    rect 16 377 150 18
+    name "sigil_page_1"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_2 ; setfocus sigil_page_2 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "MORE  >   2/8"
+    rect 170 377 150 18
+    name "sigil_page_1"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 .75
+    textalignx 20.444
+    group sigil_pages
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 6.6
+    textalign 0
+    textscale 0.138889
+    textfont 9
+    text "MOVE / 2"
+    rect 16 132 400 9
+    name "sigil_page_2"
+}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Jump"
+    visible 0
+    group sigil_pages
+    name sigil_page_2
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 142.222 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+moveup"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Crouch"
+    visible 0
+    group sigil_pages
+    name sigil_page_2
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 165.333 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+movedown"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Turn Left"
+    visible 0
+    group sigil_pages
+    name sigil_page_2
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 188.444 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+left"
+		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Turn Right"
+    visible 0
+    group sigil_pages
+    name sigil_page_2
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 211.555 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+right"
+		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Strafe"
+    visible 0
+    group sigil_pages
+    name sigil_page_2
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 234.666 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+strafe"
+		}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_1 ; setfocus sigil_page_1 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "<  PREVIOUS"
+    rect 16 377 150 18
+    name "sigil_page_2"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_3 ; setfocus sigil_page_3 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "MORE  >   3/8"
+    rect 170 377 150 18
+    name "sigil_page_2"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 .75
+    textalignx 20.444
+    group sigil_pages
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 6.6
+    textalign 0
+    textscale 0.138889
+    textfont 9
+    text "SHOOT"
+    rect 16 132 400 9
+    name "sigil_page_3"
+}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Attack"
+    visible 0
+    group sigil_pages
+    name sigil_page_3
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 142.222 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+attack"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Reload Weapon"
+    visible 0
+    group sigil_pages
+    name sigil_page_3
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 165.333 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+reload"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Next Weapon"
+    visible 0
+    group sigil_pages
+    name sigil_page_3
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 188.444 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weapnext"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Previous Weapon"
+    visible 0
+    group sigil_pages
+    name sigil_page_3
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 211.555 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weapprev"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Switch to Alternate"
+    visible 0
+    group sigil_pages
+    name sigil_page_3
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 234.666 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weapalt"
+    		}
+itemDef {
+    type ITEM_TYPE_MULTI
+    text "Autoswitch"
+    visible 0
+    group sigil_pages
+    name sigil_page_3
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 257.777 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "cg_autoswitch"
+		cvarFloatList { "Off" 0 "Always Switch" 1 "If New" 2 "If Better" 3 "New or Better" 4 "New and Better" 5 }
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Knife"
+    visible 0
+    group sigil_pages
+    name sigil_page_3
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 280.888 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaponbank 1"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Pistols"
+    visible 0
+    group sigil_pages
+    name sigil_page_3
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 303.999 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaponbank 2"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Machineguns"
+    visible 0
+    group sigil_pages
+    name sigil_page_3
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 327.11 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaponbank 3"
+    		}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_2 ; setfocus sigil_page_2 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "<  PREVIOUS"
+    rect 16 377 150 18
+    name "sigil_page_3"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_4 ; setfocus sigil_page_4 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "MORE  >   4/8"
+    rect 170 377 150 18
+    name "sigil_page_3"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 .75
+    textalignx 20.444
+    group sigil_pages
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 6.6
+    textalign 0
+    textscale 0.138889
+    textfont 9
+    text "SHOOT / 2"
+    rect 16 132 400 9
+    name "sigil_page_4"
+}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Rifles"
+    visible 0
+    group sigil_pages
+    name sigil_page_4
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 142.222 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaponbank 4"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Assault Rifles"
+    visible 0
+    group sigil_pages
+    name sigil_page_4
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 165.333 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaponbank 5"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Grenades"
+    visible 0
+    group sigil_pages
+    name sigil_page_4
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 188.444 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaponbank 6"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Rockets"
+    visible 0
+    group sigil_pages
+    name sigil_page_4
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 211.555 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaponbank 7"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Venom"
+    visible 0
+    group sigil_pages
+    name sigil_page_4
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 234.666 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaponbank 8"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Flamethrower"
+    visible 0
+    group sigil_pages
+    name sigil_page_4
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 257.777 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaponbank 9"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Tesla"
+    visible 0
+    group sigil_pages
+    name sigil_page_4
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 280.888 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaponbank 10"
+    		}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_3 ; setfocus sigil_page_3 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "<  PREVIOUS"
+    rect 16 377 150 18
+    name "sigil_page_4"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_5 ; setfocus sigil_page_5 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "MORE  >   5/8"
+    rect 170 377 150 18
+    name "sigil_page_4"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 .75
+    textalignx 20.444
+    group sigil_pages
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 6.6
+    textalign 0
+    textscale 0.138889
+    textfont 9
+    text "SHOOT ADVANCED"
+    rect 16 132 400 9
+    name "sigil_page_5"
+}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Last Weap Used"
+    visible 0
+    group sigil_pages
+    name sigil_page_5
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 142.222 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weaplastused"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Next Weapon In Bank"
+    visible 0
+    group sigil_pages
+    name sigil_page_5
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 165.333 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weapnextinbank"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Previous Wpn In Bank"
+    visible 0
+    group sigil_pages
+    name sigil_page_5
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 188.444 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "weapprevinbank"
+    		}
+itemDef {
+    type ITEM_TYPE_TEXT
+    text "Use Weapon Cycle"
+    visible 0
+    group sigil_pages
+    name sigil_page_5
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 211.555 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+	decoration
+	}
+itemDef {
+    type ITEM_TYPE_MULTI
+    text "For Zooming"
+    visible 0
+    group sigil_pages
+    name sigil_page_5
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 234.666 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+	cvar "cg_useWeapsForZoom"
+	cvarFloatList { "Off" 0 "On (normal)" 1 "On (reverse)" 2 }
+	}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_4 ; setfocus sigil_page_4 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "<  PREVIOUS"
+    rect 16 377 150 18
+    name "sigil_page_5"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_6 ; setfocus sigil_page_6 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "MORE  >   6/8"
+    rect 170 377 150 18
+    name "sigil_page_5"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 .75
+    textalignx 20.444
+    group sigil_pages
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 6.6
+    textalign 0
+    textscale 0.138889
+    textfont 9
+    text "MISC"
+    rect 16 132 400 9
+    name "sigil_page_6"
+}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Cyanide(kill player)"
+    visible 0
+    group sigil_pages
+    name sigil_page_6
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 142.222 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "kill"
+  	}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Kick"
+    visible 0
+    group sigil_pages
+    name sigil_page_6
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 165.333 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+kick"
+  	}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Toggle Notebook"
+    visible 0
+    group sigil_pages
+    name sigil_page_6
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 188.444 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "notebook"
+	}
+itemDef {
+    type ITEM_TYPE_YESNO
+    text "Auto Item Pickup"
+    visible 0
+    group sigil_pages
+    name sigil_page_6
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 211.555 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "cg_autoactivate"
+   		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Activate"
+    visible 0
+    group sigil_pages
+    name sigil_page_6
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 234.666 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+activate"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Use Item"
+    visible 0
+    group sigil_pages
+    name sigil_page_6
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 257.777 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "+useitem"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Next Item"
+    visible 0
+    group sigil_pages
+    name sigil_page_6
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 280.888 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "itemnext"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Previous Item"
+    visible 0
+    group sigil_pages
+    name sigil_page_6
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 303.999 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "itemprev"
+    		}
+itemDef {
+    type ITEM_TYPE_YESNO
+    text "Invert Mouse"
+    visible 0
+    group sigil_pages
+    name sigil_page_6
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 327.11 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "ui_mousePitch"
+		action { uiScript update ui_mousePitch }
+    		}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_5 ; setfocus sigil_page_5 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "<  PREVIOUS"
+    rect 16 377 150 18
+    name "sigil_page_6"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_7 ; setfocus sigil_page_7 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "MORE  >   7/8"
+    rect 170 377 150 18
+    name "sigil_page_6"
+}
+itemDef {
+    type ITEM_TYPE_TEXT
+    forecolor 0.827 0.667 0.376 .75
+    textalignx 20.444
+    group sigil_pages
+ decoration
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    textaligny 6.6
+    textalign 0
+    textscale 0.138889
+    textfont 9
+    text "MISC / 2"
+    rect 16 132 400 9
+    name "sigil_page_7"
+}
+itemDef {
+    type ITEM_TYPE_YESNO
+    text "Smooth Mouse"
+    visible 0
+    group sigil_pages
+    name sigil_page_7
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 142.222 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "m_filter"
+    		}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Quicksave"
+    visible 0
+    group sigil_pages
+    name sigil_page_7
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 165.333 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "savegame quicksave"
+  	}
+itemDef {
+    type ITEM_TYPE_BIND
+    text "Quickload"
+    visible 0
+    group sigil_pages
+    name sigil_page_7
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 188.444 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvar "loadgame quicksave"
+  	}
+itemDef {
+    type ITEM_TYPE_SLIDER
+    text "Mouse Sensitivity"
+    visible 0
+    group sigil_pages
+    name sigil_page_7
+    textaligny 13.8865
+    textscale 0.212963
+    rect 16 211.555 400 21.333
+    textalignx 20.444
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		cvarfloat "sensitivity" 5 1 30
+    		}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_6 ; setfocus sigil_page_6 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "<  PREVIOUS"
+    rect 16 377 150 18
+    name "sigil_page_7"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    group sigil_pages
+    action { hide sigil_pages ; show sigil_page_0 ; setfocus sigil_page_0 }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.52
+    textaligny 11.24
+    textalignx 20.444
+    textalign 0
+    textscale 0.148148
+    textfont 8
+    text "MORE  >   8/8"
+    rect 170 377 150 18
+    name "sigil_page_7"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    textalignx 0
+    action { close control_menu ; close setup_menu ; open main }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.631
+    textalign 0
+    textscale 0.166667
+    textfont 7
+    text "ESC   Back"
+    rect 16 447.1 155 14.222
+    name "sigil_back"
+}
+itemDef {
+    type ITEM_TYPE_BUTTON
+    textalignx 0
+    action { close control_menu ; open default_menu }
+    textstyle 0
+    border 0
+    style 0
+    visible 1
+    forecolor 0.906 0.875 0.808 0.55
+    textaligny 9.631
+    textalign 0
+    textscale 0.166667
+    textfont 7
+    text "F   Defaults"
+    rect 175 447.1 155 14.222
+    name "sigil_defaults"
+}
+itemDef {
+    textalignx 0
+    textaligny 12.66
+    textscale 0.175926
+    rect 16 410 540 20
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+		name keyBindStatus
+		ownerdraw UI_KEYBINDSTATUS
+		text " "      
+		visible 0
+		decoration 
+	}
+itemDef 
+{
+    textalignx 0
+    textaligny 12.66
+    textscale 0.175926
+    rect 16 410 540 20
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+	name yesno_message
+	text "Select the Item to Toggle to Yes or No"      
+	visible 0
+	decoration 
+	}
+itemDef 
+{
+    textalignx 0
+    textaligny 12.66
+    textscale 0.175926
+    rect 16 410 540 20
+    textalign 0
+    textfont 7
+    backcolor 0 0 0 0
+    forecolor 0.906 0.875 0.808 .72
+    textstyle 0
+    border 0
+    style 0
+	name slider_message
+	text "Drag the Slider to Increase and Decrease"      
+	visible 0
+	decoration 
+	}
+}
+
+}

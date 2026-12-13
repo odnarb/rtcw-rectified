@@ -1,0 +1,103 @@
+--- a/SP/code/ui/ui_main.c
++++ b/SP/code/ui/ui_main.c
+@@ -41,6 +41,10 @@
+ #include "ui_local.h"
+ 
+ uiInfo_t uiInfo;
++
++static vmCvar_t ui_mouseSensitivity;
++static float ui_mouseRemainderX;
++static float ui_mouseRemainderY;
+ 
+ static const char *MonthAbbrev[] = {
+ 	"Jan","Feb","Mar",
+@@ -6765,6 +6769,7 @@
+ 
+ 	UI_RegisterCvars();
+ 	UI_InitMemory();
++	ui_mouseRemainderX = ui_mouseRemainderY = 0.0f;
+ 
+ 	// cache redundant calulations
+ 	trap_GetGlconfig( &uiInfo.uiDC.glconfig );
+@@ -6962,29 +6967,60 @@
+ UI_MouseEvent
+ =================
+ */
++// Convert relative mouse input to the same logical units used to draw the UI.
++// The cursor fields are integers, so retain fractions for slow/high-DPI input.
++static int UI_ScaleMouseDelta( int delta, float scale, float sensitivity, float *remainder ) {
++	int movement;
++
++	if ( scale <= 0.0f ) {
++		scale = 1.0f;
++	}
++	*remainder += delta * sensitivity / scale;
++	movement = (int)*remainder;
++	*remainder -= movement;
++	return movement;
++}
++
+ void _UI_MouseEvent( int dx, int dy ) {
+-	// update mouse screen position
+-	uiInfo.uiDC.cursorx += dx;
+-	if ( uiInfo.uiDC.cursorx < 0 ) {
++	float sensitivity;
++
++	trap_Cvar_Update( &ui_mouseSensitivity );
++	sensitivity = ui_mouseSensitivity.value;
++	if ( Q_isnan( sensitivity ) || !( sensitivity > 0.0f && sensitivity <= 10.0f ) ) {
++		sensitivity = 1.0f;
++	}
++
++	uiInfo.uiDC.cursorx += UI_ScaleMouseDelta( dx, uiInfo.uiDC.xscale, sensitivity, &ui_mouseRemainderX );
++	if ( uiInfo.uiDC.cursorx <= 0 ) {
+ 		uiInfo.uiDC.cursorx = 0;
+-	} else if ( uiInfo.uiDC.cursorx > SCREEN_WIDTH ) {
++		if ( ui_mouseRemainderX < 0.0f ) {
++			ui_mouseRemainderX = 0.0f;
++		}
++	} else if ( uiInfo.uiDC.cursorx >= SCREEN_WIDTH ) {
+ 		uiInfo.uiDC.cursorx = SCREEN_WIDTH;
+-	}
+-
+-	uiInfo.uiDC.cursory += dy;
+-	if ( uiInfo.uiDC.cursory < 0 ) {
++		if ( ui_mouseRemainderX > 0.0f ) {
++			ui_mouseRemainderX = 0.0f;
++		}
++	}
++
++	uiInfo.uiDC.cursory += UI_ScaleMouseDelta( dy, uiInfo.uiDC.yscale, sensitivity, &ui_mouseRemainderY );
++	if ( uiInfo.uiDC.cursory <= 0 ) {
+ 		uiInfo.uiDC.cursory = 0;
+-	} else if ( uiInfo.uiDC.cursory > SCREEN_HEIGHT ) {
++		if ( ui_mouseRemainderY < 0.0f ) {
++			ui_mouseRemainderY = 0.0f;
++		}
++	} else if ( uiInfo.uiDC.cursory >= SCREEN_HEIGHT ) {
+ 		uiInfo.uiDC.cursory = SCREEN_HEIGHT;
++		if ( ui_mouseRemainderY > 0.0f ) {
++			ui_mouseRemainderY = 0.0f;
++		}
+ 	}
+ 
+ 	if ( Menu_Count() > 0 ) {
+-		//menuDef_t *menu = Menu_GetFocused();
+-		//Menu_HandleMouseMove(menu, uiInfo.uiDC.cursorx, uiInfo.uiDC.cursory);
+ 		Display_MouseMove( NULL, uiInfo.uiDC.cursorx, uiInfo.uiDC.cursory );
+ 	}
+-
+-}
++}
++
+ 
+ void UI_LoadNonIngame( void ) {
+ 	const char *menuSet = UI_Cvar_VariableString( "ui_menuFiles" );
+@@ -7567,6 +7603,7 @@
+ 	{ &ui_useSuggestedWeapons, "cg_useSuggestedWeapons", "1", CVAR_ARCHIVE }, //----(SA)	added
+ 	{ &ui_emptyswitch, "cg_emptyswitch", "0", CVAR_ARCHIVE }, //----(SA)	added
+ 
++	{ &ui_mouseSensitivity, "ui_mouseSensitivity", "1", CVAR_ARCHIVE },
+ 	{ &ui_fixedAspect, "cg_fixedAspect", "0", CVAR_ARCHIVE | CVAR_LATCH },
+ 	{ &ui_fixedAspectFOV, "cg_fixedAspectFOV", "1", CVAR_ARCHIVE },
+ 

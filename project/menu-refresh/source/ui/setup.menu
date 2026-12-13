@@ -1,0 +1,17 @@
+#include "ui/menudef.h"
+{
+
+menuDef {
+ name "setup_menu"
+ rect 0 0 640 480
+ visible 0
+ fullScreen 1
+ style 0
+ border 0
+ focusColor 1 .949 .835 1
+ disableColor .906 .875 .808 .22
+ onOpen {  }
+ onESC { close setup_menu ; open main }
+}
+
+}

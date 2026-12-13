@@ -1,0 +1,685 @@
+{
+  "summary": {
+    "map": "maps/escape1.bsp",
+    "bsp_sha256": "85c901378af6415ecbf854863cc904b3c7b886f103459f00057ad0d2ea55b8c7",
+    "shader_records": 194,
+    "drawn_materials": 172,
+    "lightmapped_materials": 100,
+    "lightmapped_surfaces": 14750,
+    "total_surfaces": 15321,
+    "covered_surfaces": 13808,
+    "materials": 46,
+    "surface_percent": 90.125,
+    "world_surfaces": 13719,
+    "covered_world_surfaces": 12411,
+    "lightmap_pages": 42,
+    "covered_lightmap_pages": 42,
+    "nonempty_areas": 12,
+    "covered_areas": 11,
+    "basis": "Unique BSP draw surfaces by selected lightmapped shader, not screen area or runtime models."
+  },
+  "materials": [
+    {
+      "name": "textures/castle_door/door_c16",
+      "diffuse": "textures/castle_door/door_c16.jpg",
+      "width": 256,
+      "height": 512,
+      "category": "castle_door",
+      "shader_file": null,
+      "surface_count": 17,
+      "lightmaps": [
+        40,
+        41
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_door/door_c17",
+      "diffuse": "textures/castle_door/door_c17.jpg",
+      "width": 256,
+      "height": 512,
+      "category": "castle_door",
+      "shader_file": null,
+      "surface_count": 17,
+      "lightmaps": [
+        40,
+        41
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_floor/floor_c10_a",
+      "diffuse": "textures/castle_floor/floor_c10_a.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_floor",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 278,
+      "lightmaps": [
+        38,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_props/castle_c07",
+      "diffuse": "textures/castle_props/castle_c07.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_props",
+      "shader_file": null,
+      "surface_count": 4,
+      "lightmaps": [
+        39,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_props/castle_c11_a",
+      "diffuse": "textures/castle_props/castle_c11_A.jpg",
+      "width": 64,
+      "height": 256,
+      "category": "castle_props",
+      "shader_file": null,
+      "surface_count": 115,
+      "lightmaps": [
+        38,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_props/castle_c17",
+      "diffuse": "textures/castle_props/castle_c17.jpg",
+      "width": 64,
+      "height": 256,
+      "category": "castle_props",
+      "shader_file": null,
+      "surface_count": 49,
+      "lightmaps": [
+        36
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_props/castle_c20",
+      "diffuse": "textures/castle_props/castle_c20.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_props",
+      "shader_file": null,
+      "surface_count": 49,
+      "lightmaps": [
+        35
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_props/trim_c06",
+      "diffuse": "textures/castle_props/trim_c06.jpg",
+      "width": 256,
+      "height": 64,
+      "category": "castle_props",
+      "shader_file": null,
+      "surface_count": 48,
+      "lightmaps": [
+        35,
+        36
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_c19a",
+      "diffuse": "textures/castle_wall/castle_c19a.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 83,
+      "lightmaps": [
+        36
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_c22a",
+      "diffuse": "textures/castle_wall/castle_c22a.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 559,
+      "lightmaps": [
+        9,
+        10
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_c31",
+      "diffuse": "textures/castle_wall/castle_c31.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 709,
+      "lightmaps": [
+        15,
+        16,
+        17,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_c41",
+      "diffuse": "textures/castle_wall/castle_c41.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 3,
+      "lightmaps": [
+        38,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_c46_a",
+      "diffuse": "textures/castle_wall/castle_c46_a.tga",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 280,
+      "lightmaps": [
+        8,
+        9,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_c46_om_1",
+      "diffuse": "textures/castle_wall/castle_c46_om_1.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 53,
+      "lightmaps": [
+        5
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_c46_om_2",
+      "diffuse": "textures/castle_wall/castle_c46_om_2.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 241,
+      "lightmaps": [
+        18,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_c46_on_grid",
+      "diffuse": "textures/castle_wall/castle_c46_on_grid.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 1369,
+      "lightmaps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_c47",
+      "diffuse": "textures/castle_wall/castle_c47.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 587,
+      "lightmaps": [
+        17
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_d01",
+      "diffuse": "textures/castle_wall/castle_d01.jpg",
+      "width": 128,
+      "height": 128,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 74,
+      "lightmaps": [
+        17
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_grid_c19m",
+      "diffuse": "textures/castle_wall/castle_grid_c19m.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 111,
+      "lightmaps": [
+        7,
+        8,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_m01b_01dm",
+      "diffuse": "textures/castle_wall/castle_m01B_01dm.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 58,
+      "lightmaps": [
+        35
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_m03",
+      "diffuse": "textures/castle_wall/castle_m03.jpg",
+      "width": 128,
+      "height": 128,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 388,
+      "lightmaps": [
+        5,
+        6,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_m03_stepdm",
+      "diffuse": "textures/castle_wall/castle_m03_stepdm.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 257,
+      "lightmaps": [
+        19,
+        20,
+        21,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_m03a_step",
+      "diffuse": "textures/castle_wall/castle_m03a_step.jpg",
+      "width": 256,
+      "height": 128,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 71,
+      "lightmaps": [
+        35
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wall/castle_m04",
+      "diffuse": "textures/castle_wall/castle_m04.jpg",
+      "width": 128,
+      "height": 256,
+      "category": "castle_wall",
+      "shader_file": null,
+      "surface_count": 277,
+      "lightmaps": [
+        19
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wood/cwood_c10",
+      "diffuse": "textures/castle_wood/cwood_c10.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wood",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 313,
+      "lightmaps": [
+        15,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wood/cwood_c15",
+      "diffuse": "textures/castle_wood/cwood_c15.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wood",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 39,
+      "lightmaps": [
+        36,
+        40,
+        41
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wood/cwood_c18",
+      "diffuse": "textures/castle_wood/cwood_c18.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "castle_wood",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 137,
+      "lightmaps": [
+        36,
+        40,
+        41
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/castle_wood/cwood_mo6",
+      "diffuse": "textures/castle_wood/cwood_mo6.jpg",
+      "width": 64,
+      "height": 256,
+      "category": "castle_wood",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 370,
+      "lightmaps": [
+        19
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/cathedrale_wall/cathedrale_c06dm",
+      "diffuse": "textures/cathedrale_wall/cathedrale_c06dm.jpg",
+      "width": 512,
+      "height": 512,
+      "category": "cathedrale_wall",
+      "shader_file": null,
+      "surface_count": 109,
+      "lightmaps": [
+        36
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/chat/carpet_c11",
+      "diffuse": "textures/chat/carpet_c11.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "chat",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 27,
+      "lightmaps": [
+        38,
+        39
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/metal_misc/ametal_m03",
+      "diffuse": "textures/metal_misc/ametal_m03.jpg",
+      "width": 128,
+      "height": 128,
+      "category": "metal_misc",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 2569,
+      "lightmaps": [
+        6,
+        7,
+        40,
+        41
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/metal_misc/ametal_m04a",
+      "diffuse": "textures/metal_misc/ametal_m04a.jpg",
+      "width": 128,
+      "height": 128,
+      "category": "metal_misc",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 507,
+      "lightmaps": [
+        17,
+        40,
+        41
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/metal_misc/metal_m04dg",
+      "diffuse": "textures/metal_misc/metal_m04dg.jpg",
+      "width": 128,
+      "height": 128,
+      "category": "metal_misc",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 7,
+      "lightmaps": [
+        9
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/metal_misc/metal_m04dr2",
+      "diffuse": "textures/metal_misc/metal_m04dr2.jpg",
+      "width": 128,
+      "height": 128,
+      "category": "metal_misc",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 10,
+      "lightmaps": [
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/snow/s_cashudder_c01",
+      "diffuse": "textures/snow/s_cashudder_c01.jpg",
+      "width": 128,
+      "height": 256,
+      "category": "snow",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 44,
+      "lightmaps": [
+        18
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/snow/s_castle_c38",
+      "diffuse": "textures/snow/s_castle_c38.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "snow",
+      "shader_file": null,
+      "surface_count": 103,
+      "lightmaps": [
+        34,
+        35
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/snow/s_castle_m03_step_2a",
+      "diffuse": "textures/snow/s_castle_m03_step_2a.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "snow",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 701,
+      "lightmaps": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/snow/s_castle_m03a_step",
+      "diffuse": "textures/snow/s_castle_m03a_step.jpg",
+      "width": 256,
+      "height": 128,
+      "category": "snow",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 127,
+      "lightmaps": [
+        35
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/snow/s_castle_m04",
+      "diffuse": "textures/snow/s_castle_m04.jpg",
+      "width": 128,
+      "height": 256,
+      "category": "snow",
+      "shader_file": null,
+      "surface_count": 73,
+      "lightmaps": [
+        18,
+        19
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/snow/s_cathedrale_c06",
+      "diffuse": "textures/snow/s_cathedrale_c06.jpg",
+      "width": 512,
+      "height": 512,
+      "category": "snow",
+      "shader_file": null,
+      "surface_count": 528,
+      "lightmaps": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/snow/s_cwood_mo5c",
+      "diffuse": "textures/snow/s_cwood_mo5c.jpg",
+      "width": 64,
+      "height": 256,
+      "category": "snow",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 136,
+      "lightmaps": [
+        18,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/snow/s_grass_ml03a_s",
+      "diffuse": "textures/snow/s_grass_ml03a_s.jpg",
+      "width": 512,
+      "height": 512,
+      "category": "snow",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 3,
+      "lightmaps": [
+        39
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/snow/s_roof_c04dm",
+      "diffuse": "textures/snow/s_roof_c04dm.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "snow",
+      "shader_file": null,
+      "surface_count": 40,
+      "lightmaps": [
+        36,
+        37
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/town_wood/wood_c11",
+      "diffuse": "textures/town_wood/wood_c11.jpg",
+      "width": 256,
+      "height": 64,
+      "category": "town_wood",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 108,
+      "lightmaps": [
+        17,
+        18
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/wood/wood_m06a",
+      "diffuse": "textures/wood/wood_m06a.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "wood",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 140,
+      "lightmaps": [
+        13,
+        14,
+        15,
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/wood/wood_m12a",
+      "diffuse": "textures/wood/wood_m12.jpg",
+      "width": 64,
+      "height": 256,
+      "category": "wood",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 2020,
+      "lightmaps": [
+        10,
+        11,
+        12,
+        13,
+        40,
+        41
+      ],
+      "source_pack": "pak0.pk3"
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+--- a/code/ui/ui_main.c
++++ b/code/ui/ui_main.c
+@@ -2740,6 +2740,456 @@
+     if(y<top)trap_Cvar_SetValue("ui_sigilCreditsStart",uiInfo.uiDC.realTime);
+ }
+ 
++
++/*
++==============================================================================
++Sigil mission briefing (loading and ready screens), 2026-12-01.
++
++Drawn by ownerdraws 990-994 from ui/briefing.menu and ui/pregame.menu in
++sp_z_menu_refresh.pk3. The retail per-map text files are read unchanged:
++  orders file:      mission line, "Part N: Title", then paragraphs
++  objectives file:  "MISSION OBJECTIVES:" header, then one item per block
++Coordinates are the menu's 640x480 logical space; design sizes are 1080p
++pixels divided by 2.25 (SB_D).
++==============================================================================
++*/
++
++#define SB_D( v ) ( ( v ) / 2.25f )
++#define SB_MAX_OBJ 8
++
++typedef struct {
++	const char *map;
++	const char *objectives;
++	const char *orders;
++} sigilBriefFiles_t;
++
++static const sigilBriefFiles_t sigilBriefFiles[] = {
++	{ "escape1", "text/EnglishUSA/m1_l1_br_p1a.txt", "text/EnglishUSA/escape1.txt" },
++	{ "escape2", "text/EnglishUSA/m1_l2_br_p1a.txt", "text/EnglishUSA/escape2.txt" },
++	{ "tram", "text/EnglishUSA/m1_l3_br_p1a.txt", "text/EnglishUSA/tram.txt" },
++	{ "village1", "text/EnglishUSA/m2_l4_br_p1a.txt", "text/EnglishUSA/village1.txt" },
++	{ "crypt1", "text/EnglishUSA/m2_l5_br_p1a.txt", "text/EnglishUSA/crypt1.txt" },
++	{ "crypt2", "text/EnglishUSA/m2_l6_br_p1a.txt", "text/EnglishUSA/crypt2.txt" },
++	{ "church", "text/EnglishUSA/m2_l7_br_p1a.txt", "text/EnglishUSA/church.txt" },
++	{ "boss1", "text/EnglishUSA/m2_l8_br_p1a.txt", "text/EnglishUSA/boss1.txt" },
++	{ "forest", "text/EnglishUSA/m3_l9_br_p1a.txt", "text/EnglishUSA/forest.txt" },
++	{ "rocket", "text/EnglishUSA/m3_l10_br_p1a.txt", "text/EnglishUSA/rocket.txt" },
++	{ "baseout", "text/EnglishUSA/m3_l11_br_p1a.txt", "text/EnglishUSA/baseout.txt" },
++	{ "assault", "text/EnglishUSA/m3_l12_br_p1a.txt", "text/EnglishUSA/assault.txt" },
++	{ "sfm", "text/EnglishUSA/m4_l13_br_p1a.txt", "text/EnglishUSA/sfm.txt" },
++	{ "factory", "text/EnglishUSA/m4_l14_br_p1a.txt", "text/EnglishUSA/factory.txt" },
++	{ "trainyard", "text/EnglishUSA/m4_l15_br_p1a.txt", "text/EnglishUSA/trainyards.txt" },
++	{ "swf", "text/EnglishUSA/m4_l16_br_p1a.txt", "text/EnglishUSA/swf.txt" },
++	{ "norway", "text/EnglishUSA/m5_l17_br_p1a.txt", "text/EnglishUSA/norway.txt" },
++	{ "xlabs", "text/EnglishUSA/m5_l18_br_p1a.txt", "text/EnglishUSA/xlabs.txt" },
++	{ "boss2", "text/EnglishUSA/m5_l19_br_p1a.txt", "text/EnglishUSA/boss2.txt" },
++	{ "dam", "text/EnglishUSA/m6_l20_br_p1a.txt", "text/EnglishUSA/dam.txt" },
++	{ "village2", "text/EnglishUSA/m6_l21_br_p1a.txt", "text/EnglishUSA/village2.txt" },
++	{ "chateau", "text/EnglishUSA/m6_l22_br_p1a.txt", "text/EnglishUSA/chateau.txt" },
++	{ "dark", "text/EnglishUSA/m6_l23_br_p1a.txt", "text/EnglishUSA/dark.txt" },
++	{ "dig", "text/EnglishUSA/m7_l24_br_p1a.txt", "text/EnglishUSA/dig.txt" },
++	{ "castle", "text/EnglishUSA/m7_l25_br_p1a.txt", "text/EnglishUSA/castle.txt" },
++	{ "end", "text/EnglishUSA/m7_l26_br_p1a.txt", "text/EnglishUSA/end.txt" },
++	{ NULL, NULL, NULL }
++};
++
++static struct {
++	char map[64];
++	qboolean valid;
++	char mission[128];
++	char part[128];
++	char objectives[SB_MAX_OBJ][256];
++	int numObjectives;
++	char orders[4096];          // paragraphs separated by '\n'
++} sigilBrief;
++
++static const vec4_t sbIvory = { .906f, .875f, .808f, 1 };
++static const vec4_t sbFocus = { 1.0f, .949f, .835f, 1 };
++static const vec4_t sbBrass = { .827f, .667f, .376f, 1 };
++
++static int UI_SigilBriefRead( const char *path, char *out, int size ) {
++	fileHandle_t f;
++	int len, i, o = 0;
++	static char raw[8192];
++
++	out[0] = 0;
++	len = trap_FS_FOpenFile( path, &f, FS_READ );
++	if ( len <= 0 || !f ) {
++		if ( f ) {
++			trap_FS_FCloseFile( f );
++		}
++		return 0;
++	}
++	if ( len > 8191 ) {
++		len = 8191;
++	}
++	trap_FS_Read( raw, len, f );
++	trap_FS_FCloseFile( f );
++	raw[len] = 0;
++	// drop carriage returns and colour codes (^8 etc.)
++	for ( i = 0; i < len && o < size - 1; i++ ) {
++		if ( raw[i] == '\r' ) {
++			continue;
++		}
++		if ( raw[i] == Q_COLOR_ESCAPE && raw[i + 1] && raw[i + 1] != Q_COLOR_ESCAPE ) {
++			i++;
++			continue;
++		}
++		out[o++] = raw[i];
++	}
++	out[o] = 0;
++	return o;
++}
++
++// Splits text into blank-line separated blocks; each block's lines are trimmed
++// and joined with single spaces. Returns the number of blocks written.
++static int UI_SigilBriefBlocks( const char *text, char blocks[][1024], int maxBlocks, int blockSize ) {
++	int n = 0, len = 0;
++	const char *p = text;
++
++	while ( *p && n < maxBlocks ) {
++		const char *eol = strchr( p, '\n' );
++		int ll = eol ? (int)( eol - p ) : (int)strlen( p );
++		int s = 0, e = ll;
++		while ( s < e && ( p[s] == ' ' || p[s] == '\t' ) ) {
++			s++;
++		}
++		while ( e > s && ( p[e - 1] == ' ' || p[e - 1] == '\t' ) ) {
++			e--;
++		}
++		if ( e > s ) {
++			if ( len && len < blockSize - 1 ) {
++				blocks[n][len++] = ' ';
++			}
++			while ( s < e && len < blockSize - 1 ) {
++				blocks[n][len++] = p[s++];
++			}
++			blocks[n][len] = 0;
++		} else if ( len ) {
++			n++;
++			len = 0;
++		}
++		if ( !eol ) {
++			break;
++		}
++		p = eol + 1;
++	}
++	if ( len && n < maxBlocks ) {
++		n++;
++	}
++	return n;
++}
++
++static void UI_SigilBriefLoad( void ) {
++	const char *map = UI_Cvar_VariableString( "mapname" );
++	const sigilBriefFiles_t *bf;
++	static char text[8192];
++	static char blocks[32][1024];
++	int i, n;
++
++	if ( sigilBrief.map[0] && !Q_stricmp( sigilBrief.map, map ) ) {
++		return;
++	}
++	memset( &sigilBrief, 0, sizeof( sigilBrief ) );
++	Q_strncpyz( sigilBrief.map, map, sizeof( sigilBrief.map ) );
++
++	for ( bf = sigilBriefFiles; bf->map && Q_stricmp( bf->map, map ); bf++ ) {
++	}
++	if ( !bf->map ) {
++		return;
++	}
++
++	// orders: first two non-empty lines are the mission and part titles
++	if ( UI_SigilBriefRead( bf->orders, text, sizeof( text ) ) ) {
++		char *p = text;
++		int line = 0;
++		while ( *p && line < 2 ) {
++			char *eol = strchr( p, '\n' );
++			char buf[256];
++			int ll = eol ? (int)( eol - p ) : (int)strlen( p );
++			char *b = buf;
++			int e;
++			Q_strncpyz( buf, p, ll + 1 < (int)sizeof( buf ) ? ll + 1 : (int)sizeof( buf ) );
++			while ( *b == ' ' || *b == '\t' ) {
++				b++;
++			}
++			e = strlen( b );
++			while ( e > 0 && ( b[e - 1] == ' ' || b[e - 1] == '\t' ) ) {
++				b[--e] = 0;
++			}
++			if ( b[0] ) {
++				Q_strncpyz( line == 0 ? sigilBrief.mission : sigilBrief.part, b, sizeof( sigilBrief.mission ) );
++				line++;
++			}
++			if ( !eol ) {
++				p += ll;
++				break;
++			}
++			p = eol + 1;
++		}
++		// "Part 1: Escape!" -> "Escape!"
++		if ( !Q_stricmpn( sigilBrief.part, "Part", 4 ) ) {
++			char *c = strchr( sigilBrief.part, ':' );
++			if ( c && c - sigilBrief.part < 10 ) {
++				char tmp[128];
++				c++;
++				while ( *c == ' ' ) {
++					c++;
++				}
++				Q_strncpyz( tmp, c, sizeof( tmp ) );
++				Q_strncpyz( sigilBrief.part, tmp, sizeof( sigilBrief.part ) );
++			}
++		}
++		n = UI_SigilBriefBlocks( p, blocks, 32, 1024 );
++		for ( i = 0; i < n; i++ ) {
++			if ( i ) {
++				Q_strcat( sigilBrief.orders, sizeof( sigilBrief.orders ), "\n" );
++			}
++			Q_strcat( sigilBrief.orders, sizeof( sigilBrief.orders ), blocks[i] );
++		}
++	}
++
++	// objectives: skip the "MISSION OBJECTIVES:" header block
++	if ( UI_SigilBriefRead( bf->objectives, text, sizeof( text ) ) ) {
++		n = UI_SigilBriefBlocks( text, blocks, 32, 1024 );
++		for ( i = 0; i < n && sigilBrief.numObjectives < SB_MAX_OBJ; i++ ) {
++			char *b = blocks[i];
++			char *h = (char *)Q_stristr( b, "OBJECTIVES:" );
++			if ( h ) {
++				b = h + strlen( "OBJECTIVES:" );
++				while ( *b == ' ' ) {
++					b++;
++				}
++				if ( !*b ) {
++					continue;
++				}
++			}
++			Q_strncpyz( sigilBrief.objectives[sigilBrief.numObjectives++], b, 256 );
++		}
++	}
++	sigilBrief.valid = sigilBrief.mission[0] || sigilBrief.orders[0];
++}
++
++// Word-wraps one paragraph; draws it when draw is set. Returns the number of lines.
++static int UI_SigilBriefWrap( float x, float y, float width, float lineH, int font, float scale,
++							  const vec4_t color, const char *text, qboolean draw, int maxLines ) {
++	char line[512];
++	const char *p = text;
++	int lines = 0;
++
++	while ( *p && ( maxLines <= 0 || lines < maxLines ) ) {
++		int n = 0, last = -1;
++		while ( p[n] && n < (int)sizeof( line ) - 2 ) {
++			line[n] = p[n];
++			line[n + 1] = 0;
++			if ( p[n] == ' ' ) {
++				last = n;
++			}
++			if ( Text_Width( line, font, scale, 0 ) > width && n > 0 ) {
++				break;
++			}
++			n++;
++		}
++		if ( p[n] && last > 0 ) {
++			n = last;
++		}
++		Q_strncpyz( line, p, n + 1 );
++		if ( draw ) {
++			if ( maxLines > 0 && lines == maxLines - 1 && p[n] ) {
++				// last allowed line of a clipped paragraph
++				int k = strlen( line );
++				while ( k > 0 && Text_Width( va( "%s...", line ), font, scale, 0 ) > width ) {
++					line[--k] = 0;
++				}
++				Q_strcat( line, sizeof( line ), "..." );
++			}
++			Text_Paint( x, y + lines * lineH, font, scale, (float *)color, line, 0, 0, 0 );
++		}
++		lines++;
++		p += n;
++		while ( *p == ' ' ) {
++			p++;
++		}
++	}
++	return lines;
++}
++
++static float UI_SigilScreenRight( void ) {
++	// logical x of the right-hand 6.25% margin, in the same space as item rects
++	return ( DC->glconfig.vidWidth * ( 1.0f - 0.0625f ) - DC->xBias ) / DC->xscale;
++}
++
++static float UI_SigilScreenWidth( void ) {
++	return DC->glconfig.vidWidth / DC->xscale;
++}
++
++static void UI_SigilOutline( float x, float y, float w, float h, const vec4_t c ) {
++	float t = SB_D( 1 );
++	if ( DC->yscale > 0 && t < 1.0f / DC->yscale ) {
++		t = 1.0f / DC->yscale;      // never thinner than one screen pixel
++	}
++	DC->fillRect( x, y, w, t, (float *)c );
++	DC->fillRect( x, y + h - t, w, t, (float *)c );
++	DC->fillRect( x, y, t, h, (float *)c );
++	DC->fillRect( x + w - t, y, t, h, (float *)c );
++}
++
++// 990: left rail (mission, title, objectives, orders), from rect top to rect bottom
++static void UI_SigilBriefRail( rectDef_t *rect ) {
++	float x = rect->x, y = rect->y, bottom = rect->y + rect->h;
++	float width = rect->w, titleScale, s, bodyScale, bodyLineH;
++	char title[128];
++	vec4_t c;
++	int i;
++	static char paras[16][1024];
++	int numParas, totalLines, maxW;
++
++	UI_SigilBriefLoad();
++	if ( !sigilBrief.valid ) {
++		return;
++	}
++	if ( width > UI_SigilScreenWidth() * 0.5f ) {
++		width = UI_SigilScreenWidth() * 0.5f;
++	}
++
++	// mission caps (brass)
++	Text_Paint( x, y + SB_D( 18 ), 9, 20.0f / 108, (float *)sbBrass, Q_strupr( va( "%s", sigilBrief.mission ) ), 0, 0, 0 );
++	y += SB_D( 30 );
++
++	// part title, large; shrinks to fit the rail
++	Q_strncpyz( title, sigilBrief.part, sizeof( title ) );
++	Q_strupr( title );
++	titleScale = 72.0f / 108;
++	maxW = Text_Width( title, 5, titleScale, 0 );
++	if ( maxW > width ) {
++		titleScale *= width / maxW;
++	}
++	Text_Paint( x, y + SB_D( 72 ) * 0.86f * ( titleScale / ( 72.0f / 108 ) ), 5, titleScale, (float *)sbFocus, title, 0, 0, 0 );
++	y += SB_D( 72 ) * ( titleScale / ( 72.0f / 108 ) ) + SB_D( 64 );
++
++	// objectives
++	if ( sigilBrief.numObjectives ) {
++		Text_Paint( x, y + SB_D( 18 ), 9, 20.0f / 108, (float *)sbBrass, "OBJECTIVES", 0, 0, 0 );
++		y += SB_D( 44 );
++		s = 25.0f / 108;
++		for ( i = 0; i < sigilBrief.numObjectives; i++ ) {
++			// outlined diamond stand-in: small brass square, centred on the first line
++			UI_SigilOutline( x + SB_D( 2 ), y + SB_D( 9 ), SB_D( 10 ), SB_D( 10 ), sbBrass );
++			y += UI_SigilBriefWrap( x + SB_D( 30 ), y + SB_D( 20 ), width - SB_D( 30 ), SB_D( 35 ), 7, s, sbIvory,
++									sigilBrief.objectives[i], qtrue, 0 ) * SB_D( 35 ) + SB_D( 10 );
++		}
++		y += SB_D( 30 );
++	}
++
++	// orders: shrink the body text until it fits; clip at the last fitting line if needed
++	if ( !sigilBrief.orders[0] || y + SB_D( 80 ) > bottom ) {
++		return;
++	}
++	Text_Paint( x, y + SB_D( 18 ), 9, 20.0f / 108, (float *)sbBrass, "ORDERS", 0, 0, 0 );
++	y += SB_D( 44 );
++	{
++		char *p = sigilBrief.orders, *nl;
++		numParas = 0;
++		while ( p && *p && numParas < 16 ) {
++			nl = strchr( p, '\n' );
++			Q_strncpyz( paras[numParas++], p, nl ? ( nl - p + 1 < 1024 ? nl - p + 1 : 1024 ) : 1024 );
++			p = nl ? nl + 1 : NULL;
++		}
++	}
++	for ( bodyScale = 22.0f / 108; ; bodyScale -= 1.0f / 108 ) {
++		bodyLineH = bodyScale * 108 * 1.5f / 2.25f;
++		totalLines = 0;
++		for ( i = 0; i < numParas; i++ ) {
++			totalLines += UI_SigilBriefWrap( 0, 0, width, bodyLineH, 6, bodyScale, sbIvory, paras[i], qfalse, 0 );
++		}
++		if ( y + totalLines * bodyLineH + ( numParas - 1 ) * bodyLineH * 0.6f <= bottom || bodyScale <= 18.0f / 108 ) {
++			break;
++		}
++	}
++	c[0] = sbIvory[0]; c[1] = sbIvory[1]; c[2] = sbIvory[2]; c[3] = .72f;
++	for ( i = 0; i < numParas; i++ ) {
++		int room = (int)( ( bottom - y ) / bodyLineH );
++		int n;
++		if ( room <= 0 ) {
++			break;
++		}
++		n = UI_SigilBriefWrap( x, y + bodyScale * 108 / 2.25f, width, bodyLineH, 6, bodyScale, c, paras[i], qtrue, room );
++		y += n * bodyLineH + bodyLineH * 0.6f;
++	}
++}
++
++// 991: loading bar across the screen, with the map name and percentage
++static void UI_SigilBriefLoadBar( rectDef_t *rect ) {
++	char hunkBuf[MAX_QPATH];
++	int expectedHunk;
++	float frac = 0, w = UI_SigilScreenRight() - rect->x;
++	vec4_t track = { .906f, .875f, .808f, .18f }, label = { .906f, .875f, .808f, .55f };
++	const char *map = UI_Cvar_VariableString( "mapname" );
++
++	trap_Cvar_VariableStringBuffer( "com_expectedhunkusage", hunkBuf, sizeof( hunkBuf ) );
++	expectedHunk = atoi( hunkBuf );
++	if ( expectedHunk > 0 ) {
++		frac = (float)ui_hunkUsed.integer / (float)expectedHunk;
++		if ( frac > 0.97f ) {
++			frac = 0.97f;   // never 100% before the game is in
++		}
++	}
++	DC->fillRect( rect->x, rect->y, w, SB_D( 2 ), track );
++	if ( frac > 0 ) {
++		DC->fillRect( rect->x, rect->y, w * frac, SB_D( 2 ), (float *)sbBrass );
++	}
++	Text_Paint( rect->x, rect->y + SB_D( 12 + 15 ), 8, 18.0f / 108, label, Q_strupr( va( "LOADING %s", map ) ), 0, 0, 0 );
++	if ( expectedHunk > 0 ) {
++		const char *pc = va( "%d%%", (int)( frac * 100 + 0.5f ) );
++		Text_Paint( rect->x + w - Text_Width( pc, 8, 18.0f / 108, 0 ), rect->y + SB_D( 12 + 15 ), 8, 18.0f / 108, label, pc, 0, 0, 0 );
++	}
++}
++
++// 992: ready prompt: keycap + BEGIN MISSION
++static void UI_SigilBriefBegin( rectDef_t *rect ) {
++	float x = rect->x, y = rect->y;
++	float ks = 16.0f / 108, kw = Text_Width( "ENTER", 9, ks, 0 ) + SB_D( 20 ), kh = SB_D( 34 );
++	vec4_t edge = { .906f, .875f, .808f, .4f };
++	float pulse = 0.75f + 0.25f * sin( uiInfo.uiDC.realTime / 400.0f );
++	vec4_t c;
++
++	UI_SigilOutline( x, y, kw, kh, edge );
++	Text_Paint( x + SB_D( 10 ), y + kh * 0.5f + SB_D( 6 ), 9, ks, (float *)sbIvory, "ENTER", 0, 0, 0 );
++	c[0] = sbFocus[0]; c[1] = sbFocus[1]; c[2] = sbFocus[2]; c[3] = pulse;
++	Text_Paint( x + kw + SB_D( 16 ), y + kh * 0.5f + SB_D( 8 ), 8, 22.0f / 108, c, "BEGIN MISSION", 0, 0, 0 );
++}
++
++// 993: the retail dossier levelshot as a card (wide screens only; see sigil_wide_ items)
++static void UI_SigilBriefDossier( rectDef_t *rect ) {
++	const char *map = UI_Cvar_VariableString( "mapname" );
++	qhandle_t shot;
++	vec4_t shadow = { 0, 0, 0, .35f };
++	float size = rect->w, y = rect->y + SB_D( 34 );
++
++	if ( !map[0] ) {
++		return;
++	}
++	// Sigil recon print for this mission (pack: gfx/briefing/dossier_<map>.png, with its tilt and
++	// drop shadow baked in); fall back to the retail parchment levelshot.
++	shot = trap_R_RegisterShaderNoMip( va( "gfx/briefing/dossier_%s", map ) );
++	if ( shot ) {
++		vec4_t warm = { 1.0f, .96f, .89f, 1 };   // the prints are stored grey; give them a faint silver-gelatin warmth
++		Text_Paint( rect->x, rect->y + SB_D( 18 ), 9, 20.0f / 108, (float *)sbBrass, "FIELD DOSSIER", 0, 0, 0 );
++		UI_SetColor( warm );
++		UI_DrawHandlePic( rect->x, y, size, size, shot );
++		UI_SetColor( NULL );
++		return;
++	}
++	shot = trap_R_RegisterShaderNoMip( va( "levelshots/%s.tga", map ) );
++	if ( !shot ) {
++		return;
++	}
++	Text_Paint( rect->x, rect->y + SB_D( 18 ), 9, 20.0f / 108, (float *)sbBrass, "FIELD DOSSIER", 0, 0, 0 );
++	DC->fillRect( rect->x + SB_D( 10 ), y + SB_D( 18 ), size, size, shadow );
++	DC->fillRect( rect->x + SB_D( 4 ), y + SB_D( 8 ), size, size, shadow );
++	UI_DrawHandlePic( rect->x, y, size, size, shot );
++}
++
+ static void UI_OwnerDraw( float x, float y, float w, float h, float text_x, float text_y, int ownerDraw, int ownerDrawFlags, int align, float special, int font, float scale, vec4_t color, qhandle_t shader, int textStyle ) {
+ 	rectDef_t rect;
+ 
+@@ -2768,6 +3218,10 @@
+     case 999:
+         UI_SigilCredits(x,y, w-40, y+h);
+         break;
++    case 990: UI_SigilBriefRail( &rect ); break;        // Sigil briefing rail
++    case 991: UI_SigilBriefLoadBar( &rect ); break;     // Sigil loading bar
++    case 992: UI_SigilBriefBegin( &rect ); break;       // Sigil "Enter / Begin mission"
++    case 993: UI_SigilBriefDossier( &rect ); break;     // Sigil dossier card
+ 
+ 	case UI_HANDICAP:
+ 		UI_DrawHandicap( &rect, font, scale, color, textStyle );
+@@ -5185,6 +5639,38 @@
+ 			//----(SA)	end
+ 
+ 			//----(SA)	added
++		} else if ( Q_stricmp( name, "SigilRestartCheck" ) == 0 ) {
++			// Sigil pause menu: is there a mission-start save for this map? (save/autosave/<map>.svg is
++			// written by the game when the level begins; "current" is the last save/load/checkpoint)
++			char map[MAX_QPATH];
++			fileHandle_t f = 0;
++			int len = 0;
++			trap_Cvar_VariableStringBuffer( "mapname", map, sizeof( map ) );
++			if ( map[0] ) {
++				len = trap_FS_FOpenFile( va( "save/autosave/%s.svg", map ), &f, FS_READ );
++				if ( f ) {
++					trap_FS_FCloseFile( f );
++				}
++			}
++			trap_Cvar_Set( "ui_sigilRestartFromStart", len > 0 ? "1" : "0" );
++		} else if ( Q_stricmp( name, "SigilRestartMission" ) == 0 ) {
++			// Restart Mission: back to the start of the map (its mission-start autosave, which keeps the
++			// weapons and health carried into the level); falls back to the last checkpoint.
++			char map[MAX_QPATH];
++			fileHandle_t f = 0;
++			int len = 0;
++			trap_Cvar_VariableStringBuffer( "mapname", map, sizeof( map ) );
++			if ( map[0] ) {
++				len = trap_FS_FOpenFile( va( "save/autosave/%s.svg", map ), &f, FS_READ );
++				if ( f ) {
++					trap_FS_FCloseFile( f );
++				}
++			}
++			if ( len > 0 ) {
++				trap_Cmd_ExecuteText( EXEC_APPEND, va( "loadgame autosave/%s\n", map ) );
++			} else {
++				trap_Cmd_ExecuteText( EXEC_APPEND, "loadgame current\n" );
++			}
+ 		} else if ( Q_stricmp( name, "playerstart" ) == 0 ) {
+ 			trap_Cmd_ExecuteText( EXEC_APPEND, "fade 0 0 0 0 3\n" );    // fade screen up
+ 			trap_Cvar_Set( "g_playerstart", "1" );                 // set cvar which will trigger "playerstart" in script
+--- a/code/client/cl_keys.c
++++ b/code/client/cl_keys.c
+@@ -2334,7 +2334,12 @@
+ 			// any key gets out of clipboard
+ 			key = K_ESCAPE;
+ 		} else if ( activeMenu == UIMENU_PREGAME ) {
+-			if ( key != K_MOUSE1 ) {
++			// Sigil briefing: Enter / Space begin the mission like the click does
++			// (the menu maps them with execKeyInt). Everything else is still eaten.
++			if ( key == K_KP_ENTER ) {
++				key = K_ENTER;
++			}
++			if ( key != K_MOUSE1 && key != K_ENTER && key != K_SPACE ) {
+ 				return; // eat all keys except mouse click
+ 			}
+ 		} else {

@@ -1,0 +1,378 @@
+--- a/code/cgame/cg_sigilhud.c
++++ b/code/cgame/cg_sigilhud.c
+@@ -118,7 +118,7 @@
+ 	qboolean ready;
+ 	qboolean fontsOk;
+ 	fontInfo_t bold, semi, boldSmall, semiSmall;
+-	qhandle_t white, dot, ring, disc, ramp;
++	qhandle_t white, dot, ring, disc, ramp, diamond, diamondO;
+ 	qhandle_t icon[SI_COUNT];
+ 	qhandle_t weap[WP_NUM_WEAPONS];
+ } shAssets_t;
+@@ -170,6 +170,8 @@
+ 	sh.ring = trap_R_RegisterShaderNoMip( "gfx/hud/sigil/ring" );
+ 	sh.disc = trap_R_RegisterShaderNoMip( "gfx/hud/sigil/disc" );
+ 	sh.ramp = trap_R_RegisterShaderNoMip( "gfx/hud/sigil/ramp" );
++	sh.diamond = trap_R_RegisterShaderNoMip( "gfx/hud/sigil/diamond" );
++	sh.diamondO = trap_R_RegisterShaderNoMip( "gfx/hud/sigil/diamond_o" );
+ 
+ 	for ( i = 0; i < SI_COUNT; i++ ) {
+ 		sh.icon[i] = trap_R_RegisterShaderNoMip( va( "gfx/hud/sigil/%s", shIconNames[i] ) );
+@@ -1297,3 +1299,288 @@
+ 	SH_DrawHintChip();
+ 	trap_R_SetColor( NULL );
+ }
++
++/*
++==============================================================================
++Notices, mission failed, cutscene hint, pickups, holdables (2026-12-01)
++Bench: project/model-review/concepts/index.html (Transition screens).
++==============================================================================
++*/
++
++typedef enum { SHN_NEUTRAL, SHN_GOOD, SHN_BLOCKED } shNoticeKind_t;
++static shNoticeKind_t shNoticeKind;
++static int shFailPrintTime;     // == cg.centerPrintTime while the current center print is a mission fail
++static int shCamStart, shCamWas;
++
++// called from CG_CenterPrint with the untranslated string (after cg.centerPrintTime is set)
++void CG_SigilHUD_NoteCenterPrint( const char *key ) {
++	shFailPrintTime = 0;
++	shNoticeKind = SHN_NEUTRAL;
++	if ( !key ) {
++		return;
++	}
++	if ( !Q_strncmp( key, "missionfail", 11 ) ) {
++		shFailPrintTime = cg.centerPrintTime;
++	} else if ( !Q_stricmp( key, "gamesaved" ) || !Q_stricmp( key, "secretarea" ) || !Q_stricmp( key, "drankwine" ) ) {
++		shNoticeKind = SHN_GOOD;
++	} else if ( !Q_stricmp( key, "objectivesnotcomplete" ) || !Q_stricmp( key, "noitem" ) ) {
++		shNoticeKind = SHN_BLOCKED;
++	}
++}
++
++// split a center print into lines (newline or a literal backslash + n), max 4
++static int SH_SplitLines( const char *s, char lines[4][128] ) {
++	int n = 0, l = 0;
++	memset( lines, 0, 4 * 128 );
++	for ( ; *s && n < 4; s++ ) {
++		if ( *s == '\n' || ( s[0] == '\\' && s[1] == 'n' ) ) {
++			if ( s[0] == '\\' ) {
++				s++;
++			}
++			if ( l ) {
++				n++;
++			}
++			l = 0;
++			continue;
++		}
++		if ( l < 127 ) {
++			lines[n][l++] = *s;
++		}
++	}
++	if ( l && n < 4 ) {
++		n++;
++	}
++	return n;
++}
++
++static void SH_Diamond( float cx, float cy, float size, qboolean hollow, const vec4_t c, float a ) {
++	qhandle_t h = hollow ? sh.diamondO : sh.diamond;
++	if ( !h ) {
++		SH_Fill( cx - size * 0.35f, cy - size * 0.35f, size * 0.7f, size * 0.7f, c, a );
++		return;
++	}
++	SH_SetColor( shBlack, a * 0.6f );
++	SH_Pic( cx - size * 0.5f, cy - size * 0.5f + D( 1.5f ), size, size, h );
++	SH_SetColor( c, a );
++	SH_Pic( cx - size * 0.5f, cy - size * 0.5f, size, size, h );
++}
++
++static void SH_DrawMissionFailed( void ) {
++	char lines[4][128];
++	int n = SH_SplitLines( cg.centerPrint, lines );
++	qboolean dead = cg.snap && cg.snap->ps.stats[STAT_HEALTH] <= 0;
++	float t = (float)( cg.time - shFailPrintTime );
++	float a = SH_Clamp01( t / 700.0f ), x = shW * 0.0625f, y = shH * 0.40f;
++	const char *reason = n > 1 ? lines[1] : ( dead ? "You were killed." : "" );
++	const char *next = dead ? "Press Fire or Use to load your last save" : "Returning to your last save";
++
++	// darken and cool the frozen scene, heavier on the text side
++	SH_Fill( 0, 0, shW, shH, shVoid, 0.45f * a );
++	SH_SetColor( shVoid, 0.55f * a );
++	trap_R_DrawStretchPic( 0, 0, shW * 0.62f, shH, 1, 0, 0, 1, sh.ramp );
++	SH_Fill( 0, 0, shW, shH, shEmber, 0.05f * a );
++
++	SH_Tag( x, y, "Mission failed", 20, 0.24f, shBrass, 0.85f * a, SHA_LEFT );
++	if ( reason[0] ) {
++		SH_Text( x, y + D( 64 ), reason, SHF_SEMI, D( 52 ), 0, shFocus, a, SHA_LEFT );
++	}
++	SH_Fill( x, y + D( reason[0] ? 96 : 28 ), D( 420 ), D( 1.5f ), shBrass, 0.55f * a );
++	if ( !dead || t > 1700 ) {
++		float na = dead ? a * SH_Clamp01( ( t - 1700 ) / 500.0f ) : a;
++		SH_Text( x, y + D( reason[0] ? 140 : 72 ), next, SHF_SEMI, D( 26 ), 0, shIvory, 0.72f * na, SHA_LEFT );
++	}
++}
++
++// replaces CG_DrawCenterString while the Sigil HUD is active; returns qfalse to fall back to retail
++qboolean CG_SigilHUD_DrawCenter( void ) {
++	char lines[4][128];
++	float *fade, a, y, px;
++	int n, i;
++	qboolean caps;
++
++	if ( !CG_SigilHUD_Active() || !cg.centerPrintTime ) {
++		return qfalse;
++	}
++	SH_BeginFrame();
++
++	if ( shFailPrintTime && shFailPrintTime == cg.centerPrintTime ) {
++		if ( ( cg.snap && cg.snap->ps.stats[STAT_HEALTH] <= 0 ) || cg.time - shFailPrintTime < 12000 ) {
++			SH_DrawMissionFailed();
++			trap_R_SetColor( NULL );
++		}
++		return qtrue;
++	}
++
++	fade = CG_FadeColor( cg.centerPrintTime, 1000 * cg_centertime.value );
++	if ( !fade ) {
++		return qtrue;
++	}
++	a = fade[3];
++	n = SH_SplitLines( cg.centerPrint, lines );
++	if ( !n ) {
++		return qtrue;
++	}
++	// short single notices read as a brass-marked tag; anything longer (map messages) as a sentence
++	caps = ( n == 1 && strlen( lines[0] ) <= 32 );
++	px = caps ? 22.0f : 28.0f;
++	y = shH * 0.22f;
++
++	for ( i = 0; i < n; i++ ) {
++		float w;
++		if ( caps ) {
++			w = SH_TextWidth( SH_Upper( lines[i] ), SHF_BOLD, D( px ), 0.16f );
++			if ( shNoticeKind != SHN_NEUTRAL ) {
++				SH_Diamond( shW * 0.5f - w * 0.5f - D( 11 ), y - D( px ) * 0.36f, D( 16 ), shNoticeKind == SHN_BLOCKED,
++							shNoticeKind == SHN_GOOD ? shBrass : shIvory, a );
++			}
++			SH_Tag( shW * 0.5f + ( shNoticeKind != SHN_NEUTRAL ? D( 11 ) : 0 ), y, lines[i], px, 0.16f,
++					shNoticeKind == SHN_BLOCKED ? shIvory : shFocus, a, SHA_CENTER );
++		} else {
++			SH_Text( shW * 0.5f, y, lines[i], SHF_SEMI, D( px ), 0, shFocus, a, SHA_CENTER );
++		}
++		y += D( px * 1.45f );
++	}
++	trap_R_SetColor( NULL );
++	return qtrue;
++}
++
++// in-engine cutscene: quiet skip hint in the lower letterbox bar for the first seconds
++// (Esc / Space / Enter send cameraInterrupt, cl_keys.c)
++void CG_SigilHUD_Cutscene( void ) {
++	float a, barH, t, x, base, lw, kw;
++	if ( !CG_SigilHUD_Active() ) {
++		return;
++	}
++	if ( !cg.cameraMode ) {
++		shCamWas = 0;
++		return;
++	}
++	if ( !shCamWas ) {
++		shCamWas = 1;
++		shCamStart = cg.time;
++	}
++	t = (float)( cg.time - shCamStart );
++	if ( t < 600 || t > 6500 ) {
++		return;
++	}
++	a = SH_Clamp01( ( t - 600 ) / 500.0f ) * SH_Clamp01( ( 6500 - t ) / 800.0f );
++	SH_BeginFrame();
++	barH = ( shH - cg.refdef.height ) * 0.5f;
++	if ( barH < D( 40 ) ) {
++		barH = D( 40 );
++	}
++	x = shW - shW * 0.0625f;
++	base = shH - barH * 0.5f + D( 7 );
++	lw = SH_TextWidth( "SKIP", SHF_BOLD, D( 16 ), 0.16f );
++	kw = SH_TextWidth( "ESC", SHF_BOLD, D( 13 ), 0.1f ) + D( 16 );
++	SH_Tag( x, base, "Skip", 16, 0.16f, shIvory, 0.6f * a, SHA_RIGHT );
++	x -= lw + D( 14 ) + kw;
++	// key cap: hairline box
++	SH_Fill( x, base - D( 19 ), kw, D( 1 ), shIvory, 0.45f * a );
++	SH_Fill( x, base + D( 6 ), kw, D( 1 ), shIvory, 0.45f * a );
++	SH_Fill( x, base - D( 19 ), D( 1 ), D( 26 ), shIvory, 0.45f * a );
++	SH_Fill( x + kw - D( 1 ), base - D( 19 ), D( 1 ), D( 26 ), shIvory, 0.45f * a );
++	SH_Tag( x + kw * 0.5f, base, "Esc", 13, 0.1f, shIvory, 0.7f * a, SHA_CENTER );
++	trap_R_SetColor( NULL );
++}
++
++// item pickup line above the vitals (replaces CG_DrawPickupItem's 10px text)
++qboolean CG_SigilHUD_Pickup( const char *text, int item ) {
++	float *fade, a, x, y, M;
++	qhandle_t icon = 0;
++	if ( !CG_SigilHUD_Active() ) {
++		return qfalse;
++	}
++	fade = CG_FadeColor( cg.itemPickupTime, 3000 );
++	if ( !fade ) {
++		return qtrue;
++	}
++	SH_BeginFrame();
++	a = fade[3];
++	M = D( 56 );
++	x = M;
++	y = shH - M - D( 120 ) - D( cg_youGotMail.integer ? 48 : 0 );
++	if ( item > 0 && item < bg_numItems ) {
++		icon = cg_items[item].icons[0];
++	}
++	if ( icon ) {
++		vec4_t c = { 1, 1, 1, a };
++		SH_SetColor( shBlack, 0.5f * a );
++		SH_Pic( x, y - D( 30 ) + D( 2 ), D( 38 ), D( 38 ), icon );
++		trap_R_SetColor( c );
++		SH_Pic( x, y - D( 30 ), D( 38 ), D( 38 ), icon );
++		x += D( 38 + 14 );
++	} else {
++		SH_Diamond( x + D( 8 ), y - D( 9 ), D( 14 ), qfalse, shBrass, a );
++		x += D( 16 + 12 );
++	}
++	SH_Text( x, y, text, SHF_SEMI, D( 26 ), 0, shFocus, a, SHA_LEFT );
++	trap_R_SetColor( NULL );
++	return qtrue;
++}
++
++// holdable select: a Sigil row of item icons, lower centre
++qboolean CG_SigilHUD_HoldableSelect( void ) {
++	int bits, i, count = 0;
++	float *fade, a, x, y, size, gap;
++	if ( !CG_SigilHUD_Active() ) {
++		return qfalse;
++	}
++	if ( cg.predictedPlayerState.stats[STAT_HEALTH] <= 0 ) {
++		return qtrue;
++	}
++	fade = CG_FadeColor( cg.holdableSelectTime, HOLDABLE_SELECT_TIME );
++	if ( !fade ) {
++		return qtrue;
++	}
++	cg.itemPickupTime = 0;
++	bits = cg.snap->ps.stats[STAT_HOLDABLE_ITEM];
++	for ( i = 1; i <= HI_BOOK3; i++ ) {
++		if ( ( bits & ( 1 << i ) ) && cg.predictedPlayerState.holdable[i] ) {
++			count++;
++		}
++	}
++	if ( !count ) {
++		return qtrue;
++	}
++	SH_BeginFrame();
++	a = fade[3];
++	size = D( 64 );
++	gap = D( 26 );
++	x = shW * 0.5f - ( count * size + ( count - 1 ) * gap ) * 0.5f;
++	y = shH * 0.70f;
++	for ( i = 1; i <= HI_BOOK3; i++ ) {
++		int amount = cg.predictedPlayerState.holdable[i];
++		gitem_t *item;
++		qhandle_t icon;
++		qboolean cur = ( i == cg.holdableSelect );
++		vec4_t c;
++		if ( !( bits & ( 1 << i ) ) || !amount || !( item = BG_FindItemForHoldable( i ) ) ) {
++			continue;
++		}
++		CG_RegisterItemVisuals( item - bg_itemlist );
++		icon = cg_items[item - bg_itemlist].icons[i == HI_WINE ? 2 - ( ( amount > 3 ? 3 : amount ) - 1 ) : 0];
++		if ( cur ) {
++			SH_Fill( x - D( 10 ), y - D( 10 ), size + D( 20 ), size + D( 20 ), shBrass, 0.16f * a );
++			SH_Fill( x - D( 10 ), y + size + D( 8 ), size + D( 20 ), D( 2 ), shBrass, a );
++		}
++		c[0] = c[1] = c[2] = 1;
++		c[3] = a * ( cur ? 1.0f : 0.5f );
++		trap_R_SetColor( c );
++		SH_Pic( x, y, size, size, icon );
++		if ( amount > 1 ) {
++			char num[8];
++			Com_sprintf( num, sizeof( num ), "%i", amount );
++			SH_Text( x + size, y + size, num, SHF_BOLD, D( 22 ), 0, shFocus, a, SHA_RIGHT );
++		}
++		x += size + gap;
++	}
++	if ( cg.holdableSelect ) {
++		gitem_t *item = BG_FindItemForHoldable( cg.holdableSelect );
++		if ( item && cgs.itemPrintNames[item - bg_itemlist][0] ) {
++			SH_Tag( shW * 0.5f, y + size + D( 46 ), cgs.itemPrintNames[item - bg_itemlist], 16, 0.2f, shFocus, a, SHA_CENTER );
++		}
++	}
++	trap_R_SetColor( NULL );
++	return qtrue;
++}
+--- a/code/cgame/cg_draw.c
++++ b/code/cgame/cg_draw.c
+@@ -1596,6 +1596,9 @@
+ 				Com_sprintf( pickupText, sizeof( pickupText ), "%s", cgs.itemPrintNames[value] );
+ 			}
+ 
++			if ( CG_SigilHUD_Pickup( pickupText, value ) ) {
++				return;
++			}
+ 			color[0] = color[1] = color[2] = 1.0;
+ 			color[3] = fadeColor[0];
+ 			CG_DrawStringExt2( ICON_SIZE + 16, 398, pickupText, color, qfalse, qtrue, 10, 10, 0 );
+@@ -1948,6 +1951,7 @@
+ 
+ 
+ 	cg.centerPrintTime = cg.time;
++	CG_SigilHUD_NoteCenterPrint( str );   // Sigil notices / mission failed
+ 	cg.centerPrintY = y;
+ 	cg.centerPrintCharWidth = charWidth;
+ 
+@@ -1982,6 +1986,10 @@
+ 		return;
+ 	}
+ 
++	if ( CG_SigilHUD_DrawCenter() ) {
++		return;
++	}
++
+ 	color = CG_FadeColor( cg.centerPrintTime, 1000 * cg_centertime.value );
+ 	if ( !color ) {
+ 		return;
+@@ -3750,8 +3758,10 @@
+ 
+ 	if ( cg.cameraMode ) { //----(SA)	no 2d when in camera view
+ 		CG_DrawFlashBlend();    // (for fades)
++		CG_SigilHUD_Cutscene(); // Sigil: quiet skip hint
+ 		return;
+ 	}
++	CG_SigilHUD_Cutscene();     // notes the end of a cutscene
+ 
+ 	if ( cg_draw2D.integer == 0 ) {
+ 		return;
+--- a/code/cgame/cg_ents.c
++++ b/code/cgame/cg_ents.c
+@@ -659,6 +659,10 @@
+ 		return;
+ 	}
+ 
++	if ( CG_SigilHUD_HoldableSelect() ) {
++		return;
++	}
++
+ 	color = CG_FadeColor( cg.holdableSelectTime, HOLDABLE_SELECT_TIME );
+ 	if ( !color ) {
+ 		return;
+--- a/code/cgame/cg_local.h
++++ b/code/cgame/cg_local.h
+@@ -2036,6 +2036,11 @@
+ qboolean CG_SigilHUD_Active( void );
+ void CG_SigilHUD_Draw( void );
+ void CG_SigilHUD_WeaponSelect( float fade );
++void CG_SigilHUD_NoteCenterPrint( const char *key );
++qboolean CG_SigilHUD_DrawCenter( void );
++void CG_SigilHUD_Cutscene( void );
++qboolean CG_SigilHUD_Pickup( const char *text, int item );
++qboolean CG_SigilHUD_HoldableSelect( void );
+ void CG_GrenadePulseSounds( int weapon );
+ void CG_DrawHoldableSelect( void );
+ 
