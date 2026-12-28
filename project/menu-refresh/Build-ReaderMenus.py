@@ -2,12 +2,12 @@
 
 Reads the retail menus from game-sp/main/sp_pak1.pk3 and writes Sigil versions to source/ui:
   notebook.menu   ("notebook")  per-map notes, maps and portraits on a clean paper spread
-  clipboard.menu  ("clipboard") picked-up documents, original document art centred with a soft shadow
+  clipboard.menu  ("clipboard") one copy of each source text, set by the native dispatch reader
   bookv.menu / bookp.menu / bookz.menu  ("hbook1".."hbook3") readable books on the paper spread
 
 What changes: the parchment/binder backgrounds and page-turn corner art are replaced by
   - the Sigil backdrop over the paused game (refresh_dim + mist tiles + vignette, painted by name),
-  - a clean paper spread (gfx/sigil/reader/spread.png, Build-ReaderArt.py) or a soft document shadow,
+  - a clean paper spread (gfx/sigil/reader/spread.png, Build-ReaderArt.py) or a brass clipboard,
   - a brass caps label above and Sigil text buttons below (font 8 buttons get the brass focus band).
 What is kept: retail content (text files, notes, maps, portraits, letters), its groups,
 cvarTests, show/hide scripts and actions. Maps move as a block. Books use separate note and body areas.
@@ -112,14 +112,14 @@ def hint(text, y):
     return item(["name reader_hint", "type ITEM_TYPE_TEXT", "rect 0 %s 640 14.222" % f(y), "textalign 1", "textalignx 320", "textaligny 9.631",
                  "textfont 7", "textscale 0.166667", "forecolor %s 0.55" % IVORY, 'text "%s"' % text, "visible 1", "decoration"])
 
-def button(name, text, x, w, action, group=None, visible="1"):
+def button(name, text, x, w, action, group=None, visible="1", y=NAV_Y):
     text = {"reader_prev": "<  PREVIOUS", "reader_next": "NEXT  >"}.get(name, text)
-    return item(["name %s" % name, "group %s" % group if group else "", "type ITEM_TYPE_BUTTON", "rect %s %s %s 26.667" % (f(x), f(NAV_Y), f(w)),
+    return item(["name %s" % name, "group %s" % group if group else "", "type ITEM_TYPE_BUTTON", "rect %s %s %s 26.667" % (f(x), f(y), f(w)),
                  "textalign 1", "textalignx %s" % f(w / 2), "textaligny 17.1", "textfont 8", "textscale 0.247",
                  "forecolor %s 0.85" % IVORY, 'text "%s"' % text, "style 0", "border 0", "visible %s" % visible, "action %s" % action])
 
-def spread():
-    return item(["name reader_spread", "style WINDOW_STYLE_SHADER", "rect %s %s %s %s" % (f(ART_X), f(ART_Y), f(ART_W), f(ART_H)),
+def spread(height=SH):
+    return item(["name reader_spread", "style WINDOW_STYLE_SHADER", "rect %s %s %s %s" % (f(ART_X), f(Y0 + (SH - ART_H) * .5 * height / SH), f(ART_W), f(ART_H * height / SH)),
                  'background "sigil/reader_spread"', "forecolor 1 1 1 1", "visible 1", "decoration"])
 
 def header(name, on_open, on_esc, extra=()):
@@ -138,13 +138,18 @@ def build_notebook(z):
     name, rect, on_open, on_esc, items = parse(z.read("ui/notebook.menu").decode("latin-1"))
     drop = {"background", "button_prev", "button_last", "button_close", "button_next"}
     flip = 'play "sound/notebook/book_pageflip.wav"; hide debrief;'
-    out = [backdrop("0.78"), spread(), reader_heading()]
+    out = [backdrop("0.78"), spread(376), reader_heading()]
     kept = 0
     for b in items:
-        if field(b, "name") in drop:
+        if field(b, "name") in drop or '"escape1"' in b:  # Native spreads use the full briefing.
             continue
         ox = 20 + (9 if re.match(r"check\d", field(b, "name") or "") else 0)  # objective ticks clear the text
         body = transform(b, ox, 30, S, X0, Y0)
+        # Keep the line width and type size. Reserve a safe band below the controls.
+        def inset(m):
+            x, y, w, h = map(float, m.groups())
+            return "rect %s %s %s %s" % (f(x), f(Y0 + (y - Y0) * .94), f(w), f(h * .94))
+        body = re.sub(r"\brect\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)", inset, body)
         # Retail never shipped the handwriting font (no handwritingFont asset is registered), so this text
         # was invisible. Use the Sigil body face (font 6, Source Sans 3 Medium) in dark ink instead.
         body = re.sub(r"\btextfont\s+UI_FONT_HANDWRITING", "textfont 6", body)
@@ -156,10 +161,13 @@ def build_notebook(z):
             body += "\n decoration"
         out.append("itemDef {\n" + body + "\n}\n")
         kept += 1
-    out += [item(["name reader_insert", "group page2", "rect 0 34 640 400", "ownerdraw 995", "visible 0", "decoration"]),
-            button("reader_prev", "PREVIOUS", X0, 150, '{ %s showpage "-1" }' % flip),
-            button("reader_close", "CLOSE", 320 - 75, 150, '{ play "sound/notebook/book_close.wav"; close notebook }'),
-            button("reader_next", "NEXT", X0 + SW - 150, 150, "{ %s showpage 1 }" % flip)]
+    for page in (1, 2):
+        out.append(item(["name escape_notes", "group page%d" % page, "rect 0 34 640 376",
+                         'cvarTest "mapname"', 'showcvar { "escape1" }', 'ownerdraw 997', "visible 0", "decoration"]))
+    out += [item(["name reader_insert", "group page2", "rect 0 34 640 376", "ownerdraw 995", "visible 0", "decoration"]),
+            button("reader_prev", "PREVIOUS", X0, 150, '{ %s showpage "-1" }' % flip, y=420),
+            button("reader_close", "CLOSE", 320 - 75, 150, '{ play "sound/notebook/book_close.wav"; close notebook }', y=420),
+            button("reader_next", "NEXT", X0 + SW - 150, 150, "{ %s showpage 1 }" % flip, y=420)]
     write("notebook.menu", "Sigil notebook: per-map notes, maps and portraits on a clean paper spread over the paused game. Left/Right turn pages.",
           header(name, on_open, on_esc) + "".join(out))
     return kept
@@ -224,21 +232,30 @@ def build_book(z, fname):
 
 def build_clipboard(z):
     name, rect, on_open, on_esc, items = parse(z.read("ui/clipboard.menu").decode("latin-1"))
-    s = 0.93
-    dw, dh = 320 * s, 440 * s
-    dx, dy = 320 - dw / 2, 34.0
-    shw, shh = dw / 0.72, dh / 0.72
-    out = [backdrop("0.66"),
-           item(["name reader_shadow", "style WINDOW_STYLE_SHADER", "rect %s %s %s %s" % (f(320 - shw / 2), f(dy + dh / 2 - shh / 2), f(shw), f(shh)),
-                 'background "sigil/reader_shadow"', "forecolor 1 1 1 1", "visible 1", "decoration"])]
-    kept = 0
+    # Hidden source records keep the shipped group keys and original text. The
+    # reader resolves cg_clipboardName directly, avoiding the double print pass.
+    out = [backdrop("0.78"),
+           item(["name reader_board", "style WINDOW_STYLE_SHADER", "rect 110 14 420 420",
+                 'background "sigil/reader_board"', "forecolor 1 1 1 1", "visible 1", "decoration"])]
+    files = set()
     for b in items:
-        out.append("itemDef {\n" + transform(b, 0, 0, s, dx, dy) + "\n}\n")
-        kept += 1
-    out += [label("DOCUMENT"), hint("PRESS ANY KEY TO CLOSE", 452)]
-    write("clipboard.menu", "Sigil document reader: the picked-up document (original art) centred over the paused game. Any key closes (cl_keys.c).",
-          header(name, on_open, on_esc) + "".join(out))
-    return kept
+        path = field(b, "textfile")
+        key = field(b, "group") or field(b, "name")
+        if not path or (key, path) in files:
+            continue
+        files.add((key, path))
+        kind = "training" if "/training" in path else "dispatch"
+        if path.endswith("kobra_checkb.txt"):
+            kind = "steps"
+        elif "letter1" in next((a for a in items if field(a, "group") == key and field(a, "background")), ""):
+            kind = "letter"
+        out.append(item(["name " + key, "group " + kind, "rect 0 0 0 0",
+                         'textfile "%s"' % path, "visible 0", "decoration"]))
+    out += [item(["name reader_document", "rect 110 14 420 420", "ownerdraw 996", "visible 1", "decoration"]),
+            hint("PRESS ANY KEY TO CLOSE", 442)]
+    write("clipboard.menu", "Dispatch reader. Native text layout uses the original clipboard keys and files.",
+          header(name, 'onOpen { play "sound/clipboard/pickup.wav" }', on_esc) + "".join(out))
+    return len(files)
 
 if __name__ == "__main__":
     z = zipfile.ZipFile(PAK)

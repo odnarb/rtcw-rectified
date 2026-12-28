@@ -1,10 +1,10 @@
 # Return to Castle Wolfenstein: Rectified
 
-A private Windows x64 single-player project built on ioRTCW. Rectified brings together engine fixes, the Sigil interface and HUD, and the Escape1 environment art pass.
+A Windows x64 single-player mod built on ioRTCW. Rectified brings together engine fixes, the Sigil interface and HUD, and the Escape1 environment art pass.
 
 ## Start here
 
-Read the [handoff](project/handoff-2026-12-12.md), [project notes](project/README.md) and [open issues](project/TODO.md). The [visual remaster plan](project/visual-remaster-plan.md) describes the scope of the art work. Some links in historical notes point to local captures, deployment records or backups.
+Start with the [Escape visual audit](project/escape1-art/quality/README.md), [project notes](project/README.md) and [open issues](project/TODO.md). The [visual remaster plan](project/visual-remaster-plan.md) tracks the remaining work. Open the [material comparison](project/escape1-art/quality/compare.html) and [prop comparison](project/escape1-props/compare.html) locally in a browser after cloning. Some links in historical notes point to local captures, deployment records or backups.
 
 ## Build without deploying
 
@@ -20,11 +20,14 @@ The engine build writes to `iortcw-master/SP/build/release-mingw32-x86_64/`. The
 
 The complete Sigil pack uses `project/menu-refresh/source/`. The smaller `project/menu-assets/current/sigil/` directory contains shared assets. Regenerating individual dossier prints requires the local artwork candidates. The checked-in package inputs are sufficient to rebuild the full menu pack.
 
-For Escape1, supply your own matching retail `game-sp/main/pak0.pk3` and run the following after creating the staging folder above.
+The Escape prop builder uses Python 3.11 with NumPy and Pillow. Supply your own matching retail `game-sp/main/pak0.pk3` and run the following after creating the staging folder above.
 
 ~~~powershell
 python project/escape1-art/build.py --out project/test-runtime/sp_z_escape1_art.pk3
+python project/escape1-props/build.py
 ~~~
+
+The [prop builder](project/escape1-props/README.md) writes to `project/test-runtime/field-journal/main/sp_z_escape1_props.pk3`. These commands leave the installed game untouched. The [model inventory](project/model-review/escape_audit.json) is included. Regenerating it requires all five local single-player packs.
 
 ## Keep the installation separate
 

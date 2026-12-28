@@ -2198,6 +2198,8 @@ void		RE_BeginFrame( stereoFrame_t stereoFrame );
 void		RE_BeginRegistration( glconfig_t *glconfig );
 void		RE_LoadWorldMap( const char *mapname );
 qboolean R_LoadingSurfacePack( void );
+qboolean R_HasMaterialDetail( void );
+void R_DetailDiffuse( const char *path, byte **pic, int *w, int *h, imgFlags_t *flags );
 void		RE_SetWorldVisData( const byte *vis );
 qhandle_t	RE_RegisterModel( const char *name );
 qhandle_t	RE_RegisterSkin( const char *name );

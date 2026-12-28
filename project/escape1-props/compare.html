@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape | Prop inspection</title>
+<style>
+*{box-sizing:border-box}
+html{background:#111210;color:#ede9db;color-scheme:dark;font:16px/1.46 system-ui,sans-serif}
+body{margin:0 auto;padding:2.2vh 16px;width:min(100%,max(800px,116vh),1312px)}
+header,nav,footer,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,nav,footer{justify-content:space-between}
+header{padding:6px 0 14px;border-bottom:1px solid #49463b}
+small,label,.badge{color:#c6aa72;font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em}
+h1{font:normal clamp(23px,3.3vw,35px)/1.25 Georgia,serif;margin:2px 0 0}
+button,select{background:#23241f;border:1px solid #514e42;border-radius:2px;color:#eee8da;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+button:hover,select:hover{border-color:#dbbc81}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #dbbc81;outline-offset:2px}
+[aria-pressed=true]{color:#1e1b12;background:#d2b579;border-color:#d2b579}
+nav{padding:11px 0}
+figure{margin:0;position:relative;aspect-ratio:8/5;overflow:hidden;background:#080908;--split:50%}
+img{width:100%;height:100%;position:absolute;inset:0}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.badge{position:absolute;top:12px;padding:5px 10px;background:#12130fe6;color:#f3e9d1}
+#l{left:12px}#r{right:12px}
+#seam{position:absolute;left:var(--split);height:100%;width:2px;background:#e4c589;transform:translateX(-1px)}
+#seam:after{content:"‹  ›";position:absolute;top:50%;left:50%;white-space:pre;transform:translate(-50%,-50%);font:bold 17px system-ui;background:#e4c589;color:#242118;padding:4px 9px;border-radius:30px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:2px solid #dbbc81;outline-offset:2px}
+p{font-size:15px;margin:0;color:#dbd7c9}
+footer{padding:12px 0;border-bottom:1px solid #49463b}
+aside{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0}
+a{color:#d7bd8c;text-underline-offset:4px;font-size:14px}
+#count{min-width:71px;text-align:center}
+@media(max-width:600px){body{padding:12px}nav{gap:10px}button,select{padding:7px 10px}.tools{gap:5px}.badge{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div><small>Escape &nbsp; / &nbsp; Field inspection</small><h1 id="title"></h1></div>
+<div class="tools"><label for="engine">Renderer</label><select id="engine"><option value="classic">Classic</option><option value="rend2">Rend2</option></select></div></header>
+<nav aria-label="Compare captures">
+<div class="tools"><button id="prev" aria-label="Previous view">&#8592;</button><select id="view" aria-label="Camera position"></select><button id="next" aria-label="Next view">&#8594;</button></div>
+<div class="tools"><button data-pos="100">Before</button><button data-pos="50">Compare</button><button data-pos="0">After</button></div></nav>
+<figure id="stage">
+<img id="new" alt=""><img id="old" alt="">
+<span id="l" class="badge">Before</span><span id="r" class="badge">After</span>
+<div id="seam"></div><input type="range" min="0" max="100" value="50" aria-label="Reveal previous build" id="split">
+</figure>
+<footer><p id="caption" aria-live="polite"></p><small id="count"></small></footer>
+<aside><small>In-game checks</small>
+<a href="captures/checks/lower.jpg">Lower desk</a><a href="captures/checks/upper.jpg">Upper desk</a>
+<a href="captures/checks/lever1.jpg">Lever up</a><a href="captures/checks/lever2.jpg">Lever down</a>
+<a href="captures/checks/type1.jpg">Typewriter</a><a href="captures/checks/type2.jpg">After impact</a>
+<a href="captures/checks/radio1.jpg">Radio bank</a><a href="captures/checks/radio2.jpg">After impact</a>
+</aside>
+<script>
+const views = [["24_type","Typewriter","A stepped keyboard, separate ribbon spools and a sheet curved around the roller."],
+["39_keys","Key detail","43 rimmed keycaps with individually drawn QWERTZ legends."],
+["25_desk","Radio desk","Papers and a pencil sit clear of the breakable typewriter."],
+["37_mic","Microphone","Metal grille, sprung telegraph key and brass-rimmed meters."],
+["23_controls","Receiver bank","The gauges and knobs disappear when the receiver is destroyed."],
+["29_handle","Prison lever","A ribbed grip and steel linkage rotate with the original switch."],
+["20_switchboard","Relay cabinet","The switch housing, louvers and needle gauges catch the light."],
+["38_iron","Wall irons","Alternating links, hinged cuffs and riveted wall plates."],
+["27_wall","Cell wall","Nine sets of irons follow the original locations and angles."],
+["34_detail","Cell skull","Recessed eye sockets, jaw, teeth and mottled bone under the cell lighting."],
+["33_bones","Torchlit shelf","Two of the seven replacements in warmer light."],
+["26_skull","Cell corner","Stone chips and contact shadows near the foot of the wall."],
+["31_stores","Barracks","Raised latches and iron straps follow the existing wooden chests."],
+["30_crate","Chest detail","Wooden grips, corner plates and rivets on the original boxes."]];
+const get=id=>document.getElementById(id),view=get('view'),engine=get('engine'),split=get('split');
+for(const [id,name] of views) view.add(new Option(name,id));
+function show(){
+  const i=view.selectedIndex,[id,name,detail]=views[i],base='captures/'+engine.value+'/';
+  for(const [el,dir] of [['old','before'],['new','after']]){
+    get(el).src=base+dir+'/'+id+'.jpg';
+    get(el).alt=name+' '+dir+' the upgrade';
+  }
+  get('title').textContent=name;
+  get('caption').textContent=detail;
+  get('count').textContent=String(i+1).padStart(2,'0')+' / '+views.length;
+}
+function reveal(n){
+  split.value=n;
+  get('stage').style.setProperty('--split',n+'%');
+  get('seam').hidden=n==0||n==100;
+  get('l').hidden=n<18;
+  get('r').hidden=n>82;
+  for(const btn of document.querySelectorAll('[data-pos]'))
+    btn.setAttribute('aria-pressed',Number(btn.dataset.pos)===n);
+}
+for(const btn of document.querySelectorAll('[data-pos]')) btn.onclick=()=>reveal(Number(btn.dataset.pos));
+split.oninput=()=>reveal(Number(split.value));
+view.onchange=engine.onchange=show;
+function step(n){view.selectedIndex=(view.selectedIndex+n+views.length)%views.length;show()}
+get('prev').onclick=()=>step(-1);
+get('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{
+  if (['INPUT','SELECT'].includes(e.target.tagName)) return;
+  if(e.key==='ArrowLeft') step(-1);
+  if(e.key==='ArrowRight') step(1);
+});
+show();reveal(50);
+</script></body></html>

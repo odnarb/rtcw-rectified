@@ -1,6 +1,26 @@
 # Field journal and cinematic presentation
 
-Installed December 12, 2026 in `game-sp`. Launch with [Start-SinglePlayer.cmd](../../game-sp/Start-SinglePlayer.cmd). The [Escape1 art pilot](../visual-remaster-plan.md) is a separate proposal. The maps, character models, scene choreography and movie files are unchanged.
+## Escape polish, December 28, 2026
+
+Installed in [game-sp](../../game-sp/Start-SinglePlayer.cmd) with the [Escape1 material pass](../escape1-art/README.md). The [master plan](../visual-remaster-plan.md) tracks the remaining work.
+
+- **Options → Controls** starts with [Invert Mouse, sensitivity and smoothing](escape-polish-captures/controls.jpg). The [pause menu](escape-polish-captures/options.jpg) has the same order. Reopening the page reads the current pitch. Changing direction preserves its magnitude and uses 0.022 if pitch was zero. Zoom bindings now sit together. The [tab labels](escape-polish-captures/graphics.jpg) have a nine-unit inset and separate hit areas.
+- **Options → Game → View** shows [the new preview](escape-polish-captures/preview.jpg). Sigil's default crosshair 4 uses a fixed center and outlined marks drawn in display pixels. The gap follows weapon spread. Size, opacity, health color and offsets remain adjustable. [Sigil](escape-polish-captures/hud.jpg) and [Classic](escape-polish-captures/classic.jpg) retain separate looks. Other slots, scopes, friendly indicators and stereo targeting use their existing paths.
+- **N** opens the journal with the current profile. Its footer sits 23 logical units higher. [Objectives and route](escape-polish-captures/journal.jpg) and [orders, contact and courtyard](escape-polish-captures/second.jpg) use complete paragraphs from the shipped Escape mission text. All three illustrations are new interpretations. Treat the courtyard as atmospheric art. The journal uses 248 of 256 menu items.
+- [Watch Orders](escape-polish-captures/watch.jpg) and [Interrogation](escape-polish-captures/report.jpg) use the new clipboard. The reader sets each original text once, preserves address blocks, adapts type to the page and keeps [illustrated steps](escape-polish-captures/kobra.jpg) and [training notes](escape-polish-captures/long.jpg). Any key closes it. [Image prompts](escape-reader-prompts.json) cover the three journal illustrations and board created with the built-in image generator.
+- Loading titles now read [Escape](escape-polish-captures/load1.jpg) and [Castle Keep](escape-polish-captures/load2.jpg). Their [first](escape-polish-captures/ready1.jpg) and [second](escape-polish-captures/ready2.jpg) ready screens agree. Other mapped campaign levels use their briefing titles in the loading bar, including [Tram Ride](escape-polish-captures/tram.jpg). Film labels and internal map IDs are unchanged.
+
+### Checks and recovery
+
+Test profiles are under `project/test-profile/escape-polish`. A development-only command drove the two menu paths, page turns, preview and clipboard cases. The custom pitch test went from -0.033 to +0.033 and back. The 4:3 run measured all 48 clipboard groups against the available height, with the two-part launch sheet also inspected visually. Tested layouts included 1024 × 768, 1920 × 1080 and 2160 × 1350. The latter was the fitted window for a 2560 × 1600 request. The test command and logging were removed before rebuilding. The loading captures used a test-only menu override to hold the real layout for inspection.
+
+Both installed renderers opened a copied save, displayed the journal, returned to play and showed crosshair Off, Classic and Sigil again. All 153 packaged files matched source. All 13 live profile and save files matched the pre-install hashes. Existing retail shader warnings remained. Fullscreen play, physical input, natural pickups, checkpoint progression and the level exit still need a playthrough.
+
+Restore the [quality release](../escape1-art/quality/README.md#reproduce-or-restore) first and then the [prop release](../escape1-props/README.md#restore). [Restore-BeforeEscapePolish.ps1](Restore-BeforeEscapePolish.ps1) with `-CheckOnly` verifies 30 paths, including five new files. For rollback close the game and omit the switch. It archives outgoing files before restoring the 25 earlier versions and removing the five additions from the active inputs. No save or profile files participate. Rebuild and restage after rollback. Use this restore before the earlier Escape1 detail restore.
+
+## December 12 baseline
+
+The following notes describe the earlier journal and cinematic work.
 
 ## In the game
 

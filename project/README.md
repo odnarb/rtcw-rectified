@@ -1,8 +1,14 @@
 # RTCW project notes
 
-[Resume from the December 12 checkpoint](handoff-2026-12-12.md) for the installed build, verification, open freeze report and next work.
+[Play the installed build](../game-sp/Start-SinglePlayer.cmd) · [Master plan](visual-remaster-plan.md) · [Next checks](TODO.md)
 
-Start with the [RTCW master plan](visual-remaster-plan.md). The [Escape1 art pass](escape1-art/README.md) is installed on top of [window fit and HUD](menu-refresh/window-hud.md). The second pass includes [the new mission titles](escape1-art/captures/briefing/detailLive1.jpg). Compare [15 before-and-after views](escape1-art/compare.html). Restore releases in reverse order.
+The latest [Escape visual audit](escape1-art/quality/README.md) covers model fidelity, material resolution, HUD and menu readability. [Compare the builds](escape1-art/quality/compare.html) and review [measured uploads](escape1-art/quality/measurements.json). Brandon completed a playthrough of the preceding build. Check this release in motion before expanding to Castle Keep.
+
+The December 28 [Escape prop release](escape1-props/README.md) upgrades the typewriter, radio desks, prison lever, restraints, skulls and chests. [Compare 14 in-game views](escape1-props/compare.html) in Classic and Rend2.
+
+The December 28 [interface release](menu-refresh/field-journal.md) adds first-page mouse inversion, inset Options tabs, a native-resolution Sigil reticle, redesigned clipboards and new Escape journal art. [Escape](menu-refresh/escape-polish-captures/load1.jpg) and [Castle Keep](menu-refresh/escape-polish-captures/load2.jpg) use their campaign titles. The [environment pass](escape1-art/README.md) now covers 64 materials. Start the next session with the fullscreen route and [open freeze report](freeze-check/README.md).
+
+[Local checkpoint](checkpoints/2026-12-28-escape-quality.zip) · [SHA-256](checkpoints/2026-12-28-escape-quality.sha256) · [Prior handoff](handoff-2026-12-12.md). The checkpoint preserves project inputs and deployed changes. It excludes the retail packs, personal profile, saves and toolchain. Restore releases in reverse order, beginning with [Escape quality](escape1-art/Restore-BeforeEscapeQuality.ps1), then [Escape props](escape1-props/Restore-BeforeEscapeProps.ps1), then [Escape polish](menu-refresh/Restore-BeforeEscapePolish.ps1).
 
 ## Field journal and cinematics update (2026-12-12)
 

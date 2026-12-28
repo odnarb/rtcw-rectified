@@ -257,7 +257,9 @@ int R_ComputeLOD( trRefEntity_t *ent ) {
 		}
 	}
 
-	lod += r_lodbias->integer;
+	// Preserve the highest available near mesh under legacy low presets.
+	// Distance selection and explicit forced LOD still apply.
+	lod += R_HasMaterialDetail() ? MIN( 0, r_lodbias->integer ) : r_lodbias->integer;
 
 	if ( lod >= tr.currentModel->numLods ) {
 		lod = tr.currentModel->numLods - 1;

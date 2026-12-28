@@ -1421,6 +1421,10 @@ image_t *R_FindImageFileExt( const char *name, imgType_t type, imgFlags_t flags,
 		return NULL;
 	}
 
+	if ( type == IMGTYPE_COLORALPHA ) {
+		R_DetailDiffuse( name, &pic, &width, &height, &flags );
+	}
+
 	image = R_CreateImageExt( ( char * ) name, pic, width, height, type, flags, 0, characterMIP );
 	ri.Free( pic );
 	return image;

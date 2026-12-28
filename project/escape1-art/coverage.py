@@ -19,7 +19,40 @@ FAMILIES = {
 RELIEFS = {f"textures/castle_props/{n}" for n in (
     "castle_c07", "castle_c11_a", "castle_c17", "castle_c20", "trim_c06"
 )}
+# Only opaque diffuse + lightmap surfaces. Keep lettering, instruments and
+# hinge positions intact by using subtle detail layers, not a new base pattern.
+FIXTURES = {
+    "textures/castle_window/cashudder_c01": "grain",
+    "textures/props/logend_m01": "crossgrain",
+    "textures/miltary_wall/concrete_m05b": "iron",
+    **{f"textures/props/{n}": "iron" for n in (
+        "sho_box_c02", "sho_box_c03", "panelside_d01", "controlpanel_c02",
+        "controlpanel_c03", "panel_d04", "cable_m01"
+    )},
+    "textures/xlab_props/xpanel_c05_light_half": "iron",
+    "textures/xlab_props/xpanel_c10_light": "iron",
+    **{f"textures/props/sign_c{n}": "engraving" for n in ("01", "06", "07", "09", "12", "16")},
+}
 MAP = "maps/escape1.bsp"
+
+
+def deferred_reason(name, lightmapped):
+    """Partition the remaining BSP surfaces for review without counting them as upgrades."""
+    if not lightmapped:
+        if name.startswith(("models/", "models\\")):
+            return "baked models"
+        if name.startswith(("textures/skies/", "textures/tree/", "textures/terrain/", "textures/rock/")):
+            return "sky, trees and terrain"
+        if name.startswith(("textures/sfx/", "textures/lights/")):
+            return "effects and lighting"
+        return "other surfaces without lightmaps"
+    if name.startswith(("textures/decals/", "textures/alpha/", "textures/props/flag")):
+        return "decals, alpha and cloth"
+    if name.startswith(("textures/lights/", "textures/props/torch_", "textures/rock/")) or name == "flareshader":
+        return "effects and lighting"
+    if name.startswith(("textures/xlab_wall/", "textures/castle_window/")):
+        return "reflective metal and windows"
+    return "props needing individual review"
 
 
 def dimensions(path, data):
@@ -80,6 +113,7 @@ def audit(pack):
     counts = Counter(name for name, page in surfaces if page >= 0)
     chosen = {n for n in counts if n.startswith("textures/") and n.split("/")[1] in FAMILIES}
     chosen.update(RELIEFS.intersection(counts))
+    chosen.update(FIXTURES.keys() & counts.keys())
     stages = diffuse_stages(pack, chosen)
     selected = set()
     pages = defaultdict(set)
@@ -118,7 +152,16 @@ def audit(pack):
         nonempty_areas=len(areas), covered_areas=sum(bool(ids & selected) for ids in areas.values()),
         basis="Unique BSP draw surfaces by selected lightmapped shader, not screen area or runtime models.",
     )
-    return {"summary": summary, "materials": materials}
+    remaining = Counter((name, page >= 0) for i, (name, page) in enumerate(surfaces) if i not in selected)
+    reviewed = [dict(name=name, lightmapped=lit, surfaces=n, reason=deferred_reason(name, lit))
+                for (name, lit), n in remaining.most_common()]
+    totals = Counter()
+    for item in reviewed:
+        totals[item["reason"]] += item["surfaces"]
+    if sum(totals.values()) + len(selected) != len(surfaces):
+        raise ValueError("Incomplete surface inventory")
+    return {"summary": summary, "materials": materials, "remaining_by_reason": dict(totals),
+            "remaining": reviewed}
 
 
 if __name__ == "__main__":

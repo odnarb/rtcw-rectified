@@ -2,7 +2,11 @@
 
 Read `project/README.md` before working on this game. Updated 2026-11-30.
 
-## Current state and review (2026-12-02)
+## Current build (2026-12-28)
+
+Read project/escape1-art/quality/README.md and project/TODO.md first. The installed December 28 visual release adds model and world filtering, MP40 artwork, corrected LOD bias, Sigil mask contours and menu contrast. The prop release and Escape polish remain underneath. Restore Escape quality before props, then polish, then the December 12 releases. Keep profiles and saves untouched. Brandon completed the previous prop playthrough. Confirm the updated build in fullscreen and keep the earlier locked-door freeze open until diagnosed.
+
+## Previous review (2026-12-02)
 
 Read project/menu-refresh/review-2026-12-02.md first. Installed: 149-file Sigil package, native Sigil HUD/reader notices, dossier briefings, graphics settings rework, mission-start restart and separate map repair pack. Options > Game > View has HUD Style (Sigil/Classic). The generic Build-MenuRefresh.ps1 omits cgame; HUD -Update rollback restores runtime files only. Preserve all profile/saves. Current full package input tree is project/menu-refresh/source; the smaller canonical Sigil library is not a complete replacement. The incremental build, package CRC/hashes and both-renderer HUD/reader smoke checks passed; remaining manual checks are in TODO.
 

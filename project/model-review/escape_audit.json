@@ -1,0 +1,2978 @@
+{
+  "bakedMiscModelPlacements": 145,
+  "images": {
+    "models/ammo/grenade.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/mapobjects/clipboard/wood_m12.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        64,
+        256
+      ]
+    },
+    "models/mapobjects/curtain/2curtainsb.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/mapobjects/electronics/controlpanel.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/mapobjects/electronics/controlpanel_blown.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/mapobjects/flag/flag1_escape.jpg": {
+      "mode": "RGB",
+      "pack": "sp_pak2.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/mapobjects/furniture/bread.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/mapobjects/furniture/chairmetal.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/mapobjects/furniture/hibackchair_a.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/mapobjects/furniture/sausage.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/mapobjects/furniture/sherman_s.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "models/mapobjects/furniture/silverware.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "models/mapobjects/furniture/type.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/mapobjects/furniture/wood1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/mapobjects/goblet/gob1.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        256
+      ]
+    },
+    "models/mapobjects/knight/knt.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/mapobjects/knight/weap.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/mapobjects/torture/ametal_m03dm.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/mapobjects/torture/sk_bod1.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/mapobjects/torture/sk_head1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "models/mapobjects/torture/sk_legs1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/mapobjects/vehicles/sherman_s.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "models/players/bj/acc/bj_eq1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/players/bj/bj_body1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "models/players/bj/bj_head1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/bj/bj_legs1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        512
+      ]
+    },
+    "models/players/drz/drz_body1.jpg": {
+      "mode": "RGB",
+      "pack": "sp_pak2.pk3",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "models/players/drz/drz_glass.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/players/drz/drz_goggles.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        64
+      ]
+    },
+    "models/players/drz/drz_head2.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/drz/drz_head_blink.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        64
+      ]
+    },
+    "models/players/drz/drz_legs1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        512
+      ]
+    },
+    "models/players/drz/escape_env.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/players/infantryss/acc/ammo1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "models/players/infantryss/acc/escapecap.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/players/infantryss/acc/i_helmut.jpg": {
+      "mode": "RGB",
+      "pack": "sp_pak2.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/players/infantryss/acc/mp40belt.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "models/players/infantryss/acc/radio.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/players/infantryss/i_body1.jpg": {
+      "mode": "RGB",
+      "pack": "sp_pak2.pk3",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "models/players/infantryss/i_head15.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/infantryss/i_head15_blink.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        64
+      ]
+    },
+    "models/players/infantryss/i_head16.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/infantryss/i_head17.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/infantryss/i_head2.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/infantryss/i_head21.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/infantryss/i_head2_blink.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/infantryss/i_head7.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/infantryss/i_head_blink.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        64
+      ]
+    },
+    "models/players/infantryss/i_legs1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        512
+      ]
+    },
+    "models/players/officerss/acc/o_belt1.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/players/officerss/acc/o_cap4.jpg": {
+      "mode": "RGB",
+      "pack": "sp_pak2.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/players/officerss/acc/o_cap5.jpg": {
+      "mode": "RGB",
+      "pack": "sp_pak2.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/players/officerss/o_body4.jpg": {
+      "mode": "RGB",
+      "pack": "sp_pak2.pk3",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "models/players/officerss/o_body5.jpg": {
+      "mode": "RGB",
+      "pack": "sp_pak2.pk3",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "models/players/officerss/o_head5.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/officerss/o_head6.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        256
+      ]
+    },
+    "models/players/officerss/o_head_blink.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        64
+      ]
+    },
+    "models/players/officerss/o_legs4.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        512
+      ]
+    },
+    "models/powerups/ammo/am792mm.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/powerups/ammo/gren_bag.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/powerups/health/food.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/powerups/health/health_l.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/powerups/holdable/binoc.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/weapons2/grenade/grenade.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/weapons2/knife/arm2.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/weapons2/knife/knife1a.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        128
+      ]
+    },
+    "models/weapons2/luger/luger7.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/weapons2/machinegun/f_machinegun.tga": {
+      "mode": "RGBA",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/weapons2/mauser/mauser3.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "models/weapons2/mauser/mauserif5.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        128
+      ]
+    },
+    "models/weapons2/mp40/gun11.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "models/weapons2/mp40/hand16.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "models/weapons2/shells/m_shell.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "textures/effects/chrome4.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        64,
+        64
+      ]
+    },
+    "textures/effects/wdfx.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "textures/metal_misc/shiny_metal_small.jpg": {
+      "mode": "RGB",
+      "pack": "pak0.pk3",
+      "size": [
+        32,
+        32
+      ]
+    },
+    "textures/props/gold_m01.tga": {
+      "mode": "RGBA",
+      "pack": "sp_pak2.pk3",
+      "size": [
+        64,
+        128
+      ]
+    },
+    "textures/props/letter.jpg": {
+      "mode": "RGB",
+      "pack": "sp_pak2.pk3",
+      "size": [
+        128,
+        128
+      ]
+    }
+  },
+  "issues": [],
+  "materials": {
+    "models/ammo/grenade": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/ammo/grenade.jpg",
+      "images": [
+        "models/ammo/grenade.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/ammo/grenade.tga"
+      ]
+    },
+    "models/mapobjects/clipboard/wood_m12": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/clipboard/wood_m12.jpg",
+      "images": [
+        "models/mapobjects/clipboard/wood_m12.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/mapobjects/clipboard/wood_m12.tga"
+      ]
+    },
+    "models/mapobjects/furniture/bread": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/furniture/bread.jpg",
+      "images": [
+        "models/mapobjects/furniture/bread.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/mapobjects/furniture/bread.tga"
+      ]
+    },
+    "models/mapobjects/furniture/sausage": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/furniture/sausage.jpg",
+      "images": [
+        "models/mapobjects/furniture/sausage.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/mapobjects/furniture/sausage.tga"
+      ]
+    },
+    "models/mapobjects/furniture/silverware": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/furniture/silverware.jpg",
+      "images": [
+        "models/mapobjects/furniture/silverware.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/mapobjects/furniture/silverware.tga"
+      ]
+    },
+    "models/mapobjects/furniture/type": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/furniture/type.jpg",
+      "images": [
+        "models/mapobjects/furniture/type.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/mapobjects/furniture/type.tga"
+      ]
+    },
+    "models/mapobjects/furniture/wood1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/furniture/wood1.jpg",
+      "images": [
+        "models/mapobjects/furniture/wood1.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/mapobjects/furniture/wood1.tga"
+      ]
+    },
+    "models/mapobjects/goblet/gob1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "none",
+      "duplicate": false,
+      "image": "models/mapobjects/goblet/gob1.tga",
+      "images": [
+        "models/mapobjects/goblet/gob1.tga",
+        "textures/effects/wdfx.jpg"
+      ],
+      "shaderFile": "scripts/models.shader",
+      "stages": [
+        "models/mapobjects/goblet/gob1.tga",
+        "textures/effects/wdfx.tga"
+      ]
+    },
+    "models/players/bj/acc/bj_eq1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/bj/acc/bj_eq1.jpg",
+      "images": [
+        "models/players/bj/acc/bj_eq1.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/Bj/acc/bj_eq1.tga"
+      ]
+    },
+    "models/players/bj/bj_body1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/bj/bj_body1.jpg",
+      "images": [
+        "models/players/bj/bj_body1.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/Bj/bj_body1.tga"
+      ]
+    },
+    "models/players/bj/bj_head1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/bj/bj_head1.jpg",
+      "images": [
+        "models/players/bj/bj_head1.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/Bj/bj_head1.tga"
+      ]
+    },
+    "models/players/bj/bj_legs1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/bj/bj_legs1.jpg",
+      "images": [
+        "models/players/bj/bj_legs1.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/Bj/bj_legs1.tga"
+      ]
+    },
+    "models/players/drz/drz_body1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "none",
+      "duplicate": true,
+      "image": "models/players/drz/drz_body1.jpg",
+      "images": [
+        "models/players/drz/drz_body1.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/drz/drz_body1.tga"
+      ]
+    },
+    "models/players/drz/drz_glass": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "none",
+      "duplicate": true,
+      "image": "models/players/drz/drz_glass.tga",
+      "images": [
+        "models/players/drz/drz_glass.tga",
+        "models/players/drz/escape_env.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/drz/drz_glass.tga",
+        "models/players/drz/escape_env.tga"
+      ]
+    },
+    "models/players/drz/drz_goggles": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/drz/drz_goggles.jpg",
+      "images": [
+        "models/players/drz/drz_goggles.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/drz/drz_goggles.tga"
+      ]
+    },
+    "models/players/drz/drz_head2": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/drz/drz_head2.jpg",
+      "images": [
+        "models/players/drz/drz_head2.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/drz/drz_head2.tga"
+      ]
+    },
+    "models/players/drz/drz_head_blink": {
+      "animated": false,
+      "blend": "alphatest",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/drz/drz_head_blink.tga",
+      "images": [
+        "models/players/drz/drz_head_blink.tga"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/drz/drz_head_blink.tga"
+      ]
+    },
+    "models/players/drz/drz_legs1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/drz/drz_legs1.jpg",
+      "images": [
+        "models/players/drz/drz_legs1.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/drz/drz_legs1.tga"
+      ]
+    },
+    "models/players/infantryss/acc/ammo1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/acc/ammo1.jpg",
+      "images": [
+        "models/players/infantryss/acc/ammo1.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/acc/ammo1.tga"
+      ]
+    },
+    "models/players/infantryss/acc/escapecap": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/acc/escapecap.jpg",
+      "images": [
+        "models/players/infantryss/acc/escapecap.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/acc/escapecap.tga"
+      ]
+    },
+    "models/players/infantryss/acc/i_helmut": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/acc/i_helmut.jpg",
+      "images": [
+        "models/players/infantryss/acc/i_helmut.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/acc/i_helmut.tga"
+      ]
+    },
+    "models/players/infantryss/acc/mp40belt": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/acc/mp40belt.jpg",
+      "images": [
+        "models/players/infantryss/acc/mp40belt.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/acc/mp40belt.tga"
+      ]
+    },
+    "models/players/infantryss/acc/radio": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/acc/radio.jpg",
+      "images": [
+        "models/players/infantryss/acc/radio.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/acc/radio.tga"
+      ]
+    },
+    "models/players/infantryss/i_body1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "none",
+      "duplicate": true,
+      "image": "models/players/infantryss/i_body1.jpg",
+      "images": [
+        "models/players/infantryss/i_body1.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/i_body1.tga"
+      ]
+    },
+    "models/players/infantryss/i_head15": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/i_head15.jpg",
+      "images": [
+        "models/players/infantryss/i_head15.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/i_head15.tga"
+      ]
+    },
+    "models/players/infantryss/i_head15_blink": {
+      "animated": false,
+      "blend": "blend",
+      "cull": "front",
+      "duplicate": true,
+      "image": "models/players/infantryss/i_head15_blink.tga",
+      "images": [
+        "models/players/infantryss/i_head15_blink.tga"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/i_head15_blink.tga"
+      ]
+    },
+    "models/players/infantryss/i_head16": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/i_head16.jpg",
+      "images": [
+        "models/players/infantryss/i_head16.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/i_head16.tga"
+      ]
+    },
+    "models/players/infantryss/i_head17": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/i_head17.jpg",
+      "images": [
+        "models/players/infantryss/i_head17.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/i_head17.tga"
+      ]
+    },
+    "models/players/infantryss/i_head2": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/i_head2.jpg",
+      "images": [
+        "models/players/infantryss/i_head2.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/i_head2.tga"
+      ]
+    },
+    "models/players/infantryss/i_head21": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/i_head21.jpg",
+      "images": [
+        "models/players/infantryss/i_head21.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/i_head21.tga"
+      ]
+    },
+    "models/players/infantryss/i_head2_blink": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/i_head2_blink.jpg",
+      "images": [
+        "models/players/infantryss/i_head2_blink.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/players/infantrySS/i_head2_blink.tga"
+      ]
+    },
+    "models/players/infantryss/i_head7": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/i_head7.jpg",
+      "images": [
+        "models/players/infantryss/i_head7.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/i_head7.tga"
+      ]
+    },
+    "models/players/infantryss/i_head_blink": {
+      "animated": false,
+      "blend": "blend",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/i_head_blink.tga",
+      "images": [
+        "models/players/infantryss/i_head_blink.tga"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/i_head_blink.tga"
+      ]
+    },
+    "models/players/infantryss/i_legs1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/infantryss/i_legs1.jpg",
+      "images": [
+        "models/players/infantryss/i_legs1.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/infantryss/i_legs1.tga"
+      ]
+    },
+    "models/players/officerss/acc/o_belt1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/officerss/acc/o_belt1.jpg",
+      "images": [
+        "models/players/officerss/acc/o_belt1.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/officerss/acc/o_belt1.tga"
+      ]
+    },
+    "models/players/officerss/acc/o_cap4": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/officerss/acc/o_cap4.jpg",
+      "images": [
+        "models/players/officerss/acc/o_cap4.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/officerss/acc/o_cap4.tga"
+      ]
+    },
+    "models/players/officerss/acc/o_cap5": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/officerss/acc/o_cap5.jpg",
+      "images": [
+        "models/players/officerss/acc/o_cap5.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/officerss/acc/o_cap5.tga"
+      ]
+    },
+    "models/players/officerss/o_body4": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/officerss/o_body4.jpg",
+      "images": [
+        "models/players/officerss/o_body4.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/officerss/o_body4.tga"
+      ]
+    },
+    "models/players/officerss/o_body5": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/officerss/o_body5.jpg",
+      "images": [
+        "models/players/officerss/o_body5.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/officerss/o_body5.tga"
+      ]
+    },
+    "models/players/officerss/o_head5": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/officerss/o_head5.jpg",
+      "images": [
+        "models/players/officerss/o_head5.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/officerss/o_head5.tga"
+      ]
+    },
+    "models/players/officerss/o_head6": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/officerss/o_head6.jpg",
+      "images": [
+        "models/players/officerss/o_head6.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/officerss/o_head6.tga"
+      ]
+    },
+    "models/players/officerss/o_head_blink": {
+      "animated": false,
+      "blend": "alphatest",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/officerss/o_head_blink.tga",
+      "images": [
+        "models/players/officerss/o_head_blink.tga"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/officerss/o_head_blink.tga"
+      ]
+    },
+    "models/players/officerss/o_legs4": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/players/officerss/o_legs4.jpg",
+      "images": [
+        "models/players/officerss/o_legs4.jpg"
+      ],
+      "shaderFile": "scripts/characters.shader",
+      "stages": [
+        "models/players/officerss/o_legs4.tga"
+      ]
+    },
+    "models/powerups/ammo/am792mm": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/powerups/ammo/am792mm.jpg",
+      "images": [
+        "models/powerups/ammo/am792mm.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/powerups/ammo/am792mm.tga"
+      ]
+    },
+    "models/powerups/ammo/gren_bag": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/powerups/ammo/gren_bag.jpg",
+      "images": [
+        "models/powerups/ammo/gren_bag.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/powerups/ammo/gren_bag.tga"
+      ]
+    },
+    "models/powerups/health/food": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/powerups/health/food.jpg",
+      "images": [
+        "models/powerups/health/food.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/powerups/health/food.tga"
+      ]
+    },
+    "models/powerups/health/health_l": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/powerups/health/health_l.jpg",
+      "images": [
+        "models/powerups/health/health_l.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/powerups/health/health_l.tga"
+      ]
+    },
+    "models/powerups/holdable/binoc": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/powerups/holdable/binoc.jpg",
+      "images": [
+        "models/powerups/holdable/binoc.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/powerups/holdable/binoc.tga"
+      ]
+    },
+    "models/weapons2/grenade/grenade": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/weapons2/grenade/grenade.jpg",
+      "images": [
+        "models/weapons2/grenade/grenade.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/weapons2/grenade/grenade.tga"
+      ]
+    },
+    "models/weapons2/knife/arm2": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/weapons2/knife/arm2.jpg",
+      "images": [
+        "models/weapons2/knife/arm2.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/weapons2/knife/arm2.tga"
+      ]
+    },
+    "models/weapons2/knife/knife1a": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/weapons2/knife/knife1a.jpg",
+      "images": [
+        "models/weapons2/knife/knife1a.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/weapons2/knife/knife1a.tga"
+      ]
+    },
+    "models/weapons2/luger/luger7": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/weapons2/luger/luger7.jpg",
+      "images": [
+        "models/weapons2/luger/luger7.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/weapons2/luger/luger7.tga"
+      ]
+    },
+    "models/weapons2/machinegun/f_machinegun": {
+      "animated": true,
+      "blend": "additive",
+      "cull": "none",
+      "duplicate": false,
+      "image": "models/weapons2/machinegun/f_machinegun.tga",
+      "images": [
+        "models/weapons2/machinegun/f_machinegun.tga"
+      ],
+      "shaderFile": "scripts/models.shader",
+      "stages": [
+        "models/weapons2/machinegun/f_machinegun.tga"
+      ]
+    },
+    "models/weapons2/mauser/mauser3": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/weapons2/mauser/mauser3.jpg",
+      "images": [
+        "models/weapons2/mauser/mauser3.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/weapons2/mauser/mauser3.tga"
+      ]
+    },
+    "models/weapons2/mauser/mauserif5": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/weapons2/mauser/mauserif5.jpg",
+      "images": [
+        "models/weapons2/mauser/mauserif5.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/weapons2/mauser/mauserif5.tga"
+      ]
+    },
+    "models/weapons2/mp40/gun11": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/weapons2/mp40/gun11.jpg",
+      "images": [
+        "models/weapons2/mp40/gun11.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/weapons2/mp40/gun11.tga"
+      ]
+    },
+    "models/weapons2/mp40/hand16": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/weapons2/mp40/hand16.jpg",
+      "images": [
+        "models/weapons2/mp40/hand16.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/weapons2/mp40/hand16.tga"
+      ]
+    },
+    "models/weapons2/shells/m_shell": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/weapons2/shells/m_shell.jpg",
+      "images": [
+        "models/weapons2/shells/m_shell.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models/weapons2/shells/M_shell.tga"
+      ]
+    },
+    "models\\mapobjects\\curtain\\2curtainsb": {
+      "animated": false,
+      "blend": "blend",
+      "cull": "none",
+      "duplicate": false,
+      "image": "models/mapobjects/curtain/2curtainsb.tga",
+      "images": [
+        "models/mapobjects/curtain/2curtainsb.tga"
+      ],
+      "shaderFile": "scripts/models.shader",
+      "stages": [
+        "models/mapobjects/curtain/2curtainsb.tga"
+      ]
+    },
+    "models\\mapobjects\\electronics\\controlpanel": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/electronics/controlpanel.jpg",
+      "images": [
+        "models/mapobjects/electronics/controlpanel.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models\\mapobjects\\electronics\\controlpanel.tga"
+      ]
+    },
+    "models\\mapobjects\\electronics\\controlpanel_blown": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/electronics/controlpanel_blown.jpg",
+      "images": [
+        "models/mapobjects/electronics/controlpanel_blown.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models\\mapobjects\\electronics\\controlpanel_blown.tga"
+      ]
+    },
+    "models\\mapobjects\\flag\\flag1_escape": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "none",
+      "duplicate": false,
+      "image": "models/mapobjects/flag/flag1_escape.jpg",
+      "images": [
+        "models/mapobjects/flag/flag1_escape.jpg"
+      ],
+      "shaderFile": "scripts/models.shader",
+      "stages": [
+        "models/mapobjects/flag/flag1_escape.tga"
+      ]
+    },
+    "models\\mapobjects\\furniture\\chairmetal": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/furniture/chairmetal.jpg",
+      "images": [
+        "models/mapobjects/furniture/chairmetal.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models\\mapobjects\\furniture\\chairmetal.tga"
+      ]
+    },
+    "models\\mapobjects\\furniture\\hibackchair_a": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/furniture/hibackchair_a.jpg",
+      "images": [
+        "models/mapobjects/furniture/hibackchair_a.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models\\mapobjects\\furniture\\hibackchair_a.tga"
+      ]
+    },
+    "models\\mapobjects\\furniture\\sherman_s": {
+      "animated": false,
+      "blend": "blend",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/furniture/sherman_s.tga",
+      "images": [
+        "models/mapobjects/furniture/sherman_s.tga"
+      ],
+      "shaderFile": "scripts/models.shader",
+      "stages": [
+        "models/mapobjects/furniture/sherman_s.tga"
+      ]
+    },
+    "models\\mapobjects\\knight\\knt": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/knight/knt.tga",
+      "images": [
+        "models/mapobjects/knight/knt.tga"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models\\mapobjects\\knight\\knt.tga"
+      ]
+    },
+    "models\\mapobjects\\knight\\weap": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/knight/weap.jpg",
+      "images": [
+        "models/mapobjects/knight/weap.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models\\mapobjects\\knight\\weap.tga"
+      ]
+    },
+    "models\\mapobjects\\torture\\ametal_m03dm": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/torture/ametal_m03dm.jpg",
+      "images": [
+        "models/mapobjects/torture/ametal_m03dm.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models\\mapobjects\\torture\\ametal_m03dm.tga"
+      ]
+    },
+    "models\\mapobjects\\torture\\sk_bod1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/torture/sk_bod1.tga",
+      "images": [
+        "models/mapobjects/torture/sk_bod1.tga"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models\\mapobjects\\torture\\sk_bod1.tga"
+      ]
+    },
+    "models\\mapobjects\\torture\\sk_head1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/torture/sk_head1.jpg",
+      "images": [
+        "models/mapobjects/torture/sk_head1.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models\\mapobjects\\torture\\sk_head1.tga"
+      ]
+    },
+    "models\\mapobjects\\torture\\sk_legs1": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/torture/sk_legs1.jpg",
+      "images": [
+        "models/mapobjects/torture/sk_legs1.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "models\\mapobjects\\torture\\sk_legs1.tga"
+      ]
+    },
+    "models\\mapobjects\\vehicles\\sherman_s": {
+      "animated": false,
+      "blend": "blend",
+      "cull": "front",
+      "duplicate": false,
+      "image": "models/mapobjects/vehicles/sherman_s.tga",
+      "images": [
+        "models/mapobjects/vehicles/sherman_s.tga"
+      ],
+      "shaderFile": "scripts/models.shader",
+      "stages": [
+        "models/mapobjects/vehicles/sherman_s.tga"
+      ]
+    },
+    "textures/metal_misc/shiny_metal_small": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "textures/metal_misc/shiny_metal_small.jpg",
+      "images": [
+        "textures/metal_misc/shiny_metal_small.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "textures/metal_misc/shiny_metal_small.tga"
+      ]
+    },
+    "textures/props/gold_m01": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "textures/props/gold_m01.tga",
+      "images": [
+        "textures/props/gold_m01.tga",
+        "textures/effects/chrome4.jpg"
+      ],
+      "shaderFile": "scripts/walls.shader",
+      "stages": [
+        "textures/props/gold_m01.tga",
+        "textures/effects/chrome4.tga",
+        "$lightmap"
+      ]
+    },
+    "textures/props/letter": {
+      "animated": false,
+      "blend": "opaque",
+      "cull": "front",
+      "duplicate": false,
+      "image": "textures/props/letter.jpg",
+      "images": [
+        "textures/props/letter.jpg"
+      ],
+      "shaderFile": null,
+      "stages": [
+        "textures/props/letter.tga"
+      ]
+    }
+  },
+  "scope": [
+    "Escape1 retail candidates only. Uses five retail PK3s and SP game sources.",
+    "Excludes installed overrides, loose Rend2 materials, global effects, debris and runtime-only spawns.",
+    "Counts include cinematics and alternative states. Weapon families include optional parts and LODs.",
+    "Skin declarations can include unused surfaces. Stage maps retain only the first animMap frame.",
+    "Verify shader duplicates, animated stages, alpha and shared paths before changing images.",
+    "Preserve attachment tags, animation frames, pivots, bounds, UV seams and MDS weights."
+  ],
+  "soldiers": 29,
+  "uniqueModels": 99,
+  "variants": [
+    {
+      "frames": 776,
+      "materials": [
+        "models/players/bj/acc/bj_eq1",
+        "models/players/bj/bj_body1",
+        "models/players/bj/bj_legs1"
+      ],
+      "path": "models/players/bj2/body.mds",
+      "placements": 1,
+      "skin": "models/players/bj2/body_default.skin",
+      "source": "body",
+      "triangles": 1370
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/bj/bj_head1"
+      ],
+      "path": "models/players/bj2/head.mdc",
+      "placements": 1,
+      "skin": "models/players/bj2/head_default.skin",
+      "source": "head",
+      "triangles": 342
+    },
+    {
+      "frames": 539,
+      "materials": [
+        "models/players/drz/drz_body1",
+        "models/players/drz/drz_legs1"
+      ],
+      "path": "models/players/doc/body.mds",
+      "placements": 1,
+      "skin": "models/players/doc/body_default.skin",
+      "source": "body",
+      "triangles": 1132
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/drz/drz_glass",
+        "models/players/drz/drz_goggles",
+        "models/players/drz/drz_head2"
+      ],
+      "path": "models/players/doc/head2.mdc",
+      "placements": 1,
+      "skin": "models/players/doc/head_gene.skin",
+      "source": "head",
+      "triangles": 402
+    },
+    {
+      "frames": 3933,
+      "materials": [
+        "models/players/drz/drz_body1",
+        "models/players/drz/drz_legs1"
+      ],
+      "path": "models/players/drz/body.mds",
+      "placements": 1,
+      "skin": "models/players/drz/body_default.skin",
+      "source": "body",
+      "triangles": 1132
+    },
+    {
+      "frames": 16,
+      "materials": [
+        "models/players/drz/drz_glass",
+        "models/players/drz/drz_goggles",
+        "models/players/drz/drz_head2",
+        "models/players/drz/drz_head_blink"
+      ],
+      "path": "models/players/drz/head2.mdc",
+      "placements": 1,
+      "skin": "models/players/drz/head_gene.skin",
+      "source": "head",
+      "triangles": 428
+    },
+    {
+      "frames": 6447,
+      "materials": [
+        "models/players/infantryss/i_body1",
+        "models/players/infantryss/i_legs1"
+      ],
+      "path": "models/players/infantryss/body.mds",
+      "placements": 9,
+      "skin": "models/players/infantryss/body_escape1.skin",
+      "source": "body",
+      "triangles": 1138
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/infantryss/acc/ammo1"
+      ],
+      "path": "models/players/infantryss/acc/ammol.mdc",
+      "placements": 9,
+      "skin": null,
+      "source": "models/players/infantryss/body_escape1.skin#md3_beltl",
+      "triangles": 22
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/infantryss/acc/ammo1"
+      ],
+      "path": "models/players/infantryss/acc/ammor.mdc",
+      "placements": 9,
+      "skin": null,
+      "source": "models/players/infantryss/body_escape1.skin#md3_beltr",
+      "triangles": 22
+    },
+    {
+      "frames": 6447,
+      "materials": [
+        "models/players/infantryss/i_body1",
+        "models/players/infantryss/i_legs1"
+      ],
+      "path": "models/players/infantryss/body.mds",
+      "placements": 14,
+      "skin": "models/players/infantryss/body_escape2.skin",
+      "source": "body",
+      "triangles": 1138
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/infantryss/acc/mp40belt"
+      ],
+      "path": "models/players/infantryss/acc/mp40l.mdc",
+      "placements": 14,
+      "skin": null,
+      "source": "models/players/infantryss/body_escape2.skin#md3_beltl",
+      "triangles": 12
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/infantryss/acc/mp40belt"
+      ],
+      "path": "models/players/infantryss/acc/mp40r.mdc",
+      "placements": 14,
+      "skin": null,
+      "source": "models/players/infantryss/body_escape2.skin#md3_beltr",
+      "triangles": 12
+    },
+    {
+      "frames": 18,
+      "materials": [
+        "models/players/infantryss/i_head2",
+        "models/players/infantryss/i_head2_blink",
+        "models/players/infantryss/i_head_blink"
+      ],
+      "path": "models/players/infantryss/head.mdc",
+      "placements": 7,
+      "skin": "models/players/infantryss/head_escape1.skin",
+      "source": "head",
+      "triangles": 334
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/infantryss/acc/escapecap"
+      ],
+      "path": "models/players/infantryss/acc/fieldcap.mdc",
+      "placements": 7,
+      "skin": "models/players/infantryss/acc/escapecap.skin",
+      "source": "models/players/infantryss/head_escape1.skin#md3_hat",
+      "triangles": 68
+    },
+    {
+      "frames": 18,
+      "materials": [
+        "models/players/infantryss/i_head17",
+        "models/players/infantryss/i_head_blink"
+      ],
+      "path": "models/players/infantryss/head.mdc",
+      "placements": 1,
+      "skin": "models/players/infantryss/head_escape2.skin",
+      "source": "head",
+      "triangles": 334
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/infantryss/acc/escapecap"
+      ],
+      "path": "models/players/infantryss/acc/fieldcap.mdc",
+      "placements": 1,
+      "skin": "models/players/infantryss/acc/escapecap.skin",
+      "source": "models/players/infantryss/head_escape2.skin#md3_hat",
+      "triangles": 68
+    },
+    {
+      "frames": 18,
+      "materials": [
+        "models/players/infantryss/i_head15",
+        "models/players/infantryss/i_head15_blink"
+      ],
+      "path": "models/players/infantryss/head.mdc",
+      "placements": 7,
+      "skin": "models/players/infantryss/head_escape3.skin",
+      "source": "head",
+      "triangles": 334
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/infantryss/acc/i_helmut"
+      ],
+      "path": "models/players/infantryss/acc/helmut.mdc",
+      "placements": 7,
+      "skin": null,
+      "source": "models/players/infantryss/head_escape3.skin#md3_hat",
+      "triangles": 144
+    },
+    {
+      "frames": 18,
+      "materials": [
+        "models/players/infantryss/i_head7",
+        "models/players/infantryss/i_head_blink"
+      ],
+      "path": "models/players/infantryss/head.mdc",
+      "placements": 1,
+      "skin": "models/players/infantryss/head_escape4.skin",
+      "source": "head",
+      "triangles": 334
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/infantryss/acc/i_helmut"
+      ],
+      "path": "models/players/infantryss/acc/helmut.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "models/players/infantryss/head_escape4.skin#md3_hat",
+      "triangles": 144
+    },
+    {
+      "frames": 18,
+      "materials": [
+        "models/players/infantryss/i_head21",
+        "models/players/infantryss/i_head_blink"
+      ],
+      "path": "models/players/infantryss/head.mdc",
+      "placements": 6,
+      "skin": "models/players/infantryss/head_escape5.skin",
+      "source": "head",
+      "triangles": 334
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/infantryss/acc/i_helmut"
+      ],
+      "path": "models/players/infantryss/acc/helmut.mdc",
+      "placements": 6,
+      "skin": null,
+      "source": "models/players/infantryss/head_escape5.skin#md3_hat",
+      "triangles": 144
+    },
+    {
+      "frames": 18,
+      "materials": [
+        "models/players/infantryss/i_head16",
+        "models/players/infantryss/i_head_blink"
+      ],
+      "path": "models/players/infantryss/head.mdc",
+      "placements": 1,
+      "skin": "models/players/infantryss/head_escaperadio.skin",
+      "source": "head",
+      "triangles": 334
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/infantryss/acc/radio"
+      ],
+      "path": "models/players/infantryss/acc/headset.mdc",
+      "placements": 1,
+      "skin": "models/players/infantryss/acc/radio.skin",
+      "source": "models/players/infantryss/head_escaperadio.skin#md3_hat",
+      "triangles": 282
+    },
+    {
+      "frames": 5335,
+      "materials": [
+        "models/players/officerss/o_body5",
+        "models/players/officerss/o_legs4"
+      ],
+      "path": "models/players/officerss/body.mds",
+      "placements": 2,
+      "skin": "models/players/officerss/body_escape1.skin",
+      "source": "body",
+      "triangles": 1130
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/officerss/acc/o_belt1"
+      ],
+      "path": "models/players/officerss/acc/l_offbelt.mdc",
+      "placements": 2,
+      "skin": null,
+      "source": "models/players/officerss/body_escape1.skin#md3_beltl",
+      "triangles": 12
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/officerss/acc/o_belt1"
+      ],
+      "path": "models/players/officerss/acc/r_offbelt.mdc",
+      "placements": 2,
+      "skin": null,
+      "source": "models/players/officerss/body_escape1.skin#md3_beltr",
+      "triangles": 16
+    },
+    {
+      "frames": 5335,
+      "materials": [
+        "models/players/officerss/o_body4",
+        "models/players/officerss/o_legs4"
+      ],
+      "path": "models/players/officerss/body.mds",
+      "placements": 1,
+      "skin": "models/players/officerss/body_escape2.skin",
+      "source": "body",
+      "triangles": 1130
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/officerss/acc/o_belt1"
+      ],
+      "path": "models/players/officerss/acc/l_offbelt.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "models/players/officerss/body_escape2.skin#md3_beltl",
+      "triangles": 12
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/officerss/acc/o_belt1"
+      ],
+      "path": "models/players/officerss/acc/r_offbelt.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "models/players/officerss/body_escape2.skin#md3_beltr",
+      "triangles": 16
+    },
+    {
+      "frames": 18,
+      "materials": [
+        "models/players/officerss/o_head5",
+        "models/players/officerss/o_head_blink"
+      ],
+      "path": "models/players/officerss/head.mdc",
+      "placements": 2,
+      "skin": "models/players/officerss/head_escape1.skin",
+      "source": "head",
+      "triangles": 334
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/officerss/acc/o_cap5"
+      ],
+      "path": "models/players/officerss/acc/offcap.mdc",
+      "placements": 2,
+      "skin": "models/players/officerss/acc/offcap5.skin",
+      "source": "models/players/officerss/head_escape1.skin#md3_hat",
+      "triangles": 118
+    },
+    {
+      "frames": 18,
+      "materials": [
+        "models/players/officerss/o_head6",
+        "models/players/officerss/o_head_blink"
+      ],
+      "path": "models/players/officerss/head.mdc",
+      "placements": 1,
+      "skin": "models/players/officerss/head_escape2.skin",
+      "source": "head",
+      "triangles": 334
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/players/officerss/acc/o_cap4"
+      ],
+      "path": "models/players/officerss/acc/offcap.mdc",
+      "placements": 1,
+      "skin": "models/players/officerss/acc/offcap4.skin",
+      "source": "models/players/officerss/head_escape2.skin#md3_hat",
+      "triangles": 118
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/mapobjects/goblet/gob1"
+      ],
+      "path": "models/powerups/treasure/chalice.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "item_treasure",
+      "triangles": 574
+    },
+    {
+      "frames": 203,
+      "materials": [
+        "models\\mapobjects\\curtain\\2curtainsb"
+      ],
+      "path": "models/mapobjects/curtain/2curt_lghtwindb.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "props_decoration",
+      "triangles": 144
+    },
+    {
+      "frames": 191,
+      "materials": [
+        "models\\mapobjects\\flag\\flag1_escape"
+      ],
+      "path": "models/mapobjects/flag/flag_escape.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "props_decoration",
+      "triangles": 132
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/mapobjects/furniture/type"
+      ],
+      "path": "models/mapobjects/furniture/type.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "props_decoration",
+      "triangles": 18
+    },
+    {
+      "frames": 67,
+      "materials": [
+        "models\\mapobjects\\torture\\ametal_m03dm",
+        "models\\mapobjects\\torture\\sk_bod1",
+        "models\\mapobjects\\torture\\sk_head1",
+        "models\\mapobjects\\torture\\sk_legs1"
+      ],
+      "path": "models/mapobjects/torture/cage1.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "props_decoration",
+      "triangles": 1303
+    },
+    {
+      "frames": 67,
+      "materials": [
+        "models\\mapobjects\\torture\\ametal_m03dm"
+      ],
+      "path": "models/mapobjects/torture/cage2.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "props_decoration",
+      "triangles": 410
+    },
+    {
+      "frames": 40,
+      "materials": [
+        "models\\mapobjects\\knight\\knt",
+        "models\\mapobjects\\knight\\weap"
+      ],
+      "path": "models/mapobjects/knight/knight_anim.mdc",
+      "placements": 5,
+      "skin": null,
+      "source": "props_statue",
+      "triangles": 492
+    },
+    {
+      "frames": 36,
+      "materials": [
+        "models\\mapobjects\\furniture\\chairmetal",
+        "models\\mapobjects\\furniture\\sherman_s"
+      ],
+      "path": "models/furniture/chair/sidechair3.mdc",
+      "placements": 2,
+      "skin": null,
+      "source": "props_chair_side",
+      "triangles": 96
+    },
+    {
+      "frames": 36,
+      "materials": [
+        "models\\mapobjects\\furniture\\hibackchair_a",
+        "models\\mapobjects\\furniture\\sherman_s"
+      ],
+      "path": "models/furniture/chair/hiback5.mdc",
+      "placements": 13,
+      "skin": null,
+      "source": "props_chair_hiback",
+      "triangles": 98
+    },
+    {
+      "frames": 3,
+      "materials": [
+        "models\\mapobjects\\electronics\\controlpanel",
+        "models\\mapobjects\\electronics\\controlpanel_blown",
+        "models\\mapobjects\\vehicles\\sherman_s"
+      ],
+      "path": "models/mapobjects/electronics/alarmbox.mdc",
+      "placements": 2,
+      "skin": null,
+      "source": "alarm_box",
+      "triangles": 40
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/powerups/ammo/am792mm"
+      ],
+      "path": "models/powerups/ammo/am792mm_s.mdc",
+      "placements": 3,
+      "skin": null,
+      "source": "ammo_792mm_small",
+      "triangles": 44
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/gun11"
+      ],
+      "path": "models/powerups/ammo/am9mm_m.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "ammo_9mm",
+      "triangles": 24
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/gun11"
+      ],
+      "path": "models/powerups/ammo/am9mm_s.mdc",
+      "placements": 3,
+      "skin": null,
+      "source": "ammo_9mm_small",
+      "triangles": 12
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/ammo/grenade",
+        "models/powerups/ammo/gren_bag"
+      ],
+      "path": "models/powerups/ammo/amgren_bag.mdc",
+      "placements": 3,
+      "skin": null,
+      "source": "ammo_grenades",
+      "triangles": 74
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/mapobjects/clipboard/wood_m12",
+        "textures/metal_misc/shiny_metal_small",
+        "textures/props/letter"
+      ],
+      "path": "models/powerups/clipboard/clipboard.mdc",
+      "placements": 2,
+      "skin": null,
+      "source": "item_clipboard",
+      "triangles": 30
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/powerups/health/health_l"
+      ],
+      "path": "models/powerups/health/health_m.mdc",
+      "placements": 6,
+      "skin": null,
+      "source": "item_health",
+      "triangles": 26
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/mapobjects/furniture/silverware",
+        "models/mapobjects/furniture/wood1"
+      ],
+      "path": "models/powerups/health/health_b3.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "item_health_breadandmeat",
+      "triangles": 32
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/mapobjects/furniture/bread",
+        "models/mapobjects/furniture/sausage",
+        "models/mapobjects/furniture/silverware",
+        "models/mapobjects/furniture/wood1"
+      ],
+      "path": "models/powerups/health/health_b2.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "item_health_breadandmeat",
+      "triangles": 74
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/mapobjects/furniture/bread",
+        "models/mapobjects/furniture/sausage",
+        "models/mapobjects/furniture/silverware",
+        "models/mapobjects/furniture/wood1"
+      ],
+      "path": "models/powerups/health/health_b1.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "item_health_breadandmeat",
+      "triangles": 108
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/mapobjects/furniture/silverware",
+        "models/powerups/health/food"
+      ],
+      "path": "models/powerups/health/health_t3.mdc",
+      "placements": 3,
+      "skin": null,
+      "source": "item_health_turkey",
+      "triangles": 62
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/mapobjects/furniture/silverware",
+        "models/powerups/health/food"
+      ],
+      "path": "models/powerups/health/health_t2.mdc",
+      "placements": 3,
+      "skin": null,
+      "source": "item_health_turkey",
+      "triangles": 155
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/mapobjects/furniture/silverware",
+        "models/powerups/health/food"
+      ],
+      "path": "models/powerups/health/health_t1.mdc",
+      "placements": 3,
+      "skin": null,
+      "source": "item_health_turkey",
+      "triangles": 247
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/powerups/health/health_l"
+      ],
+      "path": "models/powerups/health/health_w.mdc",
+      "placements": 4,
+      "skin": null,
+      "source": "item_health_wall",
+      "triangles": 108
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "textures/props/gold_m01"
+      ],
+      "path": "models/powerups/treasure/goldbar.mdc",
+      "placements": 8,
+      "skin": null,
+      "source": "item_treasure",
+      "triangles": 12
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/powerups/holdable/binoc"
+      ],
+      "path": "models/powerups/keys/binoculars.mdc",
+      "placements": 1,
+      "skin": null,
+      "source": "key_binocs",
+      "triangles": 260
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/ammo/grenade"
+      ],
+      "path": "models/ammo/grenade1.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "cg_weapons.c thrown grenade",
+      "triangles": 64
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/shells/m_shell"
+      ],
+      "path": "models/weapons2/shells/m_shell.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "cg_main.c ejected brass and LOD",
+      "triangles": 16
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/shells/m_shell"
+      ],
+      "path": "models/weapons2/shells/m_shell_1.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "cg_main.c ejected brass and LOD",
+      "triangles": 8
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/shells/m_shell"
+      ],
+      "path": "models/weapons2/shells/sm_shell.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "cg_main.c ejected brass and LOD",
+      "triangles": 16
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/ammo/grenade"
+      ],
+      "path": "models/weapons2/grenade/grenade.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family grenade",
+      "triangles": 64
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/hand16"
+      ],
+      "path": "models/weapons2/grenade/v_grenade.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family grenade",
+      "triangles": 492
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/grenade/grenade"
+      ],
+      "path": "models/weapons2/grenade/v_grenade_barrel.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family grenade",
+      "triangles": 64
+    },
+    {
+      "frames": 16,
+      "materials": [],
+      "path": "models/weapons2/grenade/v_grenade_hand.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family grenade",
+      "triangles": 0
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/knife/knife1a"
+      ],
+      "path": "models/weapons2/knife/knife.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family knife",
+      "triangles": 278
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/knife/knife1a"
+      ],
+      "path": "models/weapons2/knife/knife_1.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family knife",
+      "triangles": 112
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/knife/knife1a"
+      ],
+      "path": "models/weapons2/knife/knife_2.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family knife",
+      "triangles": 112
+    },
+    {
+      "frames": 1,
+      "materials": [],
+      "path": "models/weapons2/knife/knife_stand.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family knife",
+      "triangles": 0
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/knife/arm2",
+        "models/weapons2/mp40/hand16"
+      ],
+      "path": "models/weapons2/knife/v_knife.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family knife",
+      "triangles": 505
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/knife/knife1a"
+      ],
+      "path": "models/weapons2/knife/v_knife_barrel.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family knife",
+      "triangles": 232
+    },
+    {
+      "frames": 16,
+      "materials": [],
+      "path": "models/weapons2/knife/v_knife_hand.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family knife",
+      "triangles": 0
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/luger/luger7"
+      ],
+      "path": "models/weapons2/luger/luger.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 117
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/luger/luger7"
+      ],
+      "path": "models/weapons2/luger/luger_1.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 89
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/luger/luger7"
+      ],
+      "path": "models/weapons2/luger/luger_2.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 59
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/machinegun/f_machinegun"
+      ],
+      "path": "models/weapons2/luger/luger_flash.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 24
+    },
+    {
+      "frames": 1,
+      "materials": [],
+      "path": "models/weapons2/luger/luger_stand.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 0
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/luger/luger7",
+        "models/weapons2/mp40/hand16"
+      ],
+      "path": "models/weapons2/luger/v_luger.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 565
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/luger/luger7"
+      ],
+      "path": "models/weapons2/luger/v_luger_barrel.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 82
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/luger/luger7"
+      ],
+      "path": "models/weapons2/luger/v_luger_barrel2.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 12
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/luger/luger7"
+      ],
+      "path": "models/weapons2/luger/v_luger_barrel3.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 40
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/hand16"
+      ],
+      "path": "models/weapons2/luger/v_luger_barrel4.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 492
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/machinegun/f_machinegun"
+      ],
+      "path": "models/weapons2/luger/v_luger_flash.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 24
+    },
+    {
+      "frames": 78,
+      "materials": [],
+      "path": "models/weapons2/luger/v_luger_hand.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family luger",
+      "triangles": 0
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mauser/mauser3",
+        "models/weapons2/mauser/mauserif5"
+      ],
+      "path": "models/weapons2/mauser/mauser.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 131
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mauser/mauser3",
+        "models/weapons2/mauser/mauserif5"
+      ],
+      "path": "models/weapons2/mauser/mauser_1.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 91
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mauser/mauser3",
+        "models/weapons2/mauser/mauserif5"
+      ],
+      "path": "models/weapons2/mauser/mauser_2.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 71
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/machinegun/f_machinegun"
+      ],
+      "path": "models/weapons2/mauser/mauser_flash.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 24
+    },
+    {
+      "frames": 1,
+      "materials": [],
+      "path": "models/weapons2/mauser/mauser_stand.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 0
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mauser/mauser3",
+        "models/weapons2/mauser/mauserif5"
+      ],
+      "path": "models/weapons2/mauser/pu_mauser_scope.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 167
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/knife/arm2",
+        "models/weapons2/mauser/mauser3",
+        "models/weapons2/mp40/hand16"
+      ],
+      "path": "models/weapons2/mauser/v_mauser.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 854
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mauser/mauser3"
+      ],
+      "path": "models/weapons2/mauser/v_mauser_barrel.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 152
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/hand16"
+      ],
+      "path": "models/weapons2/mauser/v_mauser_barrel3.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 492
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/powerups/ammo/am792mm"
+      ],
+      "path": "models/weapons2/mauser/v_mauser_barrel4.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 72
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/powerups/ammo/am792mm"
+      ],
+      "path": "models/weapons2/mauser/v_mauser_barrel5.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 12
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/machinegun/f_machinegun"
+      ],
+      "path": "models/weapons2/mauser/v_mauser_flash.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 24
+    },
+    {
+      "frames": 69,
+      "materials": [],
+      "path": "models/weapons2/mauser/v_mauser_hand.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 0
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mauser/mauser3"
+      ],
+      "path": "models/weapons2/mauser/v_mauser_scope.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mauser",
+      "triangles": 126
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/gun11"
+      ],
+      "path": "models/weapons2/mp40/mp40.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 138
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/gun11"
+      ],
+      "path": "models/weapons2/mp40/mp40_1.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 89
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/gun11"
+      ],
+      "path": "models/weapons2/mp40/mp40_2.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 62
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/gun11"
+      ],
+      "path": "models/weapons2/mp40/mp40_barrel.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 8
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/machinegun/f_machinegun"
+      ],
+      "path": "models/weapons2/mp40/mp40_flash.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 24
+    },
+    {
+      "frames": 1,
+      "materials": [],
+      "path": "models/weapons2/mp40/mp40_stand.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 0
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/gun11"
+      ],
+      "path": "models/weapons2/mp40/pu_mp40.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 186
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/gun11"
+      ],
+      "path": "models/weapons2/mp40/v_mp40.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 322
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/gun11"
+      ],
+      "path": "models/weapons2/mp40/v_mp40_barrel.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 8
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/mp40/gun11"
+      ],
+      "path": "models/weapons2/mp40/v_mp40_barrel2.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 8
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/knife/arm2",
+        "models/weapons2/mp40/hand16"
+      ],
+      "path": "models/weapons2/mp40/v_mp40_barrel3.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 559
+    },
+    {
+      "frames": 1,
+      "materials": [
+        "models/weapons2/machinegun/f_machinegun"
+      ],
+      "path": "models/weapons2/mp40/v_mp40_flash.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 24
+    },
+    {
+      "frames": 66,
+      "materials": [],
+      "path": "models/weapons2/mp40/v_mp40_hand.mdc",
+      "placements": null,
+      "skin": null,
+      "source": "weapon family mp40",
+      "triangles": 0
+    }
+  ]
+}

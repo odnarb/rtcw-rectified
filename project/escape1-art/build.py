@@ -32,8 +32,11 @@ HERO = {
 }
 
 
-def layer(material):
+def layer(material, fixtures):
     name = material["name"].rsplit("/", 1)[1]
+    if material["name"] in fixtures:
+        style = fixtures[material["name"]]
+        return ("timber" if style in {"grain", "crossgrain"} else "slate"), style
     if name in HERO:
         return HERO[name]
     if material["category"] == "castle_props":
@@ -47,15 +50,21 @@ def layer(material):
 
 
 def build(target):
-    audit = runpy.run_path(str(HERE / "coverage.py"))["audit"]
+    coverage = runpy.run_path(str(HERE / "coverage.py"))
     with ZipFile(PROJECT.parent / "game-sp/main/pak0.pk3") as retail:
-        report = audit(retail)
+        report = coverage["audit"](retail)
     if report != json.loads((HERE / "coverage.json").read_text(encoding="utf-8")):
         raise ValueError("The installed map differs from the reviewed coverage report")
     data = report["summary"]
     records = ["surfacepack1 {shader_records} {total_surfaces} {lightmap_pages}".format(**data)]
-    files = {}
-    assignments = {item["name"]: layer(item) for item in report["materials"]}
+    # Opt in to the shared material pass before evaluating the surface layers.
+    # A separate pack with no atlas keeps the original renderer behavior.
+    atlas = "art/escape1/microdetail.png"
+    files = {atlas: (SOURCE / "microdetail.png").read_bytes()}
+    records.append("detail " + atlas)
+    files["art/escape1/receiver.png"] = (SOURCE / "receiver.png").read_bytes()
+    records.append("skin models/weapons2/mp40/gun11 art/escape1/receiver.png")
+    assignments = {item["name"]: layer(item, coverage["FIXTURES"]) for item in report["materials"]}
     plates = dict.fromkeys(plate for plate, _ in assignments.values())
     if set(plates) != {plate for plate, _ in HERO.values()}:
         raise ValueError("The BSP and the authored texture list disagree")

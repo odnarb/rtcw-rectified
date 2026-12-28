@@ -4212,10 +4212,17 @@ void Item_Slider_Paint( itemDef_t *item ) {
         vec4_t track={.906f,.875f,.808f,.25f},brass={.827f,.667f,.376f,1};
         float thumb=Item_Slider_ThumbPosition(item), cy=y+item->window.rect.h/2;
         int j,pc=(int)(100*(thumb-x)/Item_SigilSliderWidth(item)+.5f);
+        const char *valueLabel;
+        // These settings already have a user-facing unit. A minimum above
+        // zero makes the thumb position a misleading percentage.
+        if (item->cvar && (!Q_stricmp(item->cvar,"cg_crosshairAlpha") || !Q_stricmp(item->cvar,"cg_hudAlpha")))
+            pc = (int)(100 * DC->getCVarValue(item->cvar) + .5f);
+        valueLabel = item->cvar && !Q_stricmp(item->cvar,"sensitivity")
+            ? va("%.1f", DC->getCVarValue(item->cvar)) : va("%d%%",pc);
         DC->fillRect(x,cy,Item_SigilSliderWidth(item),.889f,track);
         DC->fillRect(x,cy,thumb-x,.889f,brass);
         for(j=-3;j<=3;j++)DC->fillRect(thumb-(3-abs(j)),cy+j,2*(3-abs(j))+1,1,brass);
-        DC->drawText(x+Item_SigilSliderWidth(item)+16,item->textRect.y,7,item->textscale,newColor,va("%d%%",pc),0,0,0);
+        DC->drawText(x+Item_SigilSliderWidth(item)+16,item->textRect.y,7,item->textscale,newColor,valueLabel,0,0,0);
         return;
     }
 	DC->setColor( newColor );
@@ -4939,7 +4946,7 @@ void Item_Paint( itemDef_t *item ) {
         item->window.foreColor[3]=!Q_stricmp(item->window.name+10,active)?1:.42f;
         if(item->window.foreColor[3]==1) {
             vec4_t c={.827f,.667f,.376f,1};
-            DC->fillRect(item->window.rect.x,item->window.rect.y+16,DC->textWidth(item->text,item->font,item->textscale,0),.889f,c);
+            DC->fillRect(item->window.rect.x+item->textalignx,item->window.rect.y+16,DC->textWidth(item->text,item->font,item->textscale,0),.889f,c);
         }
     }
     if(item->text && strstr(item->text,"   ") && item->window.rectClient.y>440 && item->font==7) {
@@ -4978,7 +4985,8 @@ void Item_Paint( itemDef_t *item ) {
     if(item->font==7 && item->window.name && !Q_stricmpn(item->window.name,"sigil_page_",11) &&
         (item->window.flags&WINDOW_HASFOCUS) && item->text) {
         float hx=item->window.rect.x+431.111f,hy=151;
-        const char *help=item->cvar && !Q_stricmp(item->cvar,"ui_reduceMotion") ? "Reduced turns off menu and page transitions." :
+        const char *help=item->cvar && !Q_stricmp(item->cvar,"ui_mousePitch") ? "Move the mouse up to look down." :
+            item->cvar && !Q_stricmp(item->cvar,"ui_reduceMotion") ? "Reduced turns off menu and page transitions." :
             item->type==ITEM_TYPE_BIND ? "Enter to bind. Backspace to clear." :
             item->type==ITEM_TYPE_SLIDER ? "Drag the slider or use the arrow keys." : item->type==ITEM_TYPE_BUTTON ? "Press Enter to continue." : "Use the arrow keys to change this setting.";
         vec4_t c={.827f,.667f,.376f,.75f};char title[128];

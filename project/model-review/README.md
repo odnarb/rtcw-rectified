@@ -2,6 +2,10 @@
 
 A read-only inventory of every 3D model in the retail single-player packs, plus a local three.js dashboard for browsing them. No game files, packs, DLLs or profiles were changed.
 
+## Escape model review, December 28
+
+Run python -B project/model-review/escape_audit.py from RTCW to reproduce the [Escape inventory](escape_audit.json) using the local game packs. The [visual audit](../escape1-art/quality/README.md) compares these candidate materials with actual renderer uploads and documents the limits of the inventory.
+
 ## Open the dashboard
 
 Run this command from the repository root in PowerShell.

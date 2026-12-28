@@ -31,6 +31,8 @@ static void SurfaceSample( const surfaceLayer_t *img, float x, float y, float *r
 	}
 }
 
+#include "tr_materialdetail.h"
+
 #ifdef SURFACEPACK_REND2
 static float SurfaceLuma( const byte *c ) {
 	return ( c[0] + 2 * c[1] + c[2] ) * 0.25f;
@@ -121,6 +123,25 @@ static qboolean SurfaceMaterial( const char *name, const char *source, const cha
 		ri.Free( base.rgba );
 		return qfalse;
 	}
+	// Keep the hand-authored primary plates. The secondary materials now
+	// use a matched fine surface instead of dark timber or slate on every prop.
+	if ( detailReady && mix == 0 ) {
+		int kind = wood ? DETAIL_OAK : ( metal ? DETAIL_STEEL : DETAIL_STONE );
+		if ( strstr( source, "sho_box" ) ) {
+			kind = DETAIL_OAK;
+			metal = qfalse;
+			wood = qtrue;
+		}
+		if ( engraving ) kind = DETAIL_PLAIN;
+		DetailEnlarge( &base.rgba, &base.w, &base.h, kind, across, qfalse,
+			MAX( base.w, base.h ) >= 512 ? 1024 : 512 );
+#ifdef SURFACEPACK_REND2
+		SurfaceResponse( name, base.rgba, base.w, base.h, metal, wood );
+#endif
+		R_CreateImage( name, base.rgba, base.w, base.h, IMGTYPE_COLORALPHA, IMGFLAG_MIPMAP, 0 );
+		ri.Free( base.rgba );
+		return qtrue;
+	}
 	scale = mix > 0 && base.w <= 256 && base.h <= 256 ? 4 : 2;
 	w = base.w * scale;
 	h = base.h * scale;
@@ -184,6 +205,8 @@ static void R_LoadSurfacePack( const dheader_t *header ) {
 	surfaceLayer_t tile = { 0 };
 	int loaded = 0, start = ri.Milliseconds();
 	surfacePackActive = qfalse;
+	detailReady = qfalse;
+	numDetailSkins = 0;
 	if ( !ri.Cvar_Get( "r_surfacePacks", "1", CVAR_LATCH )->integer ) {
 		return;
 	}
@@ -202,7 +225,14 @@ static void R_LoadSurfacePack( const dheader_t *header ) {
 	}
 	R_IssuePendingRenderCommands();
 	while ( *(cmd = COM_Parse( &cursor )) ) {
-		if ( !strcmp( cmd, "layer" ) ) {
+		if ( !strcmp( cmd, "detail" ) ) {
+			DetailLoad( COM_Parse( &cursor ) );
+			if ( !detailReady ) ri.Printf( PRINT_WARNING, "Material detail unavailable for %s\n", file );
+		} else if ( !strcmp( cmd, "skin" ) ) {
+			char diffuse[MAX_QPATH];
+			Q_strncpyz( diffuse, COM_Parse( &cursor ), sizeof( diffuse ) );
+			DetailRegisterSkin( diffuse, COM_Parse( &cursor ) );
+		} else if ( !strcmp( cmd, "layer" ) ) {
 			const char *path = COM_Parse( &cursor );
 			if ( tile.rgba ) {
 				ri.Free( tile.rgba );
@@ -248,6 +278,7 @@ static void R_LoadSurfacePack( const dheader_t *header ) {
 	ri.FS_FreeFile( text );
 	if ( loaded ) {
 		surfacePackActive = qtrue;
+		if ( detailReady ) ri.Printf( PRINT_ALL, "Material detail enabled for %s\n", file );
 		SurfaceLighting( fileBase + lm->fileofs, lm->filelen );
 		ri.Printf( PRINT_ALL, "%s: %d layered materials, %d lightmaps in %d ms\n",
 				file, loaded, lm->filelen / (128*128*3), ri.Milliseconds() - start );

@@ -1,0 +1,6821 @@
+{
+  "basis": "Normalized GPU image names, [previous, current] upload dimensions. Names can have multiple consumers. Excludes derived normal/specular maps from counts. Memory estimates include all image allocations listed by the renderer. Frame work excludes the limiter and first timing sample.",
+  "opengl1": {
+    "before": {
+      "estimateMiB": 199.22,
+      "initSeconds": 4.76,
+      "frameCount": 74,
+      "medianMs": 2.0,
+      "p95Ms": 3,
+      "maxMs": 3,
+      "fixedViews": 16
+    },
+    "after": {
+      "estimateMiB": 557.44,
+      "initSeconds": 5.56,
+      "frameCount": 74,
+      "medianMs": 2.0,
+      "p95Ms": 3,
+      "maxMs": 3,
+      "fixedViews": 44
+    },
+    "groups": {
+      "models/": {
+        "names": 164,
+        "larger": 162
+      },
+      "textures/": {
+        "names": 92,
+        "larger": 65
+      },
+      "art/escape1/": {
+        "names": 64,
+        "larger": 13
+      },
+      "gfx/hud/sigil/w_": {
+        "names": 16,
+        "larger": 16
+      }
+    },
+    "matchedModelImages": 73,
+    "matchedStageImages": 78,
+    "aboveNative": 75,
+    "atNative": [
+      "models/players/drz/escape_env",
+      "textures/effects/chrome4",
+      "textures/effects/wdfx"
+    ],
+    "absentFromLog": [],
+    "uploads": {
+      "art/escape1/surface_1": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_10": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_11": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_110": [
+        [
+          512,
+          1024
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "art/escape1/surface_115": [
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "art/escape1/surface_12": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_13": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_15": [
+        [
+          512,
+          128
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "art/escape1/surface_173": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_174": [
+        [
+          512,
+          1024
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "art/escape1/surface_175": [
+        [
+          512,
+          256
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_185": [
+        [
+          512,
+          128
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "art/escape1/surface_187": [
+        [
+          512,
+          128
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "art/escape1/surface_188": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_190": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_191": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_192": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_193": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_2": [
+        [
+          256,
+          1024
+        ],
+        [
+          256,
+          1024
+        ]
+      ],
+      "art/escape1/surface_24": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_25": [
+        [
+          512,
+          256
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_3": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_30": [
+        [
+          128,
+          512
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "art/escape1/surface_31": [
+        [
+          256,
+          512
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "art/escape1/surface_32": [
+        [
+          256,
+          512
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "art/escape1/surface_33": [
+        [
+          128,
+          512
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "art/escape1/surface_34": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_35": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_36": [
+        [
+          256,
+          512
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "art/escape1/surface_37": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_38": [
+        [
+          512,
+          1024
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "art/escape1/surface_4": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_40": [
+        [
+          128,
+          512
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "art/escape1/surface_43": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_46": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_47": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_48": [
+        [
+          512,
+          256
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_49": [
+        [
+          512,
+          256
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_5": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_50": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_51": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_52": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_53": [
+        [
+          512,
+          128
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "art/escape1/surface_54": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_55": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_56": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_59": [
+        [
+          128,
+          512
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "art/escape1/surface_6": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_61": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_65": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_66": [
+        [
+          128,
+          512
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "art/escape1/surface_67": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_69": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_7": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_70": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_72": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_74": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_75": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_76": [
+        [
+          256,
+          512
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "art/escape1/surface_79": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_8": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_88": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_94": [
+        [
+          512,
+          256
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_95": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "gfx/hud/sigil/w_colt": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_dynamite": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_fg42": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_flamethrower": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_garand": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_grenade": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_knife": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_luger": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_mauser": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_mp40": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_panzerfaust": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_pineapple": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_sten": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_tesla": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_thompson": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_venom": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/ammo/grenade": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/ammo/rocket/rockflar": [
+        [
+          16,
+          8
+        ],
+        [
+          64,
+          32
+        ]
+      ],
+      "models/ammo/rocket/rockfls2": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/e1props/atlas": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/e1props/bone": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/furniture/barrel/barrel_m01": [
+        [
+          32,
+          64
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "models/furniture/chair/wood1": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/gibs/gibs": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/archeology/vase2": [
+        [
+          8,
+          32
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "models/mapobjects/bodyparts/ammo1": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/bodyparts/i_body1": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/bodyparts/i_head": [
+        [
+          64,
+          32
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/mapobjects/bodyparts/i_helmut": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/bodyparts/i_legs1": [
+        [
+          32,
+          64
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "models/mapobjects/book/book": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/chandelier/candle_m01": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/mapobjects/chandelier/metal_m01": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/clipboard/wood_m12": [
+        [
+          16,
+          64
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "models/mapobjects/coat/hanger": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/mapobjects/curtain/2curtainsb": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/deadosa/elec1": [
+        [
+          16,
+          8
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "models/mapobjects/debris/personaleffects": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/electronics/controlpanel": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/electronics/controlpanel_blown": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/flag/flag1_escape": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/bread": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/chairmetal": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/hibackchair_a": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/loveseat": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/sausage": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/sherman_s": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/furniture/silverware": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/furniture/type": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/wood1": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/xsink": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/furniture/xsink_fac": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/goblet/gob1": [
+        [
+          32,
+          64
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "models/mapobjects/knight/knt": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/knight/weap": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/light/ametal_m03dm": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/light/bel_lamp": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/bel_lamp.blend": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/mapobjects/light/cage_light.blendn": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/mapobjects/light/cage_lightn": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/cage_lightna": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/cagelight.blenda": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/mapobjects/light/cagelight.blendr": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/mapobjects/light/cagelight_a": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/cagelight_r": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/light_m4": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/light_m4b": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/pendant2": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/shield/shield": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/skel/skel": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/skull/skull": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/toolshed/generator": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/torture/ametal_m03dm": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/torture/sk_bod1": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/torture/sk_head1": [
+        [
+          64,
+          32
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/mapobjects/torture/sk_legs1": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/vehicles/plane_flare": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/mapobjects/vehicles/propeller1": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/vehicles/sherman_s": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/xlab/chair": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/players/bj/acc/bj_eq1": [
+        [
+          32,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/bj/bj_body1": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/bj/bj_head1": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/bj/bj_legs1": [
+        [
+          32,
+          64
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/players/drz/acc/drz_goggles": [
+        [
+          32,
+          16
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/drz/drz_body1": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/drz/drz_glass": [
+        [
+          32,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/drz/drz_goggles": [
+        [
+          16,
+          8
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/drz/drz_head2": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/drz/drz_head7": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/drz/drz_head_blink": [
+        [
+          16,
+          8
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/drz/drz_legs1": [
+        [
+          32,
+          64
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/players/drz/escape_env": [
+        [
+          32,
+          32
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/players/infantryss/acc/ammo1": [
+        [
+          8,
+          8
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/players/infantryss/acc/cap": [
+        [
+          32,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/infantryss/acc/cig": [
+        [
+          8,
+          8
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/players/infantryss/acc/escapecap": [
+        [
+          32,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/infantryss/acc/i_helmut": [
+        [
+          32,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/infantryss/acc/mp40belt": [
+        [
+          8,
+          8
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/players/infantryss/acc/radio": [
+        [
+          16,
+          16
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_body1": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/infantryss/i_head1": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head15": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head15_blink": [
+        [
+          16,
+          8
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/infantryss/i_head16": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head17": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head2": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head21": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head2_blink": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head7": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head_blink": [
+        [
+          16,
+          8
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/infantryss/i_legs1": [
+        [
+          32,
+          64
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/players/officerss/acc/o_belt1": [
+        [
+          32,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/acc/o_cap1": [
+        [
+          32,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/acc/o_cap4": [
+        [
+          32,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/acc/o_cap5": [
+        [
+          32,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/o_body4": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/o_body5": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/o_head1": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/officerss/o_head5": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/officerss/o_head6": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/officerss/o_head_blink": [
+        [
+          16,
+          8
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/officerss/o_legs4": [
+        [
+          32,
+          64
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/players/osa/agt1_body1": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/osa/agt1_head1": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/osa/agt1_legs1": [
+        [
+          32,
+          64
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/powerups/ammo/am45cal2": [
+        [
+          16,
+          32
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "models/powerups/ammo/am792mm": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/ammo/amtesla": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/ammo/bj_eq1": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/ammo/gren_bag": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/ammo/usgren_bag": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/ammo/venom_a": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/health/food": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/health/health_l": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/holdable/binoc": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/shards/ceramic": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/shards/metal": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/shards/woodshard": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/weaphits/blood201": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/blood202": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/blood203": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/blood204": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/blood205": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/nailtrail": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/sand_splash": [
+        [
+          128,
+          32
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "models/weaphits/water_splash": [
+        [
+          128,
+          32
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "models/weapons2/c4_dynamite/dynomite1a": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/colt/colt": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/colt/colt4": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/fg42/fg42_2": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/flamethrower/flame1": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/weapons2/flamethrower/flash": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/weapons2/foot/bj_legs": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/garand/rifle2": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/grenade/grenade": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/grenade/grenade_us": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/knife/arm2": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/knife/knife1a": [
+        [
+          128,
+          32
+        ],
+        [
+          1024,
+          256
+        ]
+      ],
+      "models/weapons2/luger/luger7": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/luger/silncer": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/machinegun/f_machinegun": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/machinegun/f_machinegun1": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/mauser/mauser3": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/mauser/mauserif5": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/weapons2/mp40/gun11": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/mp40/hand16": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/panzerfaust/box": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/panzerfaust/panzerfast1a": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/rocketl/f_rocketl": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/rocketl/panzerfast1a": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/shells/m_shell": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/weapons2/sten/sten1": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/tesla/base_tesla4": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/tesla/zap_scroll": [
+        [
+          32,
+          64
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/weapons2/tesla/zap_scroll2a": [
+        [
+          32,
+          64
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/weapons2/thompson/thompson_la": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/venom/v4": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/venom/venum1aa": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/wrench/wrench": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "textures/alpha/cweb_m01a": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/alpha/cweb_m01drk": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/alpha/fence_m01b": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/alpha/truss_m06a": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/castle_props/candle": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/castle_window/cwindow_m01": [
+        [
+          64,
+          256
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "textures/castle_window/cwindow_m01a": [
+        [
+          64,
+          256
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "textures/chat/bedlinen_c02": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/chat/bedlinenpillow_c02": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/common/dirtymirror_ice": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/decals/blood1_drag": [
+        [
+          64,
+          128
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/decals/blood1_drip": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/blood2": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/blood3": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/burnm_01": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/candle1": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/kilroy": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/oil_slick": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/decals/paper_c03": [
+        [
+          32,
+          64
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/decals/paper_c10": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/water_stain": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/effects/chrome4": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/effects/tinfx": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/effects/tinfx5": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/effects/wdfx": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/effects/wdfx4": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/effects/wdfx_w": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/lights/light_m1r": [
+        [
+          32,
+          32
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "textures/lights/light_m25r": [
+        [
+          128,
+          64
+        ],
+        [
+          128,
+          64
+        ]
+      ],
+      "textures/lights/light_m2r": [
+        [
+          32,
+          32
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "textures/lights/light_m4.blend": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/liquids/kc_fogcloud3": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/liquids/mx_fogcloud3_alpha": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/metal_misc/ametal_m03man": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/metal_misc/metal_m04o": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/metal_misc/metal_m04r2": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/metal_misc/metal_m04ss": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/metal_misc/metal_m04ss_osa": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/metal_misc/shiny_metal_small": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/props/anatomychart_c02_light2": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/board_c01": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/board_m01": [
+        [
+          512,
+          256
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "textures/props/ember1a": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/props/flag_c03dm": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/flag_c03dmtad": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "textures/props/flag_l_m01": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/props/flag_l_m01_tad": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/props/flags_m1_snow": [
+        [
+          256,
+          512
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "textures/props/flags_m1_snowtad": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/flags_temp": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/flags_temptad": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "textures/props/gold_m01": [
+        [
+          16,
+          32
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/props/letter": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/lockers_c02": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/picture_c06": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/sho_box_c01": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "textures/props/stove_m01": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/table": [
+        [
+          512,
+          512
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "textures/props/torch_ember": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/rock/dam_m01a": [
+        [
+          256,
+          64
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "textures/rock/haze": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/rock/roc_m01aa": [
+        [
+          512,
+          512
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "textures/rock/roc_m01p": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/sfx/c_flame1": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/c_flame2": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/c_flame3": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/c_flame4": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/c_flame5": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/c_flame6": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/flame1": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame2": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame3": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame4": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame5": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame6": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame7": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame8": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flameball": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/screen02": [
+        [
+          64,
+          256
+        ],
+        [
+          64,
+          256
+        ]
+      ],
+      "textures/sfx/white_grad": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/skies/dimclouds": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/snow/s_grass_ml03a_s": [
+        [
+          512,
+          512
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "textures/stone/mxsnow3": [
+        [
+          512,
+          512
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "textures/town_wall/town_c38a": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/tree/branch_pine5": [
+        [
+          512,
+          256
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "textures/tree/branch_pine5a": [
+        [
+          512,
+          256
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "textures/tree/branch_pine6": [
+        [
+          512,
+          32
+        ],
+        [
+          1024,
+          64
+        ]
+      ],
+      "textures/tree/pine_trunk_m01": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/tree/pine_trunk_m02": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/wood/wood_m12": [
+        [
+          64,
+          256
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "textures/xlab_props/xpanel_switch": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/xlab_wall/xmetal_m02a": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    }
+  },
+  "rend2": {
+    "before": {
+      "estimateMiB": 520.39,
+      "initSeconds": 5.24,
+      "frameCount": 74,
+      "medianMs": 2.0,
+      "p95Ms": 3,
+      "maxMs": 3,
+      "fixedViews": 16
+    },
+    "after": {
+      "estimateMiB": 890.38,
+      "initSeconds": 6.17,
+      "frameCount": 74,
+      "medianMs": 1.0,
+      "p95Ms": 3,
+      "maxMs": 3,
+      "fixedViews": 44
+    },
+    "groups": {
+      "models/": {
+        "names": 164,
+        "larger": 162
+      },
+      "textures/": {
+        "names": 92,
+        "larger": 63
+      },
+      "art/escape1/": {
+        "names": 64,
+        "larger": 13
+      },
+      "gfx/hud/sigil/w_": {
+        "names": 16,
+        "larger": 16
+      }
+    },
+    "matchedModelImages": 73,
+    "matchedStageImages": 78,
+    "aboveNative": 75,
+    "atNative": [
+      "models/players/drz/escape_env",
+      "textures/effects/chrome4",
+      "textures/effects/wdfx"
+    ],
+    "absentFromLog": [],
+    "uploads": {
+      "art/escape1/surface_1": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_10": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_11": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_110": [
+        [
+          512,
+          1024
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "art/escape1/surface_115": [
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "art/escape1/surface_12": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_13": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_15": [
+        [
+          512,
+          128
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "art/escape1/surface_173": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_174": [
+        [
+          512,
+          1024
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "art/escape1/surface_175": [
+        [
+          512,
+          256
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_185": [
+        [
+          512,
+          128
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "art/escape1/surface_187": [
+        [
+          512,
+          128
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "art/escape1/surface_188": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_190": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_191": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_192": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_193": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_2": [
+        [
+          256,
+          1024
+        ],
+        [
+          256,
+          1024
+        ]
+      ],
+      "art/escape1/surface_24": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_25": [
+        [
+          512,
+          256
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_3": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_30": [
+        [
+          128,
+          512
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "art/escape1/surface_31": [
+        [
+          256,
+          512
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "art/escape1/surface_32": [
+        [
+          256,
+          512
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "art/escape1/surface_33": [
+        [
+          128,
+          512
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "art/escape1/surface_34": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_35": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_36": [
+        [
+          256,
+          512
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "art/escape1/surface_37": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_38": [
+        [
+          512,
+          1024
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "art/escape1/surface_4": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_40": [
+        [
+          128,
+          512
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "art/escape1/surface_43": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_46": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_47": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_48": [
+        [
+          512,
+          256
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_49": [
+        [
+          512,
+          256
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_5": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_50": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_51": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_52": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_53": [
+        [
+          512,
+          128
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "art/escape1/surface_54": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_55": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_56": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_59": [
+        [
+          128,
+          512
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "art/escape1/surface_6": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_61": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_65": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_66": [
+        [
+          128,
+          512
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "art/escape1/surface_67": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_69": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_7": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_70": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_72": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_74": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "art/escape1/surface_75": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_76": [
+        [
+          256,
+          512
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "art/escape1/surface_79": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_8": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_88": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "art/escape1/surface_94": [
+        [
+          512,
+          256
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "art/escape1/surface_95": [
+        [
+          512,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "gfx/hud/sigil/w_colt": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_dynamite": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_fg42": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_flamethrower": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_garand": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_grenade": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_knife": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_luger": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_mauser": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_mp40": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_panzerfaust": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_pineapple": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_sten": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_tesla": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_thompson": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "gfx/hud/sigil/w_venom": [
+        [
+          128,
+          64
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/ammo/grenade": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/ammo/rocket/rockflar": [
+        [
+          16,
+          8
+        ],
+        [
+          64,
+          32
+        ]
+      ],
+      "models/ammo/rocket/rockfls2": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/e1props/atlas": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/e1props/bone": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/furniture/barrel/barrel_m01": [
+        [
+          32,
+          64
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "models/furniture/chair/wood1": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/gibs/gibs": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/archeology/vase2": [
+        [
+          8,
+          32
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "models/mapobjects/bodyparts/ammo1": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/bodyparts/i_body1": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/bodyparts/i_head": [
+        [
+          64,
+          32
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/mapobjects/bodyparts/i_helmut": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/bodyparts/i_legs1": [
+        [
+          32,
+          64
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "models/mapobjects/book/book": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/chandelier/candle_m01": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/mapobjects/chandelier/metal_m01": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/clipboard/wood_m12": [
+        [
+          16,
+          64
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "models/mapobjects/coat/hanger": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/mapobjects/curtain/2curtainsb": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/deadosa/elec1": [
+        [
+          16,
+          8
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "models/mapobjects/debris/personaleffects": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/electronics/controlpanel": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/electronics/controlpanel_blown": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/flag/flag1_escape": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/bread": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/chairmetal": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/hibackchair_a": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/loveseat": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/sausage": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/sherman_s": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/furniture/silverware": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/furniture/type": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/wood1": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/furniture/xsink": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/furniture/xsink_fac": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/goblet/gob1": [
+        [
+          32,
+          64
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "models/mapobjects/knight/knt": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/knight/weap": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/light/ametal_m03dm": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/light/bel_lamp": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/bel_lamp.blend": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/mapobjects/light/cage_light.blendn": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/mapobjects/light/cage_lightn": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/cage_lightna": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/cagelight.blenda": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/mapobjects/light/cagelight.blendr": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/mapobjects/light/cagelight_a": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/cagelight_r": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/light_m4": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/light_m4b": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/light/pendant2": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/shield/shield": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/skel/skel": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/skull/skull": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/toolshed/generator": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/torture/ametal_m03dm": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/torture/sk_bod1": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/torture/sk_head1": [
+        [
+          64,
+          32
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/mapobjects/torture/sk_legs1": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/vehicles/plane_flare": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/mapobjects/vehicles/propeller1": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/mapobjects/vehicles/sherman_s": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/mapobjects/xlab/chair": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/players/bj/acc/bj_eq1": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/bj/bj_body1": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/bj/bj_head1": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/bj/bj_legs1": [
+        [
+          64,
+          128
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/players/drz/acc/drz_goggles": [
+        [
+          32,
+          16
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/drz/drz_body1": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/drz/drz_glass": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/drz/drz_goggles": [
+        [
+          32,
+          16
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/drz/drz_head2": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/drz/drz_head7": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/drz/drz_head_blink": [
+        [
+          32,
+          16
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/drz/drz_legs1": [
+        [
+          64,
+          128
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/players/drz/escape_env": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/players/infantryss/acc/ammo1": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/players/infantryss/acc/cap": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/infantryss/acc/cig": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/players/infantryss/acc/escapecap": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/infantryss/acc/i_helmut": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/infantryss/acc/mp40belt": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/players/infantryss/acc/radio": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_body1": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/infantryss/i_head1": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head15": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head15_blink": [
+        [
+          32,
+          16
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/infantryss/i_head16": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head17": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head2": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head21": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head2_blink": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head7": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/infantryss/i_head_blink": [
+        [
+          32,
+          16
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/infantryss/i_legs1": [
+        [
+          64,
+          128
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/players/officerss/acc/o_belt1": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/acc/o_cap1": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/acc/o_cap4": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/acc/o_cap5": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/o_body4": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/o_body5": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/officerss/o_head1": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/officerss/o_head5": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/officerss/o_head6": [
+        [
+          128,
+          64
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/officerss/o_head_blink": [
+        [
+          32,
+          16
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "models/players/officerss/o_legs4": [
+        [
+          64,
+          128
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/players/osa/agt1_body1": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/players/osa/agt1_head1": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/players/osa/agt1_legs1": [
+        [
+          32,
+          64
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/powerups/ammo/am45cal2": [
+        [
+          16,
+          32
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "models/powerups/ammo/am792mm": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/ammo/amtesla": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/ammo/bj_eq1": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/ammo/gren_bag": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/ammo/usgren_bag": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/ammo/venom_a": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/health/food": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/health/health_l": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/powerups/holdable/binoc": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/shards/ceramic": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/shards/metal": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/shards/woodshard": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/weaphits/blood201": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/blood202": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/blood203": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/blood204": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/blood205": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/nailtrail": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "models/weaphits/sand_splash": [
+        [
+          128,
+          32
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "models/weaphits/water_splash": [
+        [
+          128,
+          32
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "models/weapons2/c4_dynamite/dynomite1a": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/colt/colt": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/colt/colt4": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/fg42/fg42_2": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/flamethrower/flame1": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/weapons2/flamethrower/flash": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "models/weapons2/foot/bj_legs": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/garand/rifle2": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/grenade/grenade": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/grenade/grenade_us": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/knife/arm2": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/knife/knife1a": [
+        [
+          128,
+          32
+        ],
+        [
+          1024,
+          256
+        ]
+      ],
+      "models/weapons2/luger/luger7": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/luger/silncer": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/machinegun/f_machinegun": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/machinegun/f_machinegun1": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/mauser/mauser3": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/mauser/mauserif5": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "models/weapons2/mp40/gun11": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/mp40/hand16": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/panzerfaust/box": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/panzerfaust/panzerfast1a": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/rocketl/f_rocketl": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "models/weapons2/rocketl/panzerfast1a": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/shells/m_shell": [
+        [
+          16,
+          16
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "models/weapons2/sten/sten1": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/tesla/base_tesla4": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/tesla/zap_scroll": [
+        [
+          32,
+          64
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/weapons2/tesla/zap_scroll2a": [
+        [
+          32,
+          64
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "models/weapons2/thompson/thompson_la": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/venom/v4": [
+        [
+          128,
+          128
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/venom/venum1aa": [
+        [
+          64,
+          64
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "models/weapons2/wrench/wrench": [
+        [
+          64,
+          32
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "textures/alpha/cweb_m01a": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/alpha/cweb_m01drk": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/alpha/fence_m01b": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/alpha/truss_m06a": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/castle_props/candle": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/castle_window/cwindow_m01": [
+        [
+          64,
+          256
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "textures/castle_window/cwindow_m01a": [
+        [
+          64,
+          256
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "textures/chat/bedlinen_c02": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/chat/bedlinenpillow_c02": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/common/dirtymirror_ice": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/decals/blood1_drag": [
+        [
+          64,
+          128
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/decals/blood1_drip": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/blood2": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/blood3": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/burnm_01": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/candle1": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/kilroy": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/oil_slick": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/decals/paper_c03": [
+        [
+          32,
+          64
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/decals/paper_c10": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/decals/water_stain": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/effects/chrome4": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/effects/tinfx": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/effects/tinfx5": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/effects/wdfx": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/effects/wdfx4": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/effects/wdfx_w": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/lights/light_m1r": [
+        [
+          32,
+          32
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "textures/lights/light_m25r": [
+        [
+          128,
+          64
+        ],
+        [
+          128,
+          64
+        ]
+      ],
+      "textures/lights/light_m2r": [
+        [
+          32,
+          32
+        ],
+        [
+          32,
+          32
+        ]
+      ],
+      "textures/lights/light_m4.blend": [
+        [
+          16,
+          16
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/liquids/kc_fogcloud3": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/liquids/mx_fogcloud3_alpha": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/metal_misc/ametal_m03man": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/metal_misc/metal_m04o": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/metal_misc/metal_m04r2": [
+        [
+          128,
+          128
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/metal_misc/metal_m04ss": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/metal_misc/metal_m04ss_osa": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/metal_misc/shiny_metal_small": [
+        [
+          8,
+          8
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/props/anatomychart_c02_light2": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/board_c01": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/board_m01": [
+        [
+          512,
+          256
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "textures/props/ember1a": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/props/flag_c03dm": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/flag_c03dmtad": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "textures/props/flag_l_m01": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/props/flag_l_m01_tad": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/props/flags_m1_snow": [
+        [
+          256,
+          512
+        ],
+        [
+          512,
+          1024
+        ]
+      ],
+      "textures/props/flags_m1_snowtad": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/flags_temp": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/flags_temptad": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "textures/props/gold_m01": [
+        [
+          16,
+          32
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/props/letter": [
+        [
+          32,
+          32
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/lockers_c02": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/picture_c06": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/sho_box_c01": [
+        [
+          256,
+          128
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "textures/props/stove_m01": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/props/table": [
+        [
+          512,
+          512
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "textures/props/torch_ember": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/rock/dam_m01a": [
+        [
+          256,
+          64
+        ],
+        [
+          512,
+          128
+        ]
+      ],
+      "textures/rock/haze": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/rock/roc_m01aa": [
+        [
+          512,
+          512
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "textures/rock/roc_m01p": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/sfx/c_flame1": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/c_flame2": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/c_flame3": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/c_flame4": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/c_flame5": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/c_flame6": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "textures/sfx/flame1": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame2": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame3": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame4": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame5": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame6": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame7": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flame8": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/flameball": [
+        [
+          128,
+          256
+        ],
+        [
+          128,
+          256
+        ]
+      ],
+      "textures/sfx/screen02": [
+        [
+          64,
+          256
+        ],
+        [
+          64,
+          256
+        ]
+      ],
+      "textures/sfx/white_grad": [
+        [
+          32,
+          32
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/skies/dimclouds": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "textures/snow/s_grass_ml03a_s": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/stone/mxsnow3": [
+        [
+          128,
+          128
+        ],
+        [
+          128,
+          128
+        ]
+      ],
+      "textures/town_wall/town_c38a": [
+        [
+          64,
+          64
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "textures/tree/branch_pine5": [
+        [
+          512,
+          256
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "textures/tree/branch_pine5a": [
+        [
+          512,
+          256
+        ],
+        [
+          1024,
+          512
+        ]
+      ],
+      "textures/tree/branch_pine6": [
+        [
+          512,
+          32
+        ],
+        [
+          1024,
+          64
+        ]
+      ],
+      "textures/tree/pine_trunk_m01": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/tree/pine_trunk_m02": [
+        [
+          128,
+          256
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/wood/wood_m12": [
+        [
+          64,
+          256
+        ],
+        [
+          128,
+          512
+        ]
+      ],
+      "textures/xlab_props/xpanel_switch": [
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          512
+        ]
+      ],
+      "textures/xlab_wall/xmetal_m02a": [
+        [
+          256,
+          256
+        ],
+        [
+          512,
+          512
+        ]
+      ]
+    }
+  }
+}

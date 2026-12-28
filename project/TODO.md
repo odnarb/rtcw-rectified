@@ -1,12 +1,25 @@
 # RTCW TODO
 
-## Escape1 environment (2026-12-12)
+## Escape completion checks (2026-12-28)
+
+- [x] Brandon completed a playthrough of the previous prop build and reported that it looked good. No itemized results were supplied for checkpoints, doors, input or the prior freeze.
+- [x] Install the [visual quality release](escape1-art/quality/README.md). Match the 78 audited images against both renderer logs, compare 44 fixed views per renderer, check fallback and reload a new scratch save.
+- [ ] Check the upgraded MP40 under recoil and reload, knife and Luger grips, scoped red-to-green sway, and the nearest moving character at fullscreen resolution. Check frame pacing on a long session.
+- [ ] Revisit the [character and lighting boundaries](escape1-art/quality/README.md#decisions-deferred-for-review) before committing to new rigs, structural geometry, save thumbnails or additional maps.
+
+- [x] Install and smoke-test [Controls, HUD, journal, clipboard and loading changes](menu-refresh/field-journal.md). Measure all 48 document groups. Confirm Escape and Castle Keep in the loading and ready layouts.
+- [x] Check the [expanded surface inventory](escape1-art/coverage.json). Load all 64 layered materials and 42 lightmap pages at 20 camera positions per renderer.
+- [ ] Start the new quality build from a fresh Escape mission in fullscreen. Check inversion from both menus after relaunch, crosshair contrast at low health, the journal footer before and after an objective, and both physical clipboard pickups. Try the locked prison door, turn around, reload a checkpoint and reach Castle Keep through the normal exit.
+- [x] Review the eight prop materials previously outside the named layers. Keep their original stage behavior and filter diffuse inputs.
+- [ ] Inspect the chart, switch panel, both boards, picture, lockers, chest face and candles in motion on the next full run.
+- [x] Install and [compare the new props](escape1-props/compare.html) across both renderers. Check the scripted lever and destruction of the typewriter and radio assembly in the installed Classic build.
+- [ ] During the fullscreen route, inspect shadows, close contact with walls, chest corners, patrol movement and prop visibility across a new checkpoint. Check the lower radio desk before and after destruction in normal play.
+
+## Escape1 environment history and diagnostics
 
 - [x] Install the [first map-wide lighting and material pass](escape1-art/README.md). Check both renderers, nine views, a short camera move, an existing save, disabled packs and separate Escape2 loading.
 - [x] Install the second texture pass and both Escape mission titles. Verify 15 cameras on each renderer, loading labels and ready screens.
 - [ ] Investigate the prison corridor freeze with the [separate diagnostic launcher](freeze-check/README.md). The follow-up playtest and windowed tests with the copied save did not reproduce it. Capture the live stage and timeline during a fullscreen recurrence.
-- [ ] Play the full Escape1 route in fullscreen. Check contrast, visible seams, checkpoint loading, and the natural transition into Escape2.
-- [ ] Step 4 starts with the Escape1 desk typewriter. Check its other map uses, preserve its origin and footprint and compare it in both renderers. Then test a small amount of set dressing away from actor paths. See the [checkpoint notes](handoff-2026-12-12.md).
 
 See the [RTCW master plan](visual-remaster-plan.md) for the sequence of visual work and the [window and HUD checks](menu-refresh/window-hud.md) for the December 12 build.
 

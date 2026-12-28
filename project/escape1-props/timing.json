@@ -1,0 +1,48 @@
+{
+  "classic": {
+    "before": {
+      "samples": 74,
+      "medianMs": 2.0,
+      "p95Ms": 3,
+      "peakMs": 4,
+      "meanMs": 1.62
+    },
+    "after": {
+      "samples": 74,
+      "medianMs": 3.0,
+      "p95Ms": 4,
+      "peakMs": 4,
+      "meanMs": 2.89
+    },
+    "installed": {
+      "samples": 74,
+      "medianMs": 2.0,
+      "p95Ms": 3,
+      "peakMs": 3,
+      "meanMs": 2.07
+    }
+  },
+  "rend2": {
+    "before": {
+      "samples": 74,
+      "medianMs": 2.0,
+      "p95Ms": 3,
+      "peakMs": 3,
+      "meanMs": 1.64
+    },
+    "after": {
+      "samples": 74,
+      "medianMs": 1.0,
+      "p95Ms": 2,
+      "peakMs": 3,
+      "meanMs": 1.41
+    },
+    "installed": {
+      "samples": 74,
+      "medianMs": 2.0,
+      "p95Ms": 3,
+      "peakMs": 4,
+      "meanMs": 2
+    }
+  }
+}

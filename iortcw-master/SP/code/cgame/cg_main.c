@@ -2370,6 +2370,7 @@ void CG_Init( int serverMessageNum, int serverCommandSequence ) {
 	CG_LoadingString( "graphics" );
 
 	CG_RegisterGraphics();
+	CG_InitEscapeProps();
 
 	CG_LoadingString( "flamechunks" );
 
@@ -2431,6 +2432,7 @@ Called before every level change or subsystem restart
 =================
 */
 void CG_Shutdown( void ) {
+	CG_ShutdownEscapeProps();
 	// some mods may need to do cleanup work here,
 	// like closing files or archiving session data
 }

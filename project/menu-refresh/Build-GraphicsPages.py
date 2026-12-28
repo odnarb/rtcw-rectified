@@ -66,14 +66,14 @@ def nav(page, text, target, x):
     border 0
     style 0
     visible 1
-    forecolor 0.906 0.875 0.808 0.52
-    textaligny 11.24
+    forecolor 0.925 0.790 0.560 0.94
+    textaligny 13.2
     textalignx 20.444
     textalign 0
-    textscale 0.148148
+    textscale 0.185185
     textfont 8
     text "%s"
-    rect %d 377 150 18
+    rect %d 375 150 22
     name "%s"
 }
 """ % (target, target, text, x, page)
@@ -138,7 +138,7 @@ def build(vid_action, rec_action, ownerdraw_item):
     out.append(apply(p, 6))
     out.append(notice(p))
     out.append(nav(p, "<  PREVIOUS", "sigil_page_3", 16))
-    out.append(nav(p, "MORE  >   1/4", "sigil_page_1", 170))
+    out.append(nav(p, "NEXT  >   1/4", "sigil_page_1", 170))
 
     p = "sigil_page_1"
     out.append(header(p, "GRAPHICS  /  QUALITY"))
@@ -158,7 +158,7 @@ def build(vid_action, rec_action, ownerdraw_item):
     out.append(apply(p, 8))
     out.append(notice(p))
     out.append(nav(p, "<  PREVIOUS", "sigil_page_0", 16))
-    out.append(nav(p, "MORE  >   2/4", "sigil_page_2", 170))
+    out.append(nav(p, "NEXT  >   2/4", "sigil_page_2", 170))
 
     p = "sigil_page_2"
     out.append(header(p, "GRAPHICS  /  ADVANCED"))
@@ -173,7 +173,7 @@ def build(vid_action, rec_action, ownerdraw_item):
     out.append(apply(p, 8))
     out.append(notice(p))
     out.append(nav(p, "<  PREVIOUS", "sigil_page_1", 16))
-    out.append(nav(p, "MORE  >   3/4", "sigil_page_3", 170))
+    out.append(nav(p, "NEXT  >   3/4", "sigil_page_3", 170))
 
     p = "sigil_page_4"
     out.append(header(p, "GRAPHICS  /  DRIVER"))

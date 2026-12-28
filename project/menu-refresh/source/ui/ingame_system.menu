@@ -94,7 +94,7 @@ itemDef {
 }
 itemDef {
     type ITEM_TYPE_BUTTON
-    textalignx 0
+    textalignx 9
     action { close ingame_system ; open ingame_controls }
     textstyle 0
     border 0
@@ -106,12 +106,12 @@ itemDef {
     textscale 0.166667
     textfont 9
     text "CONTROLS"
-    rect 16 111.111 76 18
+    rect 16 111.111 78 18
     name "sigil_tab_CONTROLS"
 }
 itemDef {
     type ITEM_TYPE_BUTTON
-    textalignx 0
+    textalignx 9
     action { hide sigil_pages ; show sigil_page_0 ; setfocus sigil_page_0 }
     textstyle 0
     border 0
@@ -123,12 +123,12 @@ itemDef {
     textscale 0.166667
     textfont 9
     text "GRAPHICS"
-    rect 94 111.111 76 18
+    rect 96 111.111 78 18
     name "sigil_tab_GRAPHICS"
 }
 itemDef {
     type ITEM_TYPE_BUTTON
-    textalignx 0
+    textalignx 9
     action { hide sigil_pages ; show sigil_page_3 ; setfocus sigil_page_3 }
     textstyle 0
     border 0
@@ -140,12 +140,12 @@ itemDef {
     textscale 0.166667
     textfont 9
     text "SOUND"
-    rect 170 111.111 76 18
+    rect 176 111.111 78 18
     name "sigil_tab_SOUND"
 }
 itemDef {
     type ITEM_TYPE_BUTTON
-    textalignx 0
+    textalignx 9
     action { close ingame_system ; open ingame_options }
     textstyle 0
     border 0
@@ -157,7 +157,7 @@ itemDef {
     textscale 0.166667
     textfont 9
     text "GAME"
-    rect 229 111.111 76 18
+    rect 256 111.111 78 18
     name "sigil_tab_GAME"
 }
 itemDef {
@@ -337,14 +337,14 @@ itemDef {
     border 0
     style 0
     visible 1
-    forecolor 0.906 0.875 0.808 0.52
-    textaligny 11.24
+    forecolor 0.925 0.790 0.560 0.94
+    textaligny 13.2
     textalignx 20.444
     textalign 0
-    textscale 0.148148
+    textscale 0.185185
     textfont 8
     text "<  PREVIOUS"
-    rect 16 377 150 18
+    rect 16 375 150 22
     name "sigil_page_0"
 }
 itemDef {
@@ -355,14 +355,14 @@ itemDef {
     border 0
     style 0
     visible 1
-    forecolor 0.906 0.875 0.808 0.52
-    textaligny 11.24
+    forecolor 0.925 0.790 0.560 0.94
+    textaligny 13.2
     textalignx 20.444
     textalign 0
-    textscale 0.148148
+    textscale 0.185185
     textfont 8
-    text "MORE  >   1/4"
-    rect 170 377 150 18
+    text "NEXT  >   1/4"
+    rect 170 375 150 22
     name "sigil_page_0"
 }
 itemDef {
@@ -597,14 +597,14 @@ itemDef {
     border 0
     style 0
     visible 1
-    forecolor 0.906 0.875 0.808 0.52
-    textaligny 11.24
+    forecolor 0.925 0.790 0.560 0.94
+    textaligny 13.2
     textalignx 20.444
     textalign 0
-    textscale 0.148148
+    textscale 0.185185
     textfont 8
     text "<  PREVIOUS"
-    rect 16 377 150 18
+    rect 16 375 150 22
     name "sigil_page_1"
 }
 itemDef {
@@ -615,14 +615,14 @@ itemDef {
     border 0
     style 0
     visible 1
-    forecolor 0.906 0.875 0.808 0.52
-    textaligny 11.24
+    forecolor 0.925 0.790 0.560 0.94
+    textaligny 13.2
     textalignx 20.444
     textalign 0
-    textscale 0.148148
+    textscale 0.185185
     textfont 8
-    text "MORE  >   2/4"
-    rect 170 377 150 18
+    text "NEXT  >   2/4"
+    rect 170 375 150 22
     name "sigil_page_1"
 }
 itemDef {
@@ -830,14 +830,14 @@ itemDef {
     border 0
     style 0
     visible 1
-    forecolor 0.906 0.875 0.808 0.52
-    textaligny 11.24
+    forecolor 0.925 0.790 0.560 0.94
+    textaligny 13.2
     textalignx 20.444
     textalign 0
-    textscale 0.148148
+    textscale 0.185185
     textfont 8
     text "<  PREVIOUS"
-    rect 16 377 150 18
+    rect 16 375 150 22
     name "sigil_page_2"
 }
 itemDef {
@@ -848,14 +848,14 @@ itemDef {
     border 0
     style 0
     visible 1
-    forecolor 0.906 0.875 0.808 0.52
-    textaligny 11.24
+    forecolor 0.925 0.790 0.560 0.94
+    textaligny 13.2
     textalignx 20.444
     textalign 0
-    textscale 0.148148
+    textscale 0.185185
     textfont 8
-    text "MORE  >   3/4"
-    rect 170 377 150 18
+    text "NEXT  >   3/4"
+    rect 170 375 150 22
     name "sigil_page_2"
 }
 itemDef {
@@ -1018,14 +1018,14 @@ itemDef {
     border 0
     style 0
     visible 1
-    forecolor 0.906 0.875 0.808 0.52
-    textaligny 11.24
+    forecolor 0.925 0.790 0.560 0.94
+    textaligny 13.2
     textalignx 20.444
     textalign 0
-    textscale 0.148148
+    textscale 0.185185
     textfont 8
     text "<  PREVIOUS"
-    rect 16 377 150 18
+    rect 16 375 150 22
     name "sigil_page_3"
 }
 itemDef {
@@ -1036,14 +1036,14 @@ itemDef {
     border 0
     style 0
     visible 1
-    forecolor 0.906 0.875 0.808 0.52
-    textaligny 11.24
+    forecolor 0.925 0.790 0.560 0.94
+    textaligny 13.2
     textalignx 20.444
     textalign 0
-    textscale 0.148148
+    textscale 0.185185
     textfont 8
-    text "MORE  >   4/4"
-    rect 170 377 150 18
+    text "NEXT  >   4/4"
+    rect 170 375 150 22
     name "sigil_page_3"
 }
 itemDef {

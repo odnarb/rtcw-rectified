@@ -2507,6 +2507,10 @@ image_t	*R_FindImageFileExt( const char *name, imgType_t type, imgFlags_t flags,
 		return NULL;
 	}
 
+	if ( type == IMGTYPE_COLORALPHA && picFormat == GL_RGBA8 && picNumMips <= 1 && !(flags & IMGFLAG_CUBEMAP) ) {
+		R_DetailDiffuse( name, &pic, &width, &height, &flags );
+	}
+
 	checkFlagsTrue = IMGFLAG_PICMIP | IMGFLAG_MIPMAP | IMGFLAG_GENNORMALMAP;
 	checkFlagsFalse = IMGFLAG_CUBEMAP;
 	if (r_normalMapping->integer && (picFormat == GL_RGBA8) && (type == IMGTYPE_COLORALPHA) &&

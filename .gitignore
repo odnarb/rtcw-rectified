@@ -71,6 +71,10 @@
 !/project/freeze-check/smoke.cfg
 /project/model-review/*
 !/project/model-review/README.md
+!/project/model-review/escape_audit.py
+!/project/model-review/escape_audit.json
+!/project/escape1-art/quality/
+/project/escape1-art/quality/captures/
 !/project/model-review/index.html
 !/project/model-review/app.js
 !/project/model-review/style.css

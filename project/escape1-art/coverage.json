@@ -7,11 +7,11 @@
     "lightmapped_materials": 100,
     "lightmapped_surfaces": 14750,
     "total_surfaces": 15321,
-    "covered_surfaces": 13808,
-    "materials": 46,
-    "surface_percent": 90.125,
+    "covered_surfaces": 13970,
+    "materials": 64,
+    "surface_percent": 91.182,
     "world_surfaces": 13719,
-    "covered_world_surfaces": 12411,
+    "covered_world_surfaces": 12533,
     "lightmap_pages": 42,
     "covered_lightmap_pages": 42,
     "nonempty_areas": 12,
@@ -359,6 +359,19 @@
       "source_pack": "pak0.pk3"
     },
     {
+      "name": "textures/castle_window/cashudder_c01",
+      "diffuse": "textures/castle_window/CASHUDDER_C01.jpg",
+      "width": 128,
+      "height": 256,
+      "category": "castle_window",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 16,
+      "lightmaps": [
+        18
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
       "name": "textures/castle_wood/cwood_c10",
       "diffuse": "textures/castle_wood/cwood_c10.jpg",
       "width": 256,
@@ -494,6 +507,201 @@
       "category": "metal_misc",
       "shader_file": "scripts/walls.shader",
       "surface_count": 10,
+      "lightmaps": [
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/miltary_wall/concrete_m05b",
+      "diffuse": "textures/miltary_wall/concrete_m05b.jpg",
+      "width": 64,
+      "height": 256,
+      "category": "miltary_wall",
+      "shader_file": null,
+      "surface_count": 20,
+      "lightmaps": [
+        18
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/cable_m01",
+      "diffuse": "textures/props/cable_m01.jpg",
+      "width": 64,
+      "height": 64,
+      "category": "props",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 5,
+      "lightmaps": [
+        9
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/controlpanel_c02",
+      "diffuse": "textures/props/controlpanel_c02.jpg",
+      "width": 128,
+      "height": 64,
+      "category": "props",
+      "shader_file": null,
+      "surface_count": 2,
+      "lightmaps": [
+        41
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/controlpanel_c03",
+      "diffuse": "textures/props/controlpanel_c03.jpg",
+      "width": 128,
+      "height": 128,
+      "category": "props",
+      "shader_file": null,
+      "surface_count": 7,
+      "lightmaps": [
+        41
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/logend_m01",
+      "diffuse": "textures/props/logend_m01.jpg",
+      "width": 128,
+      "height": 128,
+      "category": "props",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 9,
+      "lightmaps": [
+        39
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/panel_d04",
+      "diffuse": "textures/props/panel_d04.jpg",
+      "width": 128,
+      "height": 256,
+      "category": "props",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 2,
+      "lightmaps": [
+        39
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/panelside_d01",
+      "diffuse": "textures/props/panelside_d01.jpg",
+      "width": 128,
+      "height": 128,
+      "category": "props",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 8,
+      "lightmaps": [
+        39
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/sho_box_c02",
+      "diffuse": "textures/props/sho_box_c02.jpg",
+      "width": 128,
+      "height": 128,
+      "category": "props",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 20,
+      "lightmaps": [
+        18
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/sho_box_c03",
+      "diffuse": "textures/props/sho_box_c03.jpg",
+      "width": 256,
+      "height": 128,
+      "category": "props",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 10,
+      "lightmaps": [
+        18
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/sign_c01",
+      "diffuse": "textures/props/sign_c01.jpg",
+      "width": 256,
+      "height": 128,
+      "category": "props",
+      "shader_file": "scripts/signs.shader",
+      "surface_count": 12,
+      "lightmaps": [
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/sign_c06",
+      "diffuse": "textures/props/sign_c06.jpg",
+      "width": 256,
+      "height": 64,
+      "category": "props",
+      "shader_file": "scripts/signs.shader",
+      "surface_count": 1,
+      "lightmaps": [
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/sign_c07",
+      "diffuse": "textures/props/sign_c07.jpg",
+      "width": 128,
+      "height": 64,
+      "category": "props",
+      "shader_file": "scripts/signs.shader",
+      "surface_count": 2,
+      "lightmaps": [
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/sign_c09",
+      "diffuse": "textures/props/sign_c09.jpg",
+      "width": 128,
+      "height": 64,
+      "category": "props",
+      "shader_file": "scripts/signs.shader",
+      "surface_count": 7,
+      "lightmaps": [
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/sign_c12",
+      "diffuse": "textures/props/sign_c12.jpg",
+      "width": 128,
+      "height": 64,
+      "category": "props",
+      "shader_file": "scripts/signs.shader",
+      "surface_count": 1,
+      "lightmaps": [
+        41
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/props/sign_c16",
+      "diffuse": "textures/props/sign_c16.jpg",
+      "width": 256,
+      "height": 64,
+      "category": "props",
+      "shader_file": "scripts/signs.shader",
+      "surface_count": 8,
       "lightmaps": [
         40
       ],
@@ -680,6 +888,691 @@
         41
       ],
       "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/xlab_props/xpanel_c05_light_half",
+      "diffuse": "textures/xlab_props/xpanel_c05_light_half.jpg",
+      "width": 256,
+      "height": 128,
+      "category": "xlab_props",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 25,
+      "lightmaps": [
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    },
+    {
+      "name": "textures/xlab_props/xpanel_c10_light",
+      "diffuse": "textures/xlab_props/xpanel_c10_light.jpg",
+      "width": 256,
+      "height": 256,
+      "category": "xlab_props",
+      "shader_file": "scripts/walls.shader",
+      "surface_count": 7,
+      "lightmaps": [
+        40
+      ],
+      "source_pack": "pak0.pk3"
+    }
+  ],
+  "remaining_by_reason": {
+    "effects and lighting": 365,
+    "reflective metal and windows": 131,
+    "sky, trees and terrain": 212,
+    "props needing individual review": 195,
+    "decals, alpha and cloth": 232,
+    "baked models": 159,
+    "other surfaces without lightmaps": 57
+  },
+  "remaining": [
+    {
+      "name": "textures/props/torch_ember",
+      "lightmapped": true,
+      "surfaces": 207,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/xlab_wall/xmetal_m02a",
+      "lightmapped": true,
+      "surfaces": 119,
+      "reason": "reflective metal and windows"
+    },
+    {
+      "name": "textures/skies/sky_escape1",
+      "lightmapped": false,
+      "surfaces": 89,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/castle_props/candle",
+      "lightmapped": true,
+      "surfaces": 66,
+      "reason": "props needing individual review"
+    },
+    {
+      "name": "textures/decals/burnm_01a",
+      "lightmapped": true,
+      "surfaces": 60,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/props/anatomychart_c02_light2",
+      "lightmapped": true,
+      "surfaces": 41,
+      "reason": "props needing individual review"
+    },
+    {
+      "name": "textures/decals/water_stain",
+      "lightmapped": true,
+      "surfaces": 40,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/props/board_m01",
+      "lightmapped": true,
+      "surfaces": 32,
+      "reason": "props needing individual review"
+    },
+    {
+      "name": "models/mapobjects/light/cage_lightn",
+      "lightmapped": false,
+      "surfaces": 27,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/shield/shield",
+      "lightmapped": false,
+      "surfaces": 24,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/light/pendant2",
+      "lightmapped": false,
+      "surfaces": 22,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/props/sho_box_c01",
+      "lightmapped": true,
+      "surfaces": 20,
+      "reason": "props needing individual review"
+    },
+    {
+      "name": "textures/tree/branch_pine5",
+      "lightmapped": false,
+      "surfaces": 19,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/tree/branch_pine6",
+      "lightmapped": false,
+      "surfaces": 19,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/tree/pine_trunk_m01",
+      "lightmapped": false,
+      "surfaces": 19,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/tree/branch_pine5a",
+      "lightmapped": false,
+      "surfaces": 19,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/tree/pine_trunk_m02",
+      "lightmapped": false,
+      "surfaces": 19,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/sfx/xflame2_2500_nolick",
+      "lightmapped": false,
+      "surfaces": 18,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/alpha/cweb_m01a",
+      "lightmapped": true,
+      "surfaces": 17,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/sfx/xflame2_5000",
+      "lightmapped": false,
+      "surfaces": 16,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/sfx/c_flame_10a",
+      "lightmapped": false,
+      "surfaces": 16,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/chat/bedlinenpillow_c02",
+      "lightmapped": false,
+      "surfaces": 16,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "textures/sfx/c_flame_100",
+      "lightmapped": false,
+      "surfaces": 16,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/alpha/cweb_m01drk",
+      "lightmapped": true,
+      "surfaces": 13,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/decals/candle1",
+      "lightmapped": true,
+      "surfaces": 12,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/xlab_props/xpanel_switch",
+      "lightmapped": true,
+      "surfaces": 12,
+      "reason": "props needing individual review"
+    },
+    {
+      "name": "textures/props/flag_l_m01_tad",
+      "lightmapped": true,
+      "surfaces": 12,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/props/flag_l_m01nomove",
+      "lightmapped": true,
+      "surfaces": 12,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/decals/blood3",
+      "lightmapped": true,
+      "surfaces": 11,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/sfx/xflame2_1750_nolick",
+      "lightmapped": false,
+      "surfaces": 11,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/sfx/xflame2_3750",
+      "lightmapped": false,
+      "surfaces": 11,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/props/table",
+      "lightmapped": false,
+      "surfaces": 11,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "textures/sfx/c_flame_150",
+      "lightmapped": false,
+      "surfaces": 11,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/props/board_c01",
+      "lightmapped": true,
+      "surfaces": 11,
+      "reason": "props needing individual review"
+    },
+    {
+      "name": "textures/props/picture_c06",
+      "lightmapped": true,
+      "surfaces": 11,
+      "reason": "props needing individual review"
+    },
+    {
+      "name": "textures/alpha/fence_m01b",
+      "lightmapped": true,
+      "surfaces": 10,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "models/mapobjects/toolshed/generator",
+      "lightmapped": false,
+      "surfaces": 10,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/sfx/c_flame_10",
+      "lightmapped": false,
+      "surfaces": 9,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/decals/blood1_drag",
+      "lightmapped": true,
+      "surfaces": 9,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "models/mapobjects/furniture/loveseat",
+      "lightmapped": false,
+      "surfaces": 9,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/metal_misc/ametal_m03man",
+      "lightmapped": false,
+      "surfaces": 9,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "textures/sfx/xflame2_2250",
+      "lightmapped": false,
+      "surfaces": 8,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/chat/bedlinen_c02",
+      "lightmapped": false,
+      "surfaces": 8,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "models/mapobjects/furniture/wood1",
+      "lightmapped": false,
+      "surfaces": 8,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/sfx/tramglass2_ice",
+      "lightmapped": false,
+      "surfaces": 8,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/decals/blood1_drip",
+      "lightmapped": true,
+      "surfaces": 7,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/lights/light_m25r",
+      "lightmapped": true,
+      "surfaces": 7,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/decals/blood2",
+      "lightmapped": true,
+      "surfaces": 7,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "models\\mapobjects\\skel\\skel",
+      "lightmapped": false,
+      "surfaces": 7,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/skull/skull",
+      "lightmapped": false,
+      "surfaces": 7,
+      "reason": "baked models"
+    },
+    {
+      "name": "flareshader",
+      "lightmapped": true,
+      "surfaces": 7,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/terrain/mxterra13_2",
+      "lightmapped": false,
+      "surfaces": 6,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/terrain/mxterra13_1",
+      "lightmapped": false,
+      "surfaces": 6,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/terrain/mxterra13_1to2",
+      "lightmapped": false,
+      "surfaces": 6,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/castle_window/cwindow_m01a",
+      "lightmapped": true,
+      "surfaces": 6,
+      "reason": "reflective metal and windows"
+    },
+    {
+      "name": "textures/castle_window/cwindow_m01",
+      "lightmapped": true,
+      "surfaces": 6,
+      "reason": "reflective metal and windows"
+    },
+    {
+      "name": "models/mapobjects/light/cage_lightna",
+      "lightmapped": false,
+      "surfaces": 5,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/light/cagelight_r",
+      "lightmapped": false,
+      "surfaces": 5,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/sfx/c_flame_200",
+      "lightmapped": false,
+      "surfaces": 5,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/sfx/c_flame_10b",
+      "lightmapped": false,
+      "surfaces": 4,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/sfx/c_flame_10c",
+      "lightmapped": false,
+      "surfaces": 4,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/skies/terrain_haze",
+      "lightmapped": false,
+      "surfaces": 4,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "models/mapobjects/light/cage_light5k",
+      "lightmapped": false,
+      "surfaces": 4,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/bodyparts/i_body1",
+      "lightmapped": false,
+      "surfaces": 4,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/props/flag_c03dmtad",
+      "lightmapped": true,
+      "surfaces": 4,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/props/flag_c03dm",
+      "lightmapped": true,
+      "surfaces": 4,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/alpha/truss_m06a",
+      "lightmapped": true,
+      "surfaces": 3,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/metal_misc/metal_m04ss",
+      "lightmapped": false,
+      "surfaces": 3,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "models/mapobjects/chandelier/candle_m01",
+      "lightmapped": false,
+      "surfaces": 3,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/chandelier/metal_m01",
+      "lightmapped": false,
+      "surfaces": 3,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/rock/dam_m01a",
+      "lightmapped": false,
+      "surfaces": 3,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/props/flags_temptad",
+      "lightmapped": true,
+      "surfaces": 3,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/props/flags_temp",
+      "lightmapped": true,
+      "surfaces": 3,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/sfx/xflame2_3500_nolick",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/props/lockers_c02",
+      "lightmapped": true,
+      "surfaces": 2,
+      "reason": "props needing individual review"
+    },
+    {
+      "name": "textures/sfx/fog_crypt",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "models\\mapobjects\\torture\\ametal_m03dm",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/xlab/chair",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/props/stove_m01",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "models/mapobjects/light/bel_lamp",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/light/bel_lampm",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/skel/skel",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/metal_misc/shiny_metal_small",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "textures/rock/roc_m01aa",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/props/flags_m1_snowtad",
+      "lightmapped": true,
+      "surfaces": 2,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/props/flags_m1_snow",
+      "lightmapped": false,
+      "surfaces": 2,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "textures/decals/paper_c10",
+      "lightmapped": true,
+      "surfaces": 1,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/decals/paper_c03",
+      "lightmapped": true,
+      "surfaces": 1,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "textures/sfx/xflame2_3250",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/rock/haze",
+      "lightmapped": true,
+      "surfaces": 1,
+      "reason": "effects and lighting"
+    },
+    {
+      "name": "textures/decals/kilroy",
+      "lightmapped": true,
+      "surfaces": 1,
+      "reason": "decals, alpha and cloth"
+    },
+    {
+      "name": "models/mapobjects/furniture/xsink_fac",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/furniture/xsink",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/players/osa/agt1_head1",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/players/osa/agt1_legs1",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/players/osa/agt1_body1",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/metal_misc/metal_m04ss_osa",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "models/mapobjects/archeology/vase2",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/bodyparts/i_helmut",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/bodyparts/ammo1",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/bodyparts/i_head",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "models/mapobjects/bodyparts/i_legs1",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/metal_misc/metal_m04r2",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "textures/wood/wood_m12",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "textures/metal_misc/metal_m04o",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "other surfaces without lightmaps"
+    },
+    {
+      "name": "models/mapobjects/coat/hanger",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "baked models"
+    },
+    {
+      "name": "textures/rock/roc_m01p",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "sky, trees and terrain"
+    },
+    {
+      "name": "textures/lights/light_m1r",
+      "lightmapped": false,
+      "surfaces": 1,
+      "reason": "effects and lighting"
     }
   ]
 }

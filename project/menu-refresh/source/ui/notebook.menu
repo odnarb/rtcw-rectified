@@ -57,7 +57,7 @@ itemDef {
 itemDef {
  name reader_spread
  style WINDOW_STYLE_SHADER
- rect -135.01 6.444 910.02 455.111
+ rect -135.01 8.098 910.02 427.804
  background "sigil/reader_spread"
  forecolor 1 1 1 1
  visible 1
@@ -72,7 +72,7 @@ itemDef {
 }
 itemDef {
 	name cover
-	rect 100.952 357.81 233.333 342.857
+	rect 100.952 338.381 233.333 322.286
 	group cover
 	text "cover"
 	textalign 1
@@ -87,114 +87,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		cvarTest "mapname"
-		showcvar { "escape1" }	
-		rect 72.381 62.571 228.571 361.905
-		textfile "text/EnglishUSA/m1_l1_br_p1.txt"
-		textfont 6
-		textscale 0.19
-		forecolor .1 .1 .1 0.88
-		visible 1
-		autowrapped
-		decoration
-	
-}
-itemDef {
-	name page1a
-	group page1
-	style WINDOW_STYLE_SHADER
-	background "map_e1"
-	cvarTest "mapname"
-	showcvar { "escape1" }	
-	rect 72.381 167.333 219.048 266.667
-	textalign 1
-	textalignx 30.476
-	textaligny 28.571
-	forecolor 1 1 1 .7
-	backcolor .3 .3 .3 1
-	visible 1
- decoration
-}
-itemDef {
-		name page1b
-		group page1
-		rect 343.81 72.095 219.048 361.905
-		cvarTest "mapname"
-		showcvar { "escape1" }	
-		textfile "text/EnglishUSA/m1_l1_br_p2.txt"
-		textfont 6
-		textscale 0.19
-		forecolor .1 .1 .1 0.88
-		visible 1
-		autowrapped
-		decoration
-	
-}
-itemDef {
-		name page2a
-		group page2
-		cvarTest "mapname"
-		showcvar { "escape1" }	
-		rect 72.381 62.571 228.571 361.905
-		textfile "text/EnglishUSA/m1_l1_br_p3.txt"
-		textfont 6
-		textscale 0.19
-		forecolor .1 .1 .1 0.88
-		visible 1
-		autowrapped
-		decoration
-	
-}
-itemDef {
-	name page2a
-	group page2
-	style WINDOW_STYLE_SHADER
-	background "kessler"
-	cvarTest "mapname"
-	showcvar {"escape1" }	
-	rect 72.381 167.333 171.429 171.429
-	textalign 1
-	textalignx 30.476
-	textaligny 28.571
-	forecolor 1 1 1 .7
-	backcolor .3 .3 .3 1
-	visible 1
- decoration
-}
-itemDef {
-		name page2a
-		group page2
-		rect 110.476 348.286 228.571 19.048
-		text "Partisan contact named Kessler"
-		textfont 6
-		textscale 0.19
-		forecolor .1 .1 .1 0.88
-		visible 1
-		cvarTest "mapname"
-		showcvar { "escape1" }
-		autowrapped
-		decoration
-	   
-}
-itemDef {
-		name page2b
-		group page2
-		rect 343.81 72.095 219.048 361.905
-		cvarTest "mapname"
-		showcvar { "escape1" }	
-
-		textfont 6
-		textscale 0.19
-		forecolor .1 .1 .1 0.88
-		visible 1
-		autowrapped
-		decoration
-	
-}
-itemDef {
-		name page1a
-		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m1_l2_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -209,7 +102,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 186.667 214.952 228.571 19.048
+		rect 186.667 204.095 228.571 17.905
 
 		text "Tram"
 		textfont 6
@@ -225,7 +118,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 110.476 367.333 228.571 19.048
+		rect 110.476 347.333 228.571 17.905
 
 		text "Village"
 		textfont 6
@@ -241,7 +134,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 129.524 272.095 228.571 19.048
+		rect 129.524 257.809 228.571 17.905
 
 		text "Midstation"
 		textfont 6
@@ -261,7 +154,7 @@ itemDef {
 	background "m_escape2"
 	cvarTest "mapname"
 	showcvar { "escape2" }	
-	rect 91.429 138.762 228.571 228.571
+	rect 91.429 132.476 228.571 214.857
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -273,7 +166,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 72.095 219.048 361.905
+		rect 343.81 69.809 219.048 340.191
 		textfile "text/EnglishUSA/m1_l2_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -290,7 +183,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "escape2" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m1_l2_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -307,7 +200,7 @@ itemDef {
 	background "kessler"
 	cvarTest "mapname"
 	showcvar {"escape2" }	
-	rect 72.381 167.333 171.429 171.429
+	rect 72.381 159.333 171.429 161.143
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -319,7 +212,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 110.476 348.286 228.571 19.048
+		rect 110.476 329.429 228.571 17.905
 		text "Partisan contact named Kessler"
 		textfont 6
 		textscale 0.19
@@ -334,7 +227,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 72.095 219.048 361.905
+		rect 343.81 69.809 219.048 340.191
 		cvarTest "mapname"
 		showcvar { "escape2" }
 		textfile "text/EnglishUSA/m1_l2_br_p4.txt"
@@ -349,7 +242,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m1_l3_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -368,7 +261,7 @@ itemDef {
 	background "m_tram"
 	cvarTest "mapname"
 	showcvar { "tram" }	
-	rect 91.429 176.857 228.571 228.571
+	rect 91.429 168.286 228.571 214.857
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -381,7 +274,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 72.095 219.048 361.905
+		rect 343.81 69.809 219.048 340.191
 		textfile "text/EnglishUSA/m1_l3_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -396,7 +289,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 110.476 348.286 228.571 19.048
+		rect 110.476 329.429 228.571 17.905
 
 		text "Village"
 		textfont 6
@@ -412,7 +305,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 139.048 286.381 228.571 19.048
+		rect 139.048 271.238 228.571 17.905
 
 		text "Midstation"
 		textfont 6
@@ -430,7 +323,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "tram" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m1_l3_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -447,7 +340,7 @@ itemDef {
 	background "mid_station"
 	cvarTest "mapname"
 	showcvar { "tram" }	
-	rect 129.524 176.857 114.286 228.571
+	rect 129.524 168.286 114.286 214.857
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -460,7 +353,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 100.952 195.905 228.571 19.048
+		rect 100.952 186.191 228.571 17.905
 
 		text "Midstation"
 		textfont 6
@@ -476,7 +369,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 72.381 238.762 228.571 19.048
+		rect 72.381 226.476 228.571 17.905
 
 		text "Guard house"
 		textfont 6
@@ -492,7 +385,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 205.714 324.476 228.571 19.048
+		rect 205.714 307.047 228.571 17.905
 
 		text "power cutoff"
 		textfont 6
@@ -508,7 +401,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 72.095 219.048 361.905
+		rect 343.81 69.809 219.048 340.191
 		cvarTest "mapname"
 		showcvar { "tram" }
 		textfile "text/EnglishUSA/m1_l3_br_p4.txt"
@@ -523,7 +416,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m2_l4_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -542,7 +435,7 @@ itemDef {
 	background "m_village"
 	cvarTest "mapname"
 	showcvar { "village1" }	
-	rect 91.429 176.857 228.571 228.571
+	rect 91.429 168.286 228.571 214.857
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -554,7 +447,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 158.095 195.905 228.571 19.048
+		rect 158.095 186.191 228.571 17.905
 
 		text "Village"
 		textfont 6
@@ -570,7 +463,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 158.095 386.381 228.571 19.048
+		rect 158.095 365.238 228.571 17.905
 
 		text "Crypt"
 		textfont 6
@@ -586,7 +479,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m2_l4_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -603,7 +496,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "village1" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m2_l4_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -620,7 +513,7 @@ itemDef {
 	background "partisan_house"
 	cvarTest "mapname"
 	showcvar {"village1" }	
-	rect 81.905 72.095 190.476 190.476
+	rect 81.905 69.809 190.476 179.047
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -632,7 +525,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 129.524 281.619 228.571 19.048
+		rect 129.524 266.762 228.571 17.905
 
 		text "Partisan safe house"
 		textfont 6
@@ -648,7 +541,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "village1" }
 		textfile "text/EnglishUSA/m2_l4_br_p4.txt"
@@ -663,7 +556,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m2_l5_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -682,7 +575,7 @@ itemDef {
 	background "m_crypt"
 	cvarTest "mapname"
 	showcvar { "crypt1" }	
-	rect 67.619 176.857 247.619 209.524
+	rect 67.619 168.286 247.619 196.953
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -695,7 +588,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 158.095 205.429 228.571 19.048
+		rect 158.095 195.143 228.571 17.905
 		text "Village"
 		textfont 6
 		textscale 0.19
@@ -710,7 +603,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 167.619 386.381 228.571 19.048
+		rect 167.619 365.238 228.571 17.905
 		text "Crypt"
 		textfont 6
 		textscale 0.19
@@ -725,7 +618,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 243.81 367.333 228.571 19.048
+		rect 243.81 347.333 228.571 17.905
 		text "Church"
 		textfont 6
 		textscale 0.19
@@ -740,7 +633,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m2_l5_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -757,7 +650,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "crypt1" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m2_l5_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -770,7 +663,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "crypt1" }
 		textfile "text/EnglishUSA/m2_l4_br_p4.txt"
@@ -785,7 +678,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m2_l6_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -804,7 +697,7 @@ itemDef {
 	background "m_crypt"
 	cvarTest "mapname"
 	showcvar { "crypt2" }	
-	rect 67.619 138.762 247.619 209.524
+	rect 67.619 132.476 247.619 196.953
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -817,7 +710,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 158.095 167.333 228.571 19.048
+		rect 158.095 159.333 228.571 17.905
 		text "Village"
 		textfont 6
 		textscale 0.19
@@ -832,7 +725,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 167.619 348.286 228.571 19.048
+		rect 167.619 329.429 228.571 17.905
 		text "Crypt"
 		textfont 6
 		textscale 0.19
@@ -847,7 +740,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 243.81 329.238 228.571 19.048
+		rect 243.81 311.524 228.571 17.905
 		text "Church"
 		textfont 6
 		textscale 0.19
@@ -862,7 +755,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m2_l6_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -879,7 +772,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "crypt2" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m2_l6_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -892,7 +785,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "crypt2" }
 		textfile "text/EnglishUSA/m2_l6_br_p4.txt"
@@ -907,7 +800,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m2_l7_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -926,7 +819,7 @@ itemDef {
 	background "m_church"
 	cvarTest "mapname"
 	showcvar { "church" }	
-	rect 67.619 176.857 247.619 209.524
+	rect 67.619 168.286 247.619 196.953
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -939,7 +832,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 139.048 367.333 228.571 19.048
+		rect 139.048 347.333 228.571 17.905
 		text "Crypt"
 		textfont 6
 		textscale 0.19
@@ -954,7 +847,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 243.81 291.143 228.571 19.048
+		rect 243.81 275.714 228.571 17.905
 		text "Church"
 		textfont 6
 		textscale 0.19
@@ -969,7 +862,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m2_l7_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -986,7 +879,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "church" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m2_l7_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -1003,7 +896,7 @@ itemDef {
 	background "helga"
 	cvarTest "mapname"
 	showcvar {"church" }	
-	rect 81.905 72.095 190.476 190.476
+	rect 81.905 69.809 190.476 179.047
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -1015,7 +908,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 72.381 281.619 228.571 19.048
+		rect 72.381 266.762 228.571 17.905
 
 		text "Helga von Bulow of the SS Paranormal Division"
 		textfont 6
@@ -1031,7 +924,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "church" }
 		textfile "text/EnglishUSA/m2_l8_br_p4.txt"
@@ -1046,7 +939,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m2_l8_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -1065,7 +958,7 @@ itemDef {
 	background "m_church"
 	cvarTest "mapname"
 	showcvar { "boss1" }	
-	rect 67.619 138.762 247.619 209.524
+	rect 67.619 132.476 247.619 196.953
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -1078,7 +971,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 139.048 329.238 228.571 19.048
+		rect 139.048 311.524 228.571 17.905
 		text "Crypt"
 		textfont 6
 		textscale 0.19
@@ -1093,7 +986,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 243.81 253.048 228.571 19.048
+		rect 243.81 239.905 228.571 17.905
 		text "Church"
 		textfont 6
 		textscale 0.19
@@ -1108,7 +1001,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m2_l8_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -1125,7 +1018,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "boss1" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m2_l8_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -1142,7 +1035,7 @@ itemDef {
 		background "dagger"
 		cvarTest "mapname"
 		showcvar {"boss1" }	
-		rect 72.381 62.571 247.619 123.81
+		rect 72.381 60.857 247.619 116.381
 		textalign 1
 		textalignx 30.476
 		textaligny 28.571
@@ -1155,7 +1048,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 129.524 157.81 228.571 19.048
+		rect 129.524 150.381 228.571 17.905
 		text "unholy dagger"
 		textfont 6
 		textscale 0.19
@@ -1170,7 +1063,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "boss1" }
 		textfile "text/EnglishUSA/m2_l8_br_p4.txt"
@@ -1185,7 +1078,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m3_l9_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -1204,7 +1097,7 @@ itemDef {
 	background "forest_route"
 	cvarTest "mapname"
 	showcvar { "forest" }	
-	rect 120 248.286 200 161.905
+	rect 120 235.429 200 152.191
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -1217,7 +1110,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 81.905 329.238 228.571 19.048
+		rect 81.905 311.524 228.571 17.905
 		text "towers"
 		textfont 6
 		textscale 0.19
@@ -1232,7 +1125,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 100.952 372.095 228.571 19.048
+		rect 100.952 351.809 228.571 17.905
 		text "farm house"
 		textfont 6
 		textscale 0.19
@@ -1247,7 +1140,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 186.667 386.381 228.571 19.048
+		rect 186.667 365.238 228.571 17.905
 		text "covert path"
 		textfont 6
 		textscale 0.19
@@ -1262,7 +1155,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m3_l9_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -1279,7 +1172,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "forest" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m3_l9_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -1296,7 +1189,7 @@ itemDef {
 	background "m_forest"
 	cvarTest "mapname"
 	showcvar { "forest" }	
-	rect 67.619 43.524 247.619 190.476
+	rect 67.619 42.953 247.619 179.047
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -1309,7 +1202,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 129.524 214.952 228.571 19.048
+		rect 129.524 204.095 228.571 17.905
 		text "FOREST"
 		textfont 6
 		textscale 0.19
@@ -1324,7 +1217,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 224.762 138.762 228.571 19.048
+		rect 224.762 132.476 228.571 17.905
 		text "OUTER BASE"
 		textfont 6
 		textscale 0.19
@@ -1339,7 +1232,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "forest" }
 		textfile "text/EnglishUSA/m3_l9_br_p4.txt"
@@ -1354,7 +1247,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m3_l10_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -1373,7 +1266,7 @@ itemDef {
 	background "m_rocket"
 	cvarTest "mapname"
 	showcvar { "rocket" }	
-	rect 67.619 205.429 247.619 190.476
+	rect 67.619 195.143 247.619 179.047
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -1386,7 +1279,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 129.524 386.381 228.571 19.048
+		rect 129.524 365.238 228.571 17.905
 		text "Forest"
 		textfont 6
 		textscale 0.19
@@ -1401,7 +1294,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 224.762 357.81 228.571 19.048
+		rect 224.762 338.381 228.571 17.905
 		text "Outer base"
 		textfont 6
 		textscale 0.19
@@ -1416,7 +1309,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 129.524 224.476 228.571 19.048
+		rect 129.524 213.047 228.571 17.905
 		text "Airbase"
 		textfont 6
 		textscale 0.19
@@ -1431,7 +1324,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 243.81 234 228.571 19.048
+		rect 243.81 222 228.571 17.905
 		text "Rocket base"
 		textfont 6
 		textscale 0.19
@@ -1446,7 +1339,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m3_l10_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -1463,7 +1356,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "rocket" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m3_l10_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -1480,7 +1373,7 @@ itemDef {
 		background "rocket"
 		cvarTest "mapname"
 		showcvar { "rocket" }	
-		rect 67.619 43.524 219.048 200
+		rect 67.619 42.953 219.048 188
 		textalign 1
 		textalignx 30.476
 		textaligny 28.571
@@ -1493,7 +1386,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 86.667 243.524 228.571 19.048
+		rect 86.667 230.953 228.571 17.905
 		text "Chemical warhead experimental v-rocket"
 		textfont 6
 		textscale 0.19
@@ -1508,7 +1401,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "rocket" }
 		textfile "text/EnglishUSA/m3_l10_br_p4.txt"
@@ -1523,7 +1416,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m3_l11_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -1542,7 +1435,7 @@ itemDef {
 	background "m_rocket"
 	cvarTest "mapname"
 	showcvar { "baseout" }	
-	rect 67.619 157.81 247.619 190.476
+	rect 67.619 150.381 247.619 179.047
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -1555,7 +1448,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 129.524 338.762 228.571 19.048
+		rect 129.524 320.476 228.571 17.905
 		text "Forest"
 		textfont 6
 		textscale 0.19
@@ -1570,7 +1463,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 224.762 310.19 228.571 19.048
+		rect 224.762 293.619 228.571 17.905
 		text "Outer base"
 		textfont 6
 		textscale 0.19
@@ -1585,7 +1478,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 129.524 176.857 228.571 19.048
+		rect 129.524 168.286 228.571 17.905
 		text "Airbase"
 		textfont 6
 		textscale 0.19
@@ -1600,7 +1493,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 243.81 186.381 228.571 19.048
+		rect 243.81 177.238 228.571 17.905
 		text "Rocket base"
 		textfont 6
 		textscale 0.19
@@ -1615,7 +1508,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m3_l11_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -1632,7 +1525,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "baseout" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m3_l11_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -1649,7 +1542,7 @@ itemDef {
 		background "radar"
 		cvarTest "mapname"
 		showcvar { "baseout" }	
-		rect 53.333 62.571 247.619 133.333
+		rect 53.333 60.857 247.619 125.333
 		textalign 1
 		textalignx 30.476
 		textaligny 28.571
@@ -1666,7 +1559,7 @@ itemDef {
 		background "radar"
 		cvarTest "mapname"
 		showcvar { "baseout" }	
-		rect 53.333 62.571 247.619 133.333
+		rect 53.333 60.857 247.619 125.333
 		textalign 1
 		textalignx 30.476
 		textaligny 28.571
@@ -1679,7 +1572,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 196.19 100.667 228.571 19.048
+		rect 196.19 96.667 228.571 17.905
 		text "MVX MK1 Radar system"
 		textfont 6
 		textscale 0.19
@@ -1694,7 +1587,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 191.429 143.524 228.571 19.048
+		rect 191.429 136.953 228.571 17.905
 		text "enter here and destroy"
 		textfont 6
 		textscale 0.19
@@ -1709,7 +1602,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "baseout" }
 		textfile "text/EnglishUSA/m3_l11_br_p4.txt"
@@ -1724,7 +1617,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m3_l12_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -1743,7 +1636,7 @@ itemDef {
 	background "m_assault"
 	cvarTest "mapname"
 	showcvar { "assault" }	
-	rect 77.143 195.905 247.619 190.476
+	rect 77.143 186.191 247.619 179.047
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -1756,7 +1649,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 224.762 395.905 228.571 19.048
+		rect 224.762 374.191 228.571 17.905
 		text "Outer base"
 		textfont 6
 		textscale 0.19
@@ -1771,7 +1664,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 167.619 243.524 228.571 19.048
+		rect 167.619 230.953 228.571 17.905
 		text "Airbase"
 		textfont 6
 		textscale 0.19
@@ -1786,7 +1679,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m3_l12_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -1803,7 +1696,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "assault" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m3_l12_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -1820,7 +1713,7 @@ itemDef {
 	background "natter"
 	cvarTest "mapname"
 	showcvar { "assault" }	
-	rect 77.143 62.571 228.571 190.476
+	rect 77.143 60.857 228.571 179.047
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -1833,7 +1726,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 167.619 262.571 228.571 19.048
+		rect 167.619 248.857 228.571 17.905
 		text "Kobra experimental plane"
 		textfont 6
 		textscale 0.19
@@ -1848,7 +1741,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "assault" }
 		textfile "text/EnglishUSA/m3_l12_br_p4.txt"
@@ -1863,7 +1756,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m4_l13_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -1882,7 +1775,7 @@ itemDef {
 	background "tank"
 	cvarTest "mapname"
 	showcvar { "sfm" }	
-	rect 129.524 272.095 161.905 142.857
+	rect 129.524 257.809 161.905 134.286
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -1895,7 +1788,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 91.429 276.857 228.571 19.048
+		rect 91.429 262.286 228.571 17.905
 		text "Partisan commandeered panzer tank "
 		textfont 6
 		textscale 0.19
@@ -1910,7 +1803,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m4_l13_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -1927,7 +1820,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "sfm" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m4_l13_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -1944,7 +1837,7 @@ itemDef {
 	background "m_sfm"
 	cvarTest "mapname"
 	showcvar { "sfm" }	
-	rect 62.857 167.333 247.619 190.476
+	rect 62.857 159.333 247.619 179.047
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -1957,7 +1850,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 129.524 186.381 228.571 19.048
+		rect 129.524 177.238 228.571 17.905
 		text "Kugelstadt"
 		textfont 6
 		textscale 0.19
@@ -1972,7 +1865,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 243.81 338.762 228.571 19.048
+		rect 243.81 320.476 228.571 17.905
 		text "defection site"
 		textfont 6
 		textscale 0.19
@@ -1987,7 +1880,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "sfm" }
 		textfile "text/EnglishUSA/m4_l13_br_p4.txt"
@@ -2002,7 +1895,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m4_l14_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -2021,7 +1914,7 @@ itemDef {
 	background "m_factory"
 	cvarTest "mapname"
 	showcvar { "factory" }	
-	rect 81.905 167.333 219.048 219.048
+	rect 81.905 159.333 219.048 205.905
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -2034,7 +1927,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 234.286 195.905 228.571 19.048
+		rect 234.286 186.191 228.571 17.905
 		text "trainyards"
 		textfont 6
 		textscale 0.19
@@ -2049,7 +1942,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 167.619 357.81 228.571 19.048
+		rect 167.619 338.381 228.571 17.905
 		text "factory area"
 		textfont 6
 		textscale 0.19
@@ -2064,7 +1957,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m4_l14_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -2081,7 +1974,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "factory" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m4_l14_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -2094,7 +1987,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "factory" }
 		textfile "text/EnglishUSA/m4_l14_br_p4.txt"
@@ -2109,7 +2002,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m4_l15_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -2128,7 +2021,7 @@ itemDef {
 	background "m_trainyard"
 	cvarTest "mapname"
 	showcvar { "trainyard" }	
-	rect 81.905 176.857 219.048 219.048
+	rect 81.905 168.286 219.048 205.905
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -2141,7 +2034,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m4_l15_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -2158,7 +2051,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "trainyard" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m4_l15_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -2175,7 +2068,7 @@ itemDef {
 	background "trainyard"
 	cvarTest "mapname"
 	showcvar { "trainyard" }	
-	rect 77.143 62.571 228.571 190.476
+	rect 77.143 60.857 228.571 179.047
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -2188,7 +2081,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 110.476 262.571 228.571 19.048
+		rect 110.476 248.857 228.571 17.905
 		text "Possible entrance to the SWF"
 		textfont 6
 		textscale 0.19
@@ -2203,7 +2096,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "trainyard" }
 		textfile "text/EnglishUSA/m4_l15_br_p4.txt"
@@ -2218,7 +2111,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m4_l16_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -2233,7 +2126,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m4_l16_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -2250,7 +2143,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "swf" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m4_l16_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -2263,7 +2156,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "swf" }
 		textfile "text/EnglishUSA/m4_l16_br_p4.txt"
@@ -2278,7 +2171,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m5_l17_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -2297,7 +2190,7 @@ itemDef {
 	background "norway"
 	cvarTest "mapname"
 	showcvar { "norway" }	
-	rect 81.905 167.333 209.524 209.524
+	rect 81.905 159.333 209.524 196.953
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -2310,7 +2203,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 91.429 348.286 228.571 19.048
+		rect 91.429 329.429 228.571 17.905
 		text "Outer base"
 		textfont 6
 		textscale 0.19
@@ -2325,7 +2218,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 129.524 195.905 228.571 19.048
+		rect 129.524 186.191 228.571 17.905
 		text "entrance to base"
 		textfont 6
 		textscale 0.19
@@ -2340,7 +2233,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 186.667 310.19 228.571 19.048
+		rect 186.667 293.619 228.571 17.905
 		text "Dock"
 		textfont 6
 		textscale 0.19
@@ -2355,7 +2248,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 234.286 272.095 228.571 19.048
+		rect 234.286 257.809 228.571 17.905
 		text "Uboat"
 		textfont 6
 		textscale 0.19
@@ -2370,7 +2263,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m5_l17_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -2387,7 +2280,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "norway" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m5_l17_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -2400,7 +2293,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "norway" }
 		textfile "text/EnglishUSA/m5_l17_br_p4.txt"
@@ -2415,7 +2308,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m5_l18_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -2430,7 +2323,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m5_l18_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -2447,7 +2340,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "xlabs" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m5_l18_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -2460,7 +2353,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "xlabs" }
 		textfile "text/EnglishUSA/m5_l18_br_p4.txt"
@@ -2475,7 +2368,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m5_l19_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -2490,7 +2383,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m5_l19_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -2507,7 +2400,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "boss2" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m5_l19_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -2520,7 +2413,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "boss2" }
 		textfile "text/EnglishUSA/m5_l19_br_p4.txt"
@@ -2535,7 +2428,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m6_l20_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -2554,7 +2447,7 @@ itemDef {
 	background "m_dam"
 	cvarTest "mapname"
 	showcvar { "dam" }	
-	rect 81.905 167.333 219.048 219.048
+	rect 81.905 159.333 219.048 205.905
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -2567,7 +2460,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 148.571 210.19 228.571 19.048
+		rect 148.571 199.619 228.571 17.905
 		text "Dam area"
 		textfont 6
 		textscale 0.19
@@ -2582,7 +2475,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 205.714 257.81 228.571 19.048
+		rect 205.714 244.381 228.571 17.905
 		text "watch towers"
 		textfont 6
 		textscale 0.19
@@ -2597,7 +2490,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 91.429 310.19 228.571 19.048
+		rect 91.429 293.619 228.571 17.905
 		text "covert route"
 		textfont 6
 		textscale 0.19
@@ -2612,7 +2505,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 262.857 386.381 228.571 19.048
+		rect 262.857 365.238 228.571 17.905
 		text "Village"
 		textfont 6
 		textscale 0.19
@@ -2627,7 +2520,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m6_l20_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -2644,7 +2537,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "dam" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m6_l20_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -2657,7 +2550,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "dam" }
 		textfile "text/EnglishUSA/m6_l20_br_p4.txt"
@@ -2672,7 +2565,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 76.19 74 228.571 28.571
+		rect 76.19 71.6 228.571 26.857
 		text "MISSION OBJECTIVES"
 		textfont 6
 		textscale 0.19
@@ -2686,7 +2579,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 106.667 100.667 228.571 28.571
+		rect 106.667 96.667 228.571 26.857
 		text "Eliminate Major Hochstedder"
 		textfont 6
 		textscale 0.19
@@ -2700,7 +2593,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 106.667 138.762 228.571 28.571
+		rect 106.667 132.476 228.571 26.857
 		text "Eliminate General von Stauff"
 		textfont 6
 		textscale 0.19
@@ -2714,7 +2607,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 106.667 176.857 228.571 28.571
+		rect 106.667 168.286 228.571 26.857
 		text "Eliminate Colonel Strache"
 		textfont 6
 		textscale 0.19
@@ -2728,7 +2621,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 106.667 214.952 228.571 28.571
+		rect 106.667 204.095 228.571 26.857
 		text "Eliminate General Burkhalter"
 		textfont 6
 		textscale 0.19
@@ -2742,7 +2635,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 106.667 253.048 228.571 28.571
+		rect 106.667 239.905 228.571 26.857
 		text "Eliminate General Haupman"
 		textfont 6
 		textscale 0.19
@@ -2756,7 +2649,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 106.667 291.143 228.571 28.571
+		rect 106.667 275.714 228.571 26.857
 		text "Ensure Alarm is not sounded"
 		textfont 6
 		textscale 0.19
@@ -2770,7 +2663,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 106.667 329.238 228.571 28.571
+		rect 106.667 311.524 228.571 26.857
 		text "Gain access to Chateau Schufstaffel"
 		textfont 6
 		textscale 0.19
@@ -2788,7 +2681,7 @@ itemDef {
 	background "generals"
 	cvarTest "mapname"
 	showcvar { "village2" }	
-	rect 296.19 329.238 304.762 42.857
+	rect 296.19 311.524 304.762 40.286
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -2801,7 +2694,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m6_l21_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -2818,7 +2711,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "village2" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m6_l21_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -2835,7 +2728,7 @@ itemDef {
 	background "m_village2"
 	cvarTest "mapname"
 	showcvar { "village2" }	
-	rect 81.905 176.857 219.048 219.048
+	rect 81.905 168.286 219.048 205.905
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -2848,7 +2741,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 110.476 257.81 228.571 19.048
+		rect 110.476 244.381 228.571 17.905
 		text "dam"
 		textfont 6
 		textscale 0.19
@@ -2863,7 +2756,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 224.762 338.762 228.571 19.048
+		rect 224.762 320.476 228.571 17.905
 		text "village"
 		textfont 6
 		textscale 0.19
@@ -2878,7 +2771,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 272.381 276.857 228.571 19.048
+		rect 272.381 262.286 228.571 17.905
 		text "chateau"
 		textfont 6
 		textscale 0.19
@@ -2893,7 +2786,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "village2" }
 		textfile "text/EnglishUSA/m6_l21_br_p4.txt"
@@ -2908,7 +2801,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m6_l22_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -2927,7 +2820,7 @@ itemDef {
 	background "m_chateau"
 	cvarTest "mapname"
 	showcvar { "chateau" }	
-	rect 81.905 176.857 219.048 219.048
+	rect 81.905 168.286 219.048 205.905
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -2940,7 +2833,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 186.667 176.857 228.571 19.048
+		rect 186.667 168.286 228.571 17.905
 		text "archeological dig site"
 		textfont 6
 		textscale 0.19
@@ -2955,7 +2848,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 196.19 395.905 228.571 19.048
+		rect 196.19 374.191 228.571 17.905
 		text "Chateau"
 		textfont 6
 		textscale 0.19
@@ -2970,7 +2863,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 77.143 319.714 228.571 19.048
+		rect 77.143 302.571 228.571 17.905
 		text "Village"
 		textfont 6
 		textscale 0.19
@@ -2985,7 +2878,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m6_l22_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -3002,7 +2895,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "chateau" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m6_l22_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -3015,7 +2908,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "chateau" }
 		textfile "text/EnglishUSA/m6_l22_br_p4.txt"
@@ -3030,7 +2923,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m6_l23_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -3049,7 +2942,7 @@ itemDef {
 	background "m_chateau"
 	cvarTest "mapname"
 	showcvar { "dark" }	
-	rect 81.905 167.333 219.048 219.048
+	rect 81.905 159.333 219.048 205.905
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -3062,7 +2955,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 186.667 176.857 228.571 19.048
+		rect 186.667 168.286 228.571 17.905
 		text "archeological dig site"
 		textfont 6
 		textscale 0.19
@@ -3077,7 +2970,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 196.19 395.905 228.571 19.048
+		rect 196.19 374.191 228.571 17.905
 		text "Chateau"
 		textfont 6
 		textscale 0.19
@@ -3092,7 +2985,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 77.143 319.714 228.571 19.048
+		rect 77.143 302.571 228.571 17.905
 		text "Village"
 		textfont 6
 		textscale 0.19
@@ -3107,7 +3000,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m6_l23_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -3124,7 +3017,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "dark" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m6_l23_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -3141,7 +3034,7 @@ itemDef {
 		background "dark"
 		cvarTest "mapname"
 		showcvar { "dark" }	
-		rect 143.81 195.905 142.857 142.857
+		rect 143.81 186.191 142.857 134.286
 		textalign 1
 		textalignx 30.476
 		textaligny 28.571
@@ -3154,7 +3047,7 @@ itemDef {
 itemDef {
 		name page2a
 		group page2
-		rect 186.667 348.286 323.81 19.048
+		rect 186.667 329.429 323.81 17.905
 		text "archeological dig site"
 		textfont 6
 		textscale 0.19
@@ -3169,7 +3062,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "dark" }
 		textfile "text/EnglishUSA/m6_l23_br_p4.txt"
@@ -3184,7 +3077,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m7_l24_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -3203,7 +3096,7 @@ itemDef {
 	background "m_dig"
 	cvarTest "mapname"
 	showcvar { "dig" }	
-	rect 81.905 167.333 219.048 219.048
+	rect 81.905 159.333 219.048 205.905
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -3216,7 +3109,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 186.667 176.857 228.571 19.048
+		rect 186.667 168.286 228.571 17.905
 		text "ruined castle"
 		textfont 6
 		textscale 0.19
@@ -3231,7 +3124,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 139.048 367.333 228.571 19.048
+		rect 139.048 347.333 228.571 17.905
 		text "dig site"
 		textfont 6
 		textscale 0.19
@@ -3246,7 +3139,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 158.095 319.714 228.571 19.048
+		rect 158.095 302.571 228.571 17.905
 		text "inner core"
 		textfont 6
 		textscale 0.19
@@ -3261,7 +3154,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m7_l24_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -3278,7 +3171,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "dig" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m7_l24_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -3291,7 +3184,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "dig" }
 		textfile "text/EnglishUSA/m7_l24_br_p4.txt"
@@ -3306,7 +3199,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m7_l25_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -3325,7 +3218,7 @@ itemDef {
 	background "m_castle"
 	cvarTest "mapname"
 	showcvar { "castle" }	
-	rect 81.905 167.333 219.048 219.048
+	rect 81.905 159.333 219.048 205.905
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -3338,7 +3231,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 110.476 176.857 228.571 19.048
+		rect 110.476 168.286 228.571 17.905
 		text "ruined castle"
 		textfont 6
 		textscale 0.19
@@ -3353,7 +3246,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 139.048 367.333 228.571 19.048
+		rect 139.048 347.333 228.571 17.905
 		text "dig site"
 		textfont 6
 		textscale 0.19
@@ -3368,7 +3261,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 243.81 224.476 228.571 19.048
+		rect 243.81 213.047 228.571 17.905
 		text "main dig site"
 		textfont 6
 		textscale 0.19
@@ -3383,7 +3276,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 129.524 291.143 228.571 19.048
+		rect 129.524 275.714 228.571 17.905
 		text "inner core"
 		textfont 6
 		textscale 0.19
@@ -3398,7 +3291,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m7_l25_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -3415,7 +3308,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "castle" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m7_l25_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -3428,7 +3321,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "castle" }
 		textfile "text/EnglishUSA/m7_l25_br_p4.txt"
@@ -3443,7 +3336,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m7_l26_br_p1.txt"
 		textfont 6
 		textscale 0.19
@@ -3462,7 +3355,7 @@ itemDef {
 	background "m_castle"
 	cvarTest "mapname"
 	showcvar { "end" }	
-	rect 81.905 167.333 219.048 219.048
+	rect 81.905 159.333 219.048 205.905
 	textalign 1
 	textalignx 30.476
 	textaligny 28.571
@@ -3475,7 +3368,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 110.476 176.857 228.571 19.048
+		rect 110.476 168.286 228.571 17.905
 		text "ruined castle"
 		textfont 6
 		textscale 0.19
@@ -3490,7 +3383,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 139.048 367.333 228.571 19.048
+		rect 139.048 347.333 228.571 17.905
 		text "dig site"
 		textfont 6
 		textscale 0.19
@@ -3505,7 +3398,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 243.81 224.476 228.571 19.048
+		rect 243.81 213.047 228.571 17.905
 		text "main dig site"
 		textfont 6
 		textscale 0.19
@@ -3520,7 +3413,7 @@ itemDef {
 itemDef {
 		name page1a
 		group page1
-		rect 129.524 291.143 228.571 19.048
+		rect 129.524 275.714 228.571 17.905
 		text "inner core"
 		textfont 6
 		textscale 0.19
@@ -3535,7 +3428,7 @@ itemDef {
 itemDef {
 		name page1b
 		group page1
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		textfile "text/EnglishUSA/m7_l26_br_p2.txt"
 		textfont 6
 		textscale 0.19
@@ -3552,7 +3445,7 @@ itemDef {
 		group page2
 		cvarTest "mapname"
 		showcvar { "end" }
-		rect 72.381 62.571 228.571 361.905
+		rect 72.381 60.857 228.571 340.191
 		textfile "text/EnglishUSA/m7_l26_br_p3.txt"
 		textfont 6
 		textscale 0.19
@@ -3565,7 +3458,7 @@ itemDef {
 itemDef {
 		name page2b
 		group page2
-		rect 343.81 62.571 204.762 361.905
+		rect 343.81 60.857 204.762 340.191
 		cvarTest "mapname"
 		showcvar { "end" }
 		textfile "text/EnglishUSA/m7_l26_br_p4.txt"
@@ -3585,7 +3478,7 @@ itemDef {
 		background "ui/assets/checkmark.tga"
 		cvarTest "g_objective1"
 		showcvar { "1" }
-		rect 75.238 83.524 19.048 19.048
+		rect 75.238 80.553 19.048 17.905
 		forecolor .1 .1 .1 .9
 		visible 1
 		decoration
@@ -3599,7 +3492,7 @@ itemDef {
 		background "ui/assets/checkmark.tga"
 		cvarTest "g_objective2"
 		showcvar { "1" }
-		rect 75.238 121.619 19.048 19.048
+		rect 75.238 116.362 19.048 17.905
 		forecolor .1 .1 .1 .9
 		visible 1
 		decoration
@@ -3613,7 +3506,7 @@ itemDef {
 		background "ui/assets/checkmark.tga"
 		cvarTest "g_objective3"
 		showcvar { "1" }
-		rect 75.238 159.714 19.048 19.048
+		rect 75.238 152.171 19.048 17.905
 		forecolor .1 .1 .1 .9
 		visible 1
 		decoration
@@ -3627,7 +3520,7 @@ itemDef {
 		background "ui/assets/checkmark.tga"
 		cvarTest "g_objective4"
 		showcvar { "1" }
-		rect 75.238 197.81 19.048 19.048
+		rect 75.238 187.981 19.048 17.905
 		forecolor .1 .1 .1 .9
 		visible 1
 		decoration
@@ -3641,7 +3534,7 @@ itemDef {
 		background "ui/assets/checkmark.tga"
 		cvarTest "g_objective5"
 		showcvar { "1" }
-		rect 75.238 235.905 19.048 19.048
+		rect 75.238 223.791 19.048 17.905
 		forecolor .1 .1 .1 .9
 		visible 1
 		decoration
@@ -3655,7 +3548,7 @@ itemDef {
 		background "ui/assets/checkmark.tga"
 		cvarTest "g_objective6"
 		showcvar { "1" }
-		rect 75.238 274 19.048 19.048
+		rect 75.238 259.6 19.048 17.905
 		forecolor .1 .1 .1 .9
 		visible 1
 		decoration
@@ -3669,7 +3562,7 @@ itemDef {
 		background "ui/assets/checkmark.tga"
 		cvarTest "g_objective7"
 		showcvar { "1" }
-		rect 75.238 312.095 19.048 19.048
+		rect 75.238 295.409 19.048 17.905
 		forecolor .1 .1 .1 .9
 		visible 1
 		decoration
@@ -3677,7 +3570,7 @@ itemDef {
 }
 itemDef {
 		group debrief
-		rect 81.905 62.571 209.524 342.857
+		rect 81.905 60.857 209.524 322.286
 		name page501
 		textfile "text/EnglishUSA/mission1d.txt"
 		textfont 6
@@ -3691,7 +3584,7 @@ itemDef {
 }
 itemDef {
 		group debrief
-		rect 81.905 62.571 209.524 342.857
+		rect 81.905 60.857 209.524 322.286
 		name page502
 		textfile "text/EnglishUSA/mission2d.txt"
 	
@@ -3705,7 +3598,7 @@ itemDef {
 }
 itemDef {
 		group debrief
-		rect 81.905 62.571 209.524 342.857
+		rect 81.905 60.857 209.524 322.286
 		name page503
 		textfile "text/EnglishUSA/mission3d.txt"
 		textfont 6
@@ -3718,7 +3611,7 @@ itemDef {
 }
 itemDef {
 		group debrief
-		rect 81.905 62.571 209.524 342.857
+		rect 81.905 60.857 209.524 322.286
 		name page504
 		textfile "text/EnglishUSA/mission4d.txt"
 		textfont 6
@@ -3731,7 +3624,7 @@ itemDef {
 }
 itemDef {
 		group debrief
-		rect 81.905 62.571 209.524 342.857
+		rect 81.905 60.857 209.524 322.286
 		name page505
 		textfile "text/EnglishUSA/mission5d.txt"
 		textfont 6
@@ -3744,7 +3637,7 @@ itemDef {
 }
 itemDef {
 		group debrief
-		rect 81.905 62.571 209.524 342.857
+		rect 81.905 60.857 209.524 322.286
 		name page506
 		textfile "text/EnglishUSA/mission6d.txt"
 		textfont 6
@@ -3756,9 +3649,29 @@ itemDef {
 	
 }
 itemDef {
+ name escape_notes
+ group page1
+ rect 0 34 640 376
+ cvarTest "mapname"
+ showcvar { "escape1" }
+ ownerdraw 997
+ visible 0
+ decoration
+}
+itemDef {
+ name escape_notes
+ group page2
+ rect 0 34 640 376
+ cvarTest "mapname"
+ showcvar { "escape1" }
+ ownerdraw 997
+ visible 0
+ decoration
+}
+itemDef {
  name reader_insert
  group page2
- rect 0 34 640 400
+ rect 0 34 640 376
  ownerdraw 995
  visible 0
  decoration
@@ -3766,7 +3679,7 @@ itemDef {
 itemDef {
  name reader_prev
  type ITEM_TYPE_BUTTON
- rect 34.286 443 150 26.667
+ rect 34.286 420 150 26.667
  textalign 1
  textalignx 75
  textaligny 17.1
@@ -3782,7 +3695,7 @@ itemDef {
 itemDef {
  name reader_close
  type ITEM_TYPE_BUTTON
- rect 245 443 150 26.667
+ rect 245 420 150 26.667
  textalign 1
  textalignx 75
  textaligny 17.1
@@ -3798,7 +3711,7 @@ itemDef {
 itemDef {
  name reader_next
  type ITEM_TYPE_BUTTON
- rect 455.714 443 150 26.667
+ rect 455.714 420 150 26.667
  textalign 1
  textalignx 75
  textaligny 17.1

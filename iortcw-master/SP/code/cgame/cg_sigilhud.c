@@ -909,6 +909,8 @@ Scoped sway (aimSpreadScale)
 */
 
 static void SH_DrawStability( void ) {
+	// Match the field manual. Bar length also communicates the spread.
+	static const vec4_t steady = { .54f, .82f, .51f, 1.0f };
 	float frac, x, cy, half, h = D( 140 );
 	int w = cg.weaponSelect;
 
@@ -928,7 +930,7 @@ static void SH_DrawStability( void ) {
 	SH_Fill( x, cy - h * 0.5f, D( 4 ), h, shIvory, 0.22f );
 	SH_Fill( x - D( 4 ), cy - D( 1 ), D( 12 ), D( 2 ), shIvory, 0.6f );
 	half = h * 0.5f * frac;
-	SH_Fill( x, cy - half, D( 4 ), half * 2, frac > 0.6f ? shEmber : shBrass, 1 );
+	SH_Fill( x, cy - half, D( 4 ), half * 2, frac > 0.6f ? shEmber : steady, 1 );
 	SH_Tag( x + D( 2 ), cy - h * 0.5f - D( 10 ), "Sway", 12, 0.3f, shBrass, 0.9f, SHA_CENTER );
 	SH_Icon( x + D( 2 ) - D( 11 ), cy + h * 0.5f + D( 10 ), D( 22 ), sh.icon[SI_STABILITYV], shIvory, 0.8f );
 }

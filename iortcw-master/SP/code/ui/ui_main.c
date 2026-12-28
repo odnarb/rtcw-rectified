@@ -2434,6 +2434,8 @@ static void UI_DrawRedBlue( rectDef_t *rect, int font, float scale, vec4_t color
 	Text_Paint( rect->x, rect->y, font, scale, color, ( uiInfo.redBlue == 0 ) ? "Red" : "Blue", 0, 0, textStyle );
 }
 
+#include "sigil_reticle.h"
+
 static void UI_DrawCrosshair( rectDef_t *rect, float scale, vec4_t color ) {
 	int ch;
 	ch = ( uiInfo.currentCrosshair % NUM_CROSSHAIRS );
@@ -2442,6 +2444,12 @@ static void UI_DrawCrosshair( rectDef_t *rect, float scale, vec4_t color ) {
 		return;
 	}
 
+	if ( ch == 4 && trap_Cvar_VariableValue( "cg_hudStyle" ) ) {
+		float x = rect->x, y = rect->y - rect->h, w = rect->w, h = rect->h;
+		UI_AdjustFrom640( &x, &y, &w, &h );
+		Sigil_Reticle( x + .5f * w, y + .5f * h, h, 0, trap_Cvar_VariableValue( "cg_crosshairAlpha" ), NULL, uiInfo.uiDC.whiteShader );
+		return;
+	}
 	trap_R_SetColor( color );
 	UI_DrawHandlePic( rect->x, rect->y - rect->h, rect->w, rect->h, uiInfo.uiDC.Assets.crosshairShader[ch] );
 	trap_R_SetColor( NULL );
@@ -3072,21 +3080,25 @@ static void UI_SigilOutline( float x, float y, float w, float h, const vec4_t c 
 
 // Presentation only. Keep the engine map key for saves, dossier art and scripts.
 // Film cards use a mission dossier but retain their own chapter title.
+static qboolean UI_SigilEscapeMap( void ) {
+	return !Q_stricmp( sigilBrief.map, "escape1" ) || !Q_stricmp( sigilBrief.map, "escape2" );
+}
+
 static const char *UI_SigilLevelTitle( void ) {
 	if ( !Q_stricmp( sigilBrief.map, "escape1" ) ) {
-		return "Escape from Prison";
+		return "Escape";
 	}
 	if ( !Q_stricmp( sigilBrief.map, "escape2" ) ) {
-		return "Escape from the Castle";
+		return "Castle Keep";
 	}
-	return NULL;
+	return sigilBrief.part[0] ? sigilBrief.part : sigilBrief.map;
 }
 
 // 990: left rail (mission, title, objectives, orders), from rect top to rect bottom
 static void UI_SigilBriefRail( rectDef_t *rect ) {
 	float x = rect->x, y = rect->y, bottom = rect->y + rect->h;
 	float width = rect->w, titleScale, s, bodyScale, bodyLineH, paragraphGap;
-	const char *levelTitle;
+	qboolean compact;
 	char title[128];
 	vec4_t c;
 	int i;
@@ -3117,12 +3129,12 @@ static void UI_SigilBriefRail( rectDef_t *rect ) {
 	y += SB_D( 30 );
 
 	// With no dossier below 3:2, give the longer Escape orders more room.
-	levelTitle = UI_SigilLevelTitle();
-	if ( levelTitle && DC->glconfig.vidWidth * 2 < DC->glconfig.vidHeight * 3 ) {
+	compact = UI_SigilEscapeMap();
+	if ( compact && DC->glconfig.vidWidth * 2 < DC->glconfig.vidHeight * 3 ) {
 		width = UI_SigilScreenWidth() * 0.70f;
 	}
-	Q_strncpyz( title, levelTitle ? levelTitle : sigilBrief.part, sizeof( title ) );
-	if ( !levelTitle ) {
+	Q_strncpyz( title, UI_SigilLevelTitle(), sizeof( title ) );
+	if ( !compact ) {
 		Q_strupr( title );
 	}
 	titleScale = 72.0f / 108;
@@ -3131,7 +3143,7 @@ static void UI_SigilBriefRail( rectDef_t *rect ) {
 		titleScale *= width / maxW;
 	}
 	Text_Paint( x, y + SB_D( 72 ) * 0.86f * ( titleScale / ( 72.0f / 108 ) ), 5, titleScale, (float *)sbFocus, title, 0, 0, 0 );
-	y += SB_D( 72 ) * ( titleScale / ( 72.0f / 108 ) ) + SB_D( levelTitle ? 40 : 64 );
+	y += SB_D( 72 ) * ( titleScale / ( 72.0f / 108 ) ) + SB_D( compact ? 40 : 64 );
 
 	// objectives
 	if ( sigilBrief.numObjectives ) {
@@ -3144,7 +3156,7 @@ static void UI_SigilBriefRail( rectDef_t *rect ) {
 			y += UI_SigilBriefWrap( x + SB_D( 30 ), y + SB_D( 20 ), width - SB_D( 30 ), SB_D( 35 ), 7, s, sbIvory,
 									sigilBrief.objectives[i], qtrue, 0 ) * SB_D( 35 ) + SB_D( 10 );
 		}
-		y += SB_D( levelTitle ? 20 : 30 );
+		y += SB_D( compact ? 20 : 30 );
 	}
 
 	// orders: shrink the body text until it fits; clip at the last fitting line if needed
@@ -3163,9 +3175,9 @@ static void UI_SigilBriefRail( rectDef_t *rect ) {
 		}
 	}
 	// Count the short final paragraph in the same space used when painting.
-	paragraphGap = levelTitle ? 0.40f : 0.60f;
+	paragraphGap = compact ? 0.40f : 0.60f;
 	for ( bodyScale = 22.0f / 108; ; bodyScale -= 1.0f / 108 ) {
-		bodyLineH = bodyScale * 108 * ( levelTitle ? 1.40f : 1.5f ) / 2.25f;
+		bodyLineH = bodyScale * 108 * ( compact ? 1.40f : 1.5f ) / 2.25f;
 		totalLines = 0;
 		for ( i = 0; i < numParas; i++ ) {
 			totalLines += UI_SigilBriefWrap( 0, 0, width, bodyLineH, 6, bodyScale, sbIvory, paras[i], qfalse, 0 );
@@ -3174,7 +3186,7 @@ static void UI_SigilBriefRail( rectDef_t *rect ) {
 			break;
 		}
 	}
-	c[0] = sbIvory[0]; c[1] = sbIvory[1]; c[2] = sbIvory[2]; c[3] = .72f;
+	c[0] = sbIvory[0]; c[1] = sbIvory[1]; c[2] = sbIvory[2]; c[3] = .91f;
 	for ( i = 0; i < numParas; i++ ) {
 		int room = (int)( ( bottom - y ) / bodyLineH );
 		int n;
@@ -3191,7 +3203,7 @@ static void UI_SigilBriefLoadBar( rectDef_t *rect ) {
 	char hunkBuf[MAX_QPATH];
 	int expectedHunk;
 	float frac = 0, w = UI_SigilScreenRight() - rect->x;
-	vec4_t track = { .906f, .875f, .808f, .18f }, label = { .906f, .875f, .808f, .55f };
+	vec4_t track = { .906f, .875f, .808f, .18f }, label = { .906f, .875f, .808f, .85f };
 	const char *levelTitle;
 
 	UI_SigilBriefLoad();
@@ -3208,7 +3220,7 @@ static void UI_SigilBriefLoadBar( rectDef_t *rect ) {
 	if ( frac > 0 ) {
 		DC->fillRect( rect->x, rect->y, w * frac, SB_D( 2 ), (float *)sbBrass );
 	}
-	Text_Paint( rect->x, rect->y + SB_D( 12 + 15 ), 8, 18.0f / 108, label, sigilBrief.filmDossier ? "LOADING FILM" : Q_strupr( va( "LOADING %s", levelTitle ? levelTitle : sigilBrief.map ) ), 0, 0, 0 );
+	Text_Paint( rect->x, rect->y + SB_D( 12 + 15 ), 8, 18.0f / 108, label, sigilBrief.filmDossier ? "LOADING FILM" : Q_strupr( va( "LOADING %s", levelTitle ) ), 0, 0, 0 );
 	if ( expectedHunk > 0 ) {
 		const char *pc = va( "%d%%", (int)( frac * 100 + 0.5f ) );
 		Text_Paint( rect->x + w - Text_Width( pc, 8, 18.0f / 108, 0 ), rect->y + SB_D( 12 + 15 ), 8, 18.0f / 108, label, pc, 0, 0, 0 );
@@ -3219,8 +3231,8 @@ static void UI_SigilBriefLoadBar( rectDef_t *rect ) {
 static void UI_SigilBriefBegin( rectDef_t *rect ) {
 	float x = rect->x, y = rect->y;
 	float ks = 16.0f / 108, kw = Text_Width( "ENTER", 9, ks, 0 ) + SB_D( 20 ), kh = SB_D( 34 );
-	vec4_t edge = { .906f, .875f, .808f, .4f };
-	float pulse = ui_reduceMotion.integer ? 1 : 0.75f + 0.25f * sin( uiInfo.uiDC.realTime / 400.0f );
+	vec4_t edge = { .827f, .667f, .376f, .84f };
+	float pulse = ui_reduceMotion.integer ? 1 : 0.90f + 0.10f * sin( uiInfo.uiDC.realTime / 520.0f );
 	vec4_t c;
 
 	UI_SigilOutline( x, y, kw, kh, edge );
@@ -3279,7 +3291,7 @@ static void UI_SigilReaderHeader( void ) {
 	}
 	if ( !Q_stricmp( m->window.name, "notebook" ) ) {
 		UI_SigilBriefLoad();
-		Q_strncpyz( centre, sigilBrief.part, sizeof( centre ) );
+		Q_strncpyz( centre, UI_SigilLevelTitle(), sizeof( centre ) );
 		Q_strupr( centre );
 		if ( m->readerPage == 1 && sigilBrief.numObjectives ) {
 			// Match the retail objectivesneeded scripts. Village2 tracks five
@@ -3322,7 +3334,7 @@ static void UI_SigilReaderHeader( void ) {
 	}
 	for ( i = 0; i < m->readerPages; ++i ) {
 		vec4_t mark = { .83f, .67f, .38f, i + 1 == m->readerPage ? 1.0f : .30f };
-		DC->fillRect( 321 - m->readerPages * 10 + 20 * i, 438, 18, 1.4f, mark );
+		DC->fillRect( 321 - m->readerPages * 10 + 20 * i, !Q_stricmp( m->window.name, "notebook" ) ? 414 : 438, 18, 1.4f, mark );
 	}
 }
 
@@ -3357,7 +3369,7 @@ static void UI_SigilJournalInsert( void ) {
 		return;
 	}
 	UI_SigilBriefLoad();
-	if ( !sigilBrief.valid ) {
+	if ( !sigilBrief.valid || !Q_stricmp( sigilBrief.map, "escape1" ) ) {
 		return;
 	}
 	if ( !UI_JournalHasContent( m, "page2b" ) ) {
@@ -3382,6 +3394,169 @@ static void UI_SigilJournalInsert( void ) {
 			y += 12 + 14 * UI_SigilBriefWrap( 89, y, 200, 14, 6, .21f, ink,
 											 sigilBrief.objectives[i], qtrue, 0 );
 		}
+	}
+}
+
+// A single measured typesetting pass is shared by dispatches and notebook
+// prose. Preserve hard line breaks, including address blocks and signatures.
+static const vec4_t paperInk = { .135f, .095f, .065f, 1 };
+static const vec4_t paperRed = { .455f, .117f, .062f, 1 };
+
+static float UI_ReaderLines( const char *text, float x, float width, float y,
+                             float scale, qboolean draw, qboolean steps, qboolean paragraphs ) {
+	char line[2048];
+	float leading = scale * 60, start = y;
+	int icon = 0;
+	qboolean gap = qfalse;
+
+	while ( text && *text ) {
+		int len = 0;
+		float before;
+		while ( *text && *text != '\n' ) {
+			char ch = *text++;
+			if ( ch == '\r' ) continue;
+			if ( ch == '^' && *text && *text != '^' ) {
+				text++;
+				continue;
+			}
+			if ( ch == '\t' ) ch = ' ';
+			if ( ch == ' ' && ( !len || line[len - 1] == ' ' ) ) continue;
+			if ( len < sizeof( line ) - 1 ) line[len++] = ch;
+		}
+		if ( *text ) text++;
+		if ( !len ) {
+			gap = qtrue;
+			continue;
+		}
+		line[len] = 0;
+		if ( ( gap || paragraphs ) && y > start ) y += leading * .58f;
+		gap = qfalse;
+		before = y;
+		if ( steps && draw && icon < 3 ) {
+			qhandle_t pic = trap_R_RegisterShaderNoMip( va( "gfx/clipboard/icon%d", ++icon ) );
+			UI_SetColor( NULL );
+			UI_DrawHandlePic( x - 32, y - 9, 22, 27.5f, pic );
+		}
+		y += leading * UI_SigilBriefWrap( x, y, width, leading, 6, scale, paperInk, line, draw, 0 );
+		if ( steps && y < before + 30 ) y = before + 30;
+	}
+	return y;
+}
+
+static void UI_ReaderProse( const char *text, float x, float y, float width, float height, float scale, qboolean paragraphs ) {
+	// Cache the last fit by content, never by menu pointers which can be reused.
+	static char last[2048];
+	static float lastWidth, lastHeight, lastScale, fitted;
+	static qboolean lastParagraphs;
+	if ( !text ) return;
+	if ( width != lastWidth || height != lastHeight || scale != lastScale ||
+	     paragraphs != lastParagraphs || strcmp( last, text ) ) {
+		lastWidth = width;
+		lastHeight = height;
+		lastScale = scale;
+		lastParagraphs = paragraphs;
+		Q_strncpyz( last, text, sizeof( last ) );
+		fitted = scale;
+		while ( fitted > .15f && UI_ReaderLines( text, x, width, 0, fitted, qfalse, qfalse, paragraphs ) > height ) {
+			fitted -= .005f;
+		}
+	}
+	scale = fitted;
+	UI_ReaderLines( text, x, width, y, scale, qtrue, qfalse, paragraphs );
+}
+
+static void UI_SigilDispatch( void ) {
+	menuDef_t *m = Menu_GetFocused();
+	const char *body = NULL, *steps = NULL, *label = "FIELD REPORT";
+	char key[64], heading[128];
+	int i;
+	vec4_t rule = { .31f, .17f, .07f, .44f };
+
+	if ( !m || Q_stricmp( m->window.name, "clipboard" ) ) return;
+	trap_Cvar_VariableStringBuffer( "cg_clipboardName", key, sizeof( key ) );
+	for ( i = 0; i < m->itemCount; ++i ) {
+		itemDef_t *it = m->items[i];
+		const char *group = it->window.group;
+		if ( !group || !it->text || !it->window.name || Q_stricmp( it->window.name, key ) ) continue;
+		if ( !Q_stricmp( group, "steps" ) ) {
+			steps = it->text;
+			continue;
+		}
+		if ( !Q_stricmp( group, "letter" ) ) label = "CORRESPONDENCE";
+		if ( !Q_stricmp( group, "training" ) ) label = "TRAINING";
+		body = it->text;
+	}
+	if ( !Q_stricmp( key, "clip_watch" ) ) label = "WATCH ORDERS";
+	if ( !Q_stricmp( key, "clip_interrogate" ) ) label = "INTERROGATION";
+	UI_SigilBriefLoad();
+	Q_strncpyz( heading, UI_SigilLevelTitle(), sizeof( heading ) );
+	Q_strupr( heading );
+	Text_Paint( 151, 98, 9, .213f, (float *)paperRed, label, 0, 0, 0 );
+	if ( Text_Width( heading, 8, .169f, 0 ) < 168 ) {
+		Text_Paint( 488 - Text_Width( heading, 8, .169f, 0 ), 98, 8, .169f, (float *)paperInk, heading, 0, 0, 0 );
+	}
+	DC->fillRect( 151, 106, 337, .75f, rule );
+	DC->fillRect( 151, 108, 337, .4f, rule );
+
+	if ( steps && body ) {
+		// The Kobra sheet reserves a large gap between its intro and footer
+		// for a second text file and three illustrated launch steps.
+		char intro[2048], *footer;
+		float y;
+		Q_strncpyz( intro, body, sizeof( intro ) );
+		footer = strstr( intro, "\r\n\r\n\r\n" );
+		if ( !footer ) footer = strstr( intro, "\n\n\n" );
+		if ( footer ) *footer++ = 0;
+		y = UI_ReaderLines( intro, 151, 337, 128, .203f, qtrue, qfalse, qfalse );
+		y = UI_ReaderLines( steps, 183, 305, y + 11, .207f, qtrue, qtrue, qfalse );
+		if ( footer ) UI_ReaderProse( footer, 151, y + 11, 337, 394 - y, .203f, qfalse );
+	} else {
+		UI_ReaderProse( body ? body : "Document unavailable.", 151, 128, 337, 278, .246f, qfalse );
+	}
+}
+
+static void UI_JournalPhoto( const char *shader, float x, float y, float side ) {
+	vec4_t shadow = { .12f, .08f, .03f, .29f };
+	DC->fillRect( x + 2, y + 3, side, side, shadow );
+	UI_SetColor( NULL );
+	UI_DrawHandlePic( x, y, side, side, trap_R_RegisterShaderNoMip( shader ) );
+}
+
+// 997: use the complete mission text so the standing order no longer breaks
+// mid-sentence across spreads. The original page-one checkmarks stay live.
+static void UI_SigilEscapeJournal( void ) {
+	menuDef_t *m = Menu_GetFocused();
+	char orders[sizeof( sigilBrief.orders )], *continuation;
+	int i;
+	if ( !m || Q_stricmp( m->window.name, "notebook" ) ) return;
+	UI_SigilBriefLoad();
+	if ( Q_stricmp( sigilBrief.map, "escape1" ) ) return;
+
+	Q_strncpyz( orders, sigilBrief.orders, sizeof( orders ) );
+	continuation = strchr( orders, '\n' );
+	if ( continuation ) continuation = strchr( continuation + 1, '\n' );
+	if ( continuation ) *continuation++ = 0;
+	if ( m->readerPage == 1 ) {
+		Text_Paint( 73, 73, 9, .183f, (float *)paperRed, "OBJECTIVES", 0, 0, 0 );
+		for ( i = 0; i < sigilBrief.numObjectives; ++i ) {
+			UI_SigilBriefWrap( 101, 94 + i * 36, 188, 13, 6, .222f, paperInk, sigilBrief.objectives[i], qtrue, 0 );
+		}
+		UI_SetColor( NULL );
+		UI_DrawHandlePic( 68, 162, 224, 224, trap_R_RegisterShaderNoMip( "sigil/reader_route" ) );
+		Text_Paint( 351, 73, 9, .183f, (float *)paperRed, "MISSION ORDERS", 0, 0, 0 );
+		Text_Paint( 351, 101, 7, .253f, (float *)paperInk, sigilBrief.mission, 0, 0, 0 );
+		UI_ReaderProse( orders, 351, 127, 223, 268, .237f, qtrue );
+	} else if ( m->readerPage == 2 ) {
+		Text_Paint( 73, 73, 9, .183f, (float *)paperRed, "STANDING ORDERS", 0, 0, 0 );
+		UI_ReaderProse( continuation, 73, 98, 219, 139, .222f, qtrue );
+		UI_JournalPhoto( "sigil/reader_contact", 73, 244, 138 );
+		Text_Paint( 222, 271, 9, .15f, (float *)paperRed, "CONTACT", 0, 0, 0 );
+		Text_Paint( 222, 293, 7, .247f, (float *)paperInk, "Kessler", 0, 0, 0 );
+		UI_ReaderProse( "Partisan\nKreisau Circle", 222, 312, 75, 61, .20f, qfalse );
+		Text_Paint( 351, 73, 9, .183f, (float *)paperRed, "RECONNAISSANCE", 0, 0, 0 );
+		UI_JournalPhoto( "sigil/reader_recon", 351, 92, 221 );
+		Text_Paint( 351, 344, 7, .26f, (float *)paperInk, "Castle Wolfenstein", 0, 0, 0 );
+		Text_Paint( 351, 363, 6, .211f, (float *)paperInk, "Prison courtyard", 0, 0, 0 );
 	}
 }
 
@@ -3419,6 +3594,8 @@ static void UI_OwnerDraw( float x, float y, float w, float h, float text_x, floa
     case 993: UI_SigilBriefDossier( &rect ); break;     // Sigil dossier card
     case 994: UI_SigilReaderHeader(); break;
     case 995: UI_SigilJournalInsert(); break;
+    case 996: UI_SigilDispatch(); break;
+    case 997: UI_SigilEscapeJournal(); break;
 
 	case UI_HANDICAP:
 		UI_DrawHandicap( &rect, font, scale, color, textStyle );
@@ -5503,11 +5680,11 @@ static void UI_Update( const char *name ) {
 			break;
 		}
 	} else if ( Q_stricmp( name, "ui_mousePitch" ) == 0 ) {
-		if ( val == 0 ) {
-			UI_SetCvarValueTracked( "m_pitch", 0.022f );
-		} else {
-			UI_SetCvarValueTracked( "m_pitch", -0.022f );
+		float pitch = fabs( trap_Cvar_VariableValue( "m_pitch" ) );
+		if ( pitch == 0 ) {
+			pitch = .022f;
 		}
+		UI_SetCvarValueTracked( "m_pitch", val ? -pitch : pitch );
 
 //----(SA)	added
 	} else if ( Q_stricmp( name, "ui_savegameListAutosave" ) == 0 ) {
@@ -5751,6 +5928,7 @@ static void UI_RunMenuScript( char **args ) {
 			Controls_SetConfig( qtrue );
 		} else if ( Q_stricmp( name, "loadControls" ) == 0 ) {
 			Controls_GetConfig();
+			trap_Cvar_Set( "ui_mousePitch", trap_Cvar_VariableValue( "m_pitch" ) < 0 ? "1" : "0" );
 		} else if ( Q_stricmp( name, "clearError" ) == 0 ) {
 			trap_Cvar_Set( "com_errorMessage", "" );
 			//#ifdef MISSIONPACK			// NERVE - SMF - enabled for multiplayer

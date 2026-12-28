@@ -2347,6 +2347,8 @@ static void CG_DrawBinocReticle( void ) {
 void CG_FinishWeaponChange( int lastweap, int newweap ); // JPW NERVE
 
 
+#include "../ui/sigil_reticle.h"
+
 /*
 =================
 CG_DrawCrosshair
@@ -2504,6 +2506,20 @@ static void CG_DrawCrosshair( void ) {
 	y = cg_crosshairY.integer;
 	if ( !cg_fixedAspect.integer ) {
 		CG_AdjustFrom640( &x, &y, &w, &h );
+	}
+
+	if ( !friendInSights && cg_drawCrosshair.integer == 4 && CG_SigilHUD_Active() ) {
+		if ( cg_fixedAspect.integer ) {
+			x += ( SCREEN_WIDTH - w ) * .5f;
+			y += ( SCREEN_HEIGHT - h ) * .5f;
+			CG_AdjustFrom640( &x, &y, &w, &h );
+		} else {
+			x += cg.refdef.x + ( cg.refdef.width - w ) * .5f;
+			y += cg.refdef.y + ( cg.refdef.height - h ) * .5f;
+		}
+		Sigil_Reticle( x + .5f * w, y + .5f * h, h / ( 1 + 2 * f ), f,
+		               cg_crosshairAlpha.value, cg_crosshairHealth.integer ? hcolor : NULL, cgs.media.whiteShader );
+		return;
 	}
 
 //----(SA)	modified

@@ -268,7 +268,8 @@ float RB_CalcMDSLod( refEntity_t *refent, vec3_t origin, float radius, float mod
 		flod *= 0.8;
 	}
 
-	flod -= 0.25 * ( r_lodbias->value ) + modelBias;
+	// Remove the preset penalty on skinned meshes, retaining distance and model bias.
+	flod -= 0.25f * ( R_HasMaterialDetail() ? MIN( 0, r_lodbias->value ) : r_lodbias->value ) + modelBias;
 
 	if ( flod < 0.0 ) {
 		flod = 0.0;

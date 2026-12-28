@@ -5,3 +5,29 @@ crash-logs/
 test-runtime/freeze-build/
 freeze-check/bin/
 checkpoints/
+
+# Escape authoring sources and review pages. Only the curated comparison
+# paths opt into screenshots. Keep raw test profiles and builds local.
+!/escape1-props/
+/escape1-props/*
+!/escape1-props/*.md
+!/escape1-props/*.py
+!/escape1-props/*.ps1
+!/escape1-props/*.json
+!/escape1-props/*.shader
+!/escape1-props/*-prompt.txt
+!/escape1-props/bone.png
+!/escape1-props/metals.png
+!/escape1-props/compare.html
+!/escape1-props/captures/
+!/escape1-art/quality/captures/
+!/menu-refresh/escape-reader-prompts.json
+!/menu-refresh/escape-polish-captures/
+/escape1-props/captures/**
+/escape1-art/quality/captures/**
+/menu-refresh/escape-polish-captures/*
+!/escape1-props/captures/**/
+!/escape1-art/quality/captures/**/
+!/escape1-props/captures/**/*.jpg
+!/escape1-art/quality/captures/**/*.jpg
+!/menu-refresh/escape-polish-captures/*.jpg

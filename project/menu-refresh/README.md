@@ -1,7 +1,8 @@
-# Current release: Sigil mission briefing
+# Sigil single-player interface
 
-> Current as of 2026-12-02: the installed release is the 149-file Sigil package (menus, briefings, HUD and readers). See [review-2026-12-02.md](review-2026-12-02.md). Earlier release counts/directions below are historical. The complete package inputs are `project/menu-refresh/source`; the original Sigil asset library does not contain every later HUD/reader/dossier asset.
+The [December 28 release](field-journal.md) installs 153 files, matching UI and cgame DLLs and the Escape reader artwork. See the [subsequent visual audit](../escape1-art/quality/README.md) for changes to the renderer, HUD, briefing and Options. The current cgame DLL also contains the [Escape prop changes](../escape1-props/README.md). Use `project/menu-refresh/source` as the complete package input. The [deployment record](deployment.json) holds current hashes and earlier releases.
 
+## Previous briefing work
 
 - The loading and ready screens are rebuilt in the Sigil style: `ui/briefing.menu` and `ui/pregame.menu`, drawn by UI ownerdraws 990–993.
 - The pack now has 112 files.
